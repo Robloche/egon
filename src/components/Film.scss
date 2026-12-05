@@ -16,28 +16,6 @@
   }
 
   > button {
-    &.skip {
-      background-color: transparent;
-      border: 1px solid var(--white);
-      color: var(--white);
-      cursor: pointer;
-      display: none;
-      font: .8rem var(--font-family-body);
-      letter-spacing: .08rem;
-      padding: .5rem 1rem;
-      position: absolute;
-      text-transform: uppercase;
-      z-index: 1000;
-
-      &.visible {
-        display: revert;
-      }
-
-      &:hover {
-        background-color: var(--black-transparent-30);
-      }
-    }
-
     &.sound {
       background-color: var(--black-transparent-10);
       border: 0;
@@ -60,6 +38,29 @@
           opacity: 100%;
         }
       }
+    }
+  }
+
+  .skip {
+    background-color: transparent;
+    border: 1px solid var(--white);
+    color: var(--white);
+    cursor: pointer;
+    display: none;
+    font: .8rem var(--font-family-body);
+    letter-spacing: .08rem;
+    padding: .5rem 1rem;
+    position: absolute;
+    text-transform: uppercase;
+    text-decoration: none;
+    z-index: 1000;
+
+    &.visible {
+      display: revert;
+    }
+
+    &:hover {
+      background-color: var(--black-transparent-30);
     }
   }
 }

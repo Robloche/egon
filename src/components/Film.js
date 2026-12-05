@@ -3,6 +3,7 @@
 import './Film.scss';
 import * as React from 'react';
 import { useCallback, useRef } from 'react';
+import { HashLink } from 'react-router-hash-link';
 import { Localizer } from '../helpers/localizer';
 import horizontalFilm from '../assets/videos/egon-film-horizontal.mp4';
 import soundOff from '../assets/images/sound-off.png';
@@ -58,11 +59,10 @@ const Film = (): React.Node => {
           type='video/mp4' />
         Video not supported
       </video>
-      <button
+      <HashLink
         className='skip'
-        onClick={goToHome}
         ref={buttonRef}
-        type='button'>{Localizer.localize('film.skip_intro')}</button>
+        to={`/${language}/home`}>{Localizer.localize('film.skip_intro')}</HashLink>
       <button
         className='sound'
         onClick={toggleSound}
