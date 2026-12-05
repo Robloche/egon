@@ -23,11 +23,140 @@ import { useSelector } from 'react-redux';
 
 const PAGE_WIDTH_THRESHOLD = 500;
 
+const updateMetaTag = (
+  attribute: 'name' | 'property',
+  key: string,
+  content: string,
+) => {
+  const existing = document.head?.querySelector(`meta[${attribute}="${key}"]`);
+
+  if (existing) {
+    const previousContent = existing.getAttribute('content');
+    existing.setAttribute('content', content);
+    return () => {
+      if (previousContent === null) {
+        existing.removeAttribute('content');
+      } else {
+        existing.setAttribute('content', previousContent);
+      }
+    };
+  }
+
+  const meta = document.createElement('meta');
+  meta.setAttribute(attribute, key);
+  meta.setAttribute('content', content);
+  document.head?.appendChild(meta);
+
+  return () => meta.remove();
+};
+
+const updateLinkTag = (
+  attribute: 'rel' | 'hreflang',
+  key: string,
+  href: string,
+) => {
+  const selector =
+    attribute === 'rel' ? `link[rel="${key}"]` : `link[hreflang="${key}"]`;
+  const existing = document.head?.querySelector(selector);
+
+  if (existing) {
+    const previousHref = existing.getAttribute('href');
+    existing.setAttribute('href', href);
+    return () => {
+      if (previousHref === null) {
+        existing.removeAttribute('href');
+      } else {
+        existing.setAttribute('href', previousHref);
+      }
+    };
+  }
+
+  const link = document.createElement('link');
+  link.setAttribute(attribute === 'rel' ? 'rel' : 'hreflang', key);
+  link.setAttribute('href', href);
+  document.head?.appendChild(link);
+
+  return () => link.remove();
+};
+
+const addJsonLdScript = (schema: Object) => {
+  const script = document.createElement('script');
+  script.setAttribute('type', 'application/ld+json');
+  script.textContent = JSON.stringify(schema);
+  document.head?.appendChild(script);
+
+  return () => script.remove();
+};
+
+// eslint-disable-next-line max-lines-per-function
 const Shop = (): React.Node => {
   useSelector((state) => state.language);
 
   const [currentIndex, setCurrentIndex] = React.useState<number>(0);
   const [windowWidth, setWindowWidth] = React.useState<number>(typeof window !== 'undefined' ? window.innerWidth : 0);
+
+  useEffect(() => {
+    const description = Localizer.localize('shop.meta_description', { skipNbsp: true });
+    const shortDescription = Localizer.localize('shop.meta_short_description', { skipNbsp: true });
+    const title = 'Le Dîner de verre – Azélina Jaboulet-Vercherre | Egon Éditions';
+    const image = 'https://egonparis.com/meta-image.png';
+
+    document.title = title;
+
+    const cleanups = [
+      updateMetaTag('name', 'description', description),
+      updateMetaTag('name', 'author', 'Azélina Jaboulet-Vercherre'),
+      updateMetaTag('name', 'robots', 'index, follow'),
+      updateMetaTag('property', 'og:type', 'book'),
+      updateMetaTag('property', 'og:site_name', 'Egon Paris'),
+      updateMetaTag('property', 'og:locale', Localizer.getLocale()),
+      updateMetaTag('property', 'og:title', title),
+      updateMetaTag('property', 'og:description', shortDescription),
+      updateMetaTag('property', 'og:url', `https://egonparis.com/${Localizer.language}/shop`),
+      updateMetaTag('property', 'og:image', image),
+      updateMetaTag('property', 'book:author', 'Azélina Jaboulet-Vercherre'),
+      updateMetaTag('property', 'book:isbn', '9791099079602'),
+      updateMetaTag('property', 'book:release_date', '2026-11-16'),
+      updateMetaTag('name', 'twitter:card', 'summary_large_image'),
+      updateMetaTag('name', 'twitter:title', title),
+      updateMetaTag('name', 'twitter:description', shortDescription),
+      updateMetaTag('name', 'twitter:image', image),
+      updateLinkTag('rel', 'canonical', `https://egonparis.com/${Localizer.language}/shop`),
+      updateLinkTag('hreflang', 'fr', 'https://egonparis.com/fr/shop'),
+      updateLinkTag('hreflang', 'en', 'https://egonparis.com/en/shop'),
+      updateLinkTag('hreflang', 'it', 'https://egonparis.com/it/shop'),
+      updateLinkTag('hreflang', 'x-default', 'https://egonparis.com/shop'),
+      addJsonLdScript({
+        '@context': 'https://schema.org',
+        '@type': ['Book', 'Product'],
+        author: {
+          '@type': 'Person',
+          name: 'Azélina Jaboulet-Vercherre',
+        },
+        datePublished: '2026-11-16',
+        inLanguage: 'fr',
+        isbn: '9791099079602',
+        name: 'Le Dîner de verre',
+        numberOfPages: 192,
+        offers: {
+          '@type': 'Offer',
+          availability: 'https://schema.org/InStock',
+          price: '17',
+          priceCurrency: 'EUR',
+          url: 'https://egonparis.com/fr/shop',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'EGON Éditions',
+        },
+      }),
+    ];
+
+    return () => {
+      document.title = 'Egon Paris';
+      cleanups.reverse().forEach((cleanup) => cleanup());
+    };
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {

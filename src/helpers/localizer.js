@@ -74,6 +74,12 @@ export class Localizer {
     (key, options) => {
       const rawText = Localizer.#instance.t(key, options);
 
+      if (options?.skipNbsp) {
+        // Skip "nbsp;" replacement
+        return rawText;
+      }
+
+      // Replace " " by "nbsp;" where needed
       const replacements: Record<string, string> = {
         ' ': '\u00A0',
         ' »': '\u00A0»',
@@ -113,6 +119,12 @@ export class Localizer {
           // Check replace vs navigate
           window.location.replace(newUrl);
         });
+    };
+
+  static getLocale: () => string =
+    () => {
+      const locale = new Intl.Locale(Localizer.language).maximize();
+      return locale.region ? `${locale.language}_${locale.region}` : locale.language;
     };
 
 }

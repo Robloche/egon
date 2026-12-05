@@ -342,6 +342,8 @@ references.projects.rothschild.subtitle;Progettazione e Produzione
 references.projects.rothschild.title;Egon x Barons de Rothschild Champagne
 references.projects.paragraph;Amiamo ciò che ami attraverso i tuoi occhi, la tua storia, il tuo significato, i tuoi sensi. La nostra ispirazione viene da altrove, da qui, dalla tua eredità, soprattutto dalle tue parole che ci guidano in ogni passo del nostro pensiero. Rivendichiamo accuratezza, coerenza, longevità.
 references.projects.title;La creazione è un percorso. Un percorso che attraversa i sensi, molteplici culture, sfiorando i limiti dell'immaginazione. Il risultato è plurale, proteiforme.
+shop.meta_description;Ordina "Le Dîner de verre" di Azélina Jaboulet-Vercherre, pubblicato da EGON Éditions (ISBN 979-1-099-07960-2). Un romanzo a porte chiuse dove l'arte di ricevere diventa l'arte di rivelarsi.
+shop.meta_description_short;Ordina "Le Dîner de verre" di Azélina Jaboulet-Vercherre, pubblicato da EGON Éditions (ISBN 979-1-099-07960-2).
 shop.part_1.title;Le Dîner de verre
 shop.part_1.author;Azélina Jaboulet-Vercherre
 shop.part_1.foreword;Préface de Stéphane Derenoncourt
@@ -355,7 +357,7 @@ shop.part_2.foreword_author;Stéphane Derenoncourt
 shop.part_3.about_author;Informazioni sull'autrice
 shop.part_3.author_bio;Storica medievalista, specialista in storia dell'arte e del vino, Azélina Jaboulet-Vercherre esplora i legami tra cultura, gusto ed emozioni. Presidente della giuria dei Premi OIV e pioniera degli "abbinamenti vino e arte", con Le Dîner de verre apre un nuovo capitolo della sua scrittura.
 shop.part_4.the_book;Il libro
-shop.part_4.book_details;Autrice: Azélina Jaboulet-Vercherre\nPrefazione: Stéphane Derenoncourt\nEditore: EGON Éditions\nCollana: La Table d’Egon\nLingua: francese\nRilegatura: brossura fresata\nFormato: 13,3 × 21,5 cm\n192 pagine\nDisponibilità: disponibile\nDirezione artistica: Michele Bulgherini
+shop.part_4.book_details;Autrice: Azélina Jaboulet-Vercherre\nPrefazione: Stéphane Derenoncourt\nEditore: EGON Éditions\nCollana: La Table d’Egon\nLingua: francese\nRilegatura: brossura fresata\nFormato: 13,3 × 21,5 cm\n192 pagine\nISBN: 979-1-099-07960-2\nDisponibilità: disponibile\nDirezione artistica: Michele Bulgherini
 shop.part_4.read_offer_share;Un romanzo da leggere, da regalare, da condividere.
 shop.part_4.egon_table_title;La tavola di Egon
 shop.part_4.egon_table_paragraph1;Una collezione dedicata al gusto come territorio di creazione. Scrittori, artisti e personalità singolari sono invitati a una tavola dove si incontrano la letteratura, il vino, la gastronomia e le emozioni. Ogni libro è un invito. Ogni tavola, un modo di incarnare una visione.
@@ -363,4 +365,5 @@ shop.part_4.egon_table_paragraph2;EGON PARIS rivela lo spirito delle Maison, dal
 shop.part_4.egon_table_paragraph3;Reale o immaginario, il libro rimane uno dei più bei strumenti di libertà.
 shop.part_4.contact;Per qualsiasi contatto:
 shop_confirmation.thanks;Grazie per il vostro acquisto!
+shop_flyout.cover_alt;Copertina del libro Le Dîner de verre
 shop_flyout.new;Novità

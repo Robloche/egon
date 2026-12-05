@@ -31,6 +31,9 @@ const Footer = (): React.Node => {
         <HashLink
           className='underlined'
           to={`/${language}/contact#top`}>{Localizer.localize('footer.contact')}</HashLink>
+        <HashLink
+          className='underlined'
+          to={`/${language}/shop#top`}>{Localizer.localize('menu.shop.label')}</HashLink>
         <button
           onClick={show}
           type='button'>{Localizer.localize('footer.newsletter')}</button>
