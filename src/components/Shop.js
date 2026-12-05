@@ -97,7 +97,7 @@ const Shop = (): React.Node => {
 
   useEffect(() => {
     const description = Localizer.localize('shop.meta_description', { skipNbsp: true });
-    const shortDescription = Localizer.localize('shop.meta_short_description', { skipNbsp: true });
+    const shortDescription = Localizer.localize('shop.meta_description_short', { skipNbsp: true });
     const title = 'Le Dîner de verre – Azélina Jaboulet-Vercherre | Egon Éditions';
     const image = 'https://egonparis.com/meta-image.png';
 
