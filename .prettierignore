@@ -1,0 +1,13 @@
+# production
+build
+
+# third parties
+node_modules
+
+# keep away from these file types
+*.json
+*.yaml
+*.yml
+*.py
+*.md
+*.css

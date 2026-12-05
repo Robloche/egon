@@ -13,10 +13,7 @@ const renderSlideContent = (index: number): React.Node => {
     // First slide
     return (
       <div className='slide__text-content text-content__uppercase'>
-        <img
-          alt='Logo Egon Paris'
-          className='slide__logo'
-          src={egonLogo} />
+        <img alt='Logo Egon Paris' className='slide__logo' src={egonLogo} />
         <span>{Localizer.localize(`manifest.page${index}.text`)}</span>
       </div>
     );
@@ -32,14 +29,6 @@ const renderSlideContent = (index: number): React.Node => {
   );
 };
 
-const CarouselManifest = (): React.Node => (
-  <Carousel
-    className='manifest'
-    id='carousel-manifest'
-    menu
-    pageCount={PAGE_COUNT}
-    scrollLink='carousel-clients'
-    slideContentRenderer={renderSlideContent} />
-);
+const CarouselManifest = (): React.Node => <Carousel className='manifest' id='carousel-manifest' menu pageCount={PAGE_COUNT} scrollLink='carousel-clients' slideContentRenderer={renderSlideContent} />;
 
 export default CarouselManifest;

@@ -22,7 +22,7 @@ const IMAGE_SWITCH_TIMEOUT = 15_000;
 type DefaultProps = {|
   +logo?: boolean,
   +menu?: boolean,
-  +slideContentRenderer?: (index: number) => React.Node | null
+  +slideContentRenderer?: (index: number) => React.Node | null,
 |};
 /* eslint-enable react/require-default-props */
 
@@ -31,18 +31,10 @@ type CarouselProps = {|
   +className: string,
   +id: string,
   +pageCount: number,
-  +scrollLink: string
+  +scrollLink: string,
 |};
 
-const Carousel = ({
-  className,
-  id,
-  logo = false,
-  menu = false,
-  pageCount,
-  scrollLink,
-  slideContentRenderer
-}: CarouselProps): React.Node => {
+const Carousel = ({ className, id, logo = false, menu = false, pageCount, scrollLink, slideContentRenderer }: CarouselProps): React.Node => {
   const language = useSelector((state) => state.language);
   const { inView, ref: refInView } = useInView();
   const [windowHeight, windowWidth] = useWindowSize();
@@ -63,7 +55,7 @@ const Carousel = ({
       clearTimeout(imageSwitchTimerRef.current);
       setCurrentIndex(previousIndex);
     },
-    trackMouse: true
+    trackMouse: true,
   });
 
   useEffect(() => {
@@ -79,14 +71,17 @@ const Carousel = ({
     };
   }, [currentIndex, inView, nextIndex]);
 
-  const handleBulletOnClick = useCallback((index: number) => {
-    if (index === currentIndex) {
-      return;
-    }
+  const handleBulletOnClick = useCallback(
+    (index: number) => {
+      if (index === currentIndex) {
+        return;
+      }
 
-    clearTimeout(imageSwitchTimerRef.current);
-    setCurrentIndex(index);
-  }, [currentIndex]);
+      clearTimeout(imageSwitchTimerRef.current);
+      setCurrentIndex(index);
+    },
+    [currentIndex],
+  );
 
   /* eslint-disable react/no-array-index-key */
   return (
@@ -95,48 +90,29 @@ const Carousel = ({
       data-id={id}
       style={{
         height: `${windowHeight}px`,
-        width: `${windowWidth}px`
-      }}>
-      <div
-        className='carousel__slider'
-        onMouseDown={onMouseDown}
-        ref={ref}>
+        width: `${windowWidth}px`,
+      }}
+    >
+      <div className='carousel__slider' onMouseDown={onMouseDown} ref={ref}>
         {images.map((_, index) => (
-          <div
-            className={clsx('carousel__slide', `image${index + 1}`, (index === currentIndex) && 'visible')}
-            data-index={index}
-            key={`image${index}`}>
-            {slideContentRenderer ? (
-              <div className='slide__text-container'>
-                {slideContentRenderer(index)}
-              </div>
-            ) : null}
+          <div className={clsx('carousel__slide', `image${index + 1}`, index === currentIndex && 'visible')} data-index={index} key={`image${index}`}>
+            {slideContentRenderer ? <div className='slide__text-container'>{slideContentRenderer(index)}</div> : null}
           </div>
         ))}
       </div>
-      <div className='carousel__buttons'>{images.map((_, index) => <Bullet
-        index={index}
-        isFull={index <= currentIndex}
-        key={`image${index}`}
-        onClick={handleBulletOnClick} />)}</div>
+      <div className='carousel__buttons'>
+        {images.map((_, index) => (
+          <Bullet index={index} isFull={index <= currentIndex} key={`image${index}`} onClick={handleBulletOnClick} />
+        ))}
+      </div>
       <div className='carousel__scroll'>
-        <div
-          className={clsx('carousel__scroll-line', inView && 'visible')}
-          ref={refInView} />
-        <HashLink
-          className='carousel__scroll-text'
-          scroll={menu ? scrollTopNoHeader : scrollTopWithHeader}
-          smooth
-          to={`/${language}/home#${scrollLink}`}>{Localizer.localize('agency.scroll')}</HashLink>
+        <div className={clsx('carousel__scroll-line', inView && 'visible')} ref={refInView} />
+        <HashLink className='carousel__scroll-text' scroll={menu ? scrollTopNoHeader : scrollTopWithHeader} smooth to={`/${language}/home#${scrollLink}`}>
+          {Localizer.localize('agency.scroll')}
+        </HashLink>
       </div>
       {menu ? <Menu /> : null}
-      {logo ? (
-        <img
-          alt='Logo Egon Paris'
-          className='logo'
-          draggable={false}
-          src={egonLogo} />
-      ) : null}
+      {logo ? <img alt='Logo Egon Paris' className='logo' draggable={false} src={egonLogo} /> : null}
     </div>
   );
   /* eslint-enable react/no-array-index-key */

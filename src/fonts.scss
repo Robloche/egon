@@ -3,27 +3,31 @@
 @font-face {
   font-display: swap;
   font-family: Helvetica;
-  src: url('./assets/fonts/helvetica.woff2') format('woff2'),
-  url('./assets/fonts/helvetica.woff') format('woff');
+  src:
+    url('./assets/fonts/helvetica.woff2') format('woff2'),
+    url('./assets/fonts/helvetica.woff') format('woff');
 }
 
 @font-face {
   font-display: swap;
   font-family: HelveticaBold;
-  src: url('./assets/fonts/helvetica-bold.woff2') format('woff2'),
-  url('./assets/fonts/helvetica-bold.woff') format('woff');
+  src:
+    url('./assets/fonts/helvetica-bold.woff2') format('woff2'),
+    url('./assets/fonts/helvetica-bold.woff') format('woff');
 }
 
 @font-face {
   font-display: swap;
   font-family: HelveticaNeueCondensedBlack;
-  src: url('./assets/fonts/helvetica-neue-condensed-black.woff2') format('woff2'),
-  url('./assets/fonts/helvetica-neue-condensed-black.woff') format('woff');
+  src:
+    url('./assets/fonts/helvetica-neue-condensed-black.woff2') format('woff2'),
+    url('./assets/fonts/helvetica-neue-condensed-black.woff') format('woff');
 }
 
 @font-face {
   font-display: swap;
   font-family: Bodoni;
-  src: url('./assets/fonts/bodoni.woff2') format('woff2'),
-  url('./assets/fonts/bodoni.woff') format('woff');
+  src:
+    url('./assets/fonts/bodoni.woff2') format('woff2'),
+    url('./assets/fonts/bodoni.woff') format('woff');
 }

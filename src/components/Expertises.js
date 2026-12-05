@@ -10,9 +10,7 @@ import { useSelector } from 'react-redux';
 
 const renderSectionStrategy = () => (
   <>
-    <div
-      className='page-expertises__section section__left'
-      id='strategy'>
+    <div className='page-expertises__section section__left' id='strategy'>
       <div className='side-title'>{Localizer.localize('expertises.strategy.side_title')}</div>
     </div>
     <div className='page-expertises__title title'>{Localizer.localize('expertises.strategy.title')}</div>
@@ -44,19 +42,14 @@ const renderSectionStrategy = () => (
       </div>
     </div>
     <div className='page-expertises__closing closing1'>
-      <AnimatedText
-        classList='title verbatim'
-        direction='up'
-        stringKey='expertises.strategy.closing' />
+      <AnimatedText classList='title verbatim' direction='up' stringKey='expertises.strategy.closing' />
     </div>
   </>
 );
 
 const renderSectionCreation = () => (
   <>
-    <div
-      className='page-expertises__section section__left'
-      id='creation'>
+    <div className='page-expertises__section section__left' id='creation'>
       <div className='side-title'>{Localizer.localize('expertises.creation.side_title')}</div>
     </div>
     <div className='page-expertises__title title'>{Localizer.localize('expertises.creation.title')}</div>
@@ -84,19 +77,14 @@ const renderSectionCreation = () => (
       </div>
     </div>
     <div className='page-expertises__closing closing2'>
-      <AnimatedText
-        classList='title verbatim'
-        direction='up'
-        stringKey='expertises.creation.closing' />
+      <AnimatedText classList='title verbatim' direction='up' stringKey='expertises.creation.closing' />
     </div>
   </>
 );
 
 const renderSectionDigital = () => (
   <>
-    <div
-      className='page-expertises__section section__left'
-      id='digital'>
+    <div className='page-expertises__section section__left' id='digital'>
       <div className='side-title'>{Localizer.localize('expertises.digital.side_title')}</div>
     </div>
     <div className='page-expertises__title title'>{Localizer.localize('expertises.digital.title')}</div>
@@ -129,19 +117,14 @@ const renderSectionDigital = () => (
       </div>
     </div>
     <div className='page-expertises__closing closing3'>
-      <AnimatedText
-        classList='title verbatim'
-        direction='up'
-        stringKey='expertises.digital.closing' />
+      <AnimatedText classList='title verbatim' direction='up' stringKey='expertises.digital.closing' />
     </div>
   </>
 );
 
 const renderSectionEdition = () => (
   <>
-    <div
-      className='page-expertises__section section__left'
-      id='edition'>
+    <div className='page-expertises__section section__left' id='edition'>
       <div className='side-title'>{Localizer.localize('expertises.edition.side_title')}</div>
     </div>
     <div className='page-expertises__title title'>{Localizer.localize('expertises.edition.title')}</div>
@@ -175,19 +158,14 @@ const renderSectionEdition = () => (
       </div>
     </div>
     <div className='page-expertises__closing closing4'>
-      <AnimatedText
-        classList='title verbatim'
-        direction='up'
-        stringKey='expertises.edition.closing' />
+      <AnimatedText classList='title verbatim' direction='up' stringKey='expertises.edition.closing' />
     </div>
   </>
 );
 
 const renderSectionProduction = () => (
   <>
-    <div
-      className='page-expertises__section section__left'
-      id='production'>
+    <div className='page-expertises__section section__left' id='production'>
       <div className='side-title'>{Localizer.localize('expertises.production.side_title')}</div>
     </div>
     <div className='page-expertises__title title'>{Localizer.localize('expertises.production.title')}</div>
@@ -219,10 +197,7 @@ const renderSectionProduction = () => (
       </div>
     </div>
     <div className='page-expertises__closing closing5'>
-      <AnimatedText
-        classList='title verbatim'
-        direction='up'
-        stringKey='expertises.production.closing' />
+      <AnimatedText classList='title verbatim' direction='up' stringKey='expertises.production.closing' />
     </div>
   </>
 );
@@ -231,9 +206,7 @@ const Expertises = (): React.Node => {
   useSelector((state) => state.language);
 
   return (
-    <div
-      className='page page-expertises'
-      id='top'>
+    <div className='page page-expertises' id='top'>
       <Header />
       <div className='page-expertises__container'>
         {renderSectionStrategy()}

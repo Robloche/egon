@@ -56,18 +56,9 @@ const ShopFlyout = (): React.Node => {
   }, [pathname]);
 
   return (
-    <aside
-      aria-hidden={!isOpen}
-      aria-label={Localizer.localize('shop.part_1.title')}
-      className={`shop-flyout${isOpen ? ' shop-flyout--open' : ''}`}>
+    <aside aria-hidden={!isOpen} aria-label={Localizer.localize('shop.part_1.title')} className={`shop-flyout${isOpen ? ' shop-flyout--open' : ''}`}>
       <HashLink to={`/${language}/shop#top`}>
-        <img
-          alt={Localizer.localize('shop_flyout.cover_alt')}
-          className='shop-flyout__cover'
-          height='80'
-          src={bookCover3}
-          srcSet={`${bookCover1} 1x, ${bookCover2} 2x, ${bookCover3} 3x`}
-          width='49' />
+        <img alt={Localizer.localize('shop_flyout.cover_alt')} className='shop-flyout__cover' height='80' src={bookCover3} srcSet={`${bookCover1} 1x, ${bookCover2} 2x, ${bookCover3} 3x`} width='49' />
       </HashLink>
       <div className='shop-flyout__content'>
         <div className='shop-flyout__details'>
@@ -75,13 +66,7 @@ const ShopFlyout = (): React.Node => {
           <div className='shop-flyout__price'>17&nbsp;€</div>
           <StripeBuyButton isLight={false} />
         </div>
-        <img
-          alt=''
-          className='shop-flyout__logo'
-          height='80'
-          src={egonEditionsLogo3}
-          srcSet={`${egonEditionsLogo1} 1x, ${egonEditionsLogo2} 2x, ${egonEditionsLogo3} 3x`}
-          width='56' />
+        <img alt='' className='shop-flyout__logo' height='80' src={egonEditionsLogo3} srcSet={`${egonEditionsLogo1} 1x, ${egonEditionsLogo2} 2x, ${egonEditionsLogo3} 3x`} width='56' />
       </div>
     </aside>
   );

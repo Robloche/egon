@@ -69,7 +69,7 @@
   > .carousel__scroll {
     align-items: center;
     bottom: 20px;
-    column-gap: .6rem;
+    column-gap: 0.6rem;
     display: flex;
     position: absolute;
     left: 50%;
@@ -91,8 +91,8 @@
 
     > .carousel__scroll-text {
       color: var(--white);
-      font-size: .5rem;
-      letter-spacing: .2rem;
+      font-size: 0.5rem;
+      letter-spacing: 0.2rem;
       text-decoration: none;
       text-transform: uppercase;
     }
@@ -112,9 +112,9 @@
   > img {
     &.logo {
       position: absolute;
-      height: calc(var(--header-height) * .6);
+      height: calc(var(--header-height) * 0.6);
       left: 20px;
-      top: calc(var(--header-height) * .2);
+      top: calc(var(--header-height) * 0.2);
     }
   }
 }

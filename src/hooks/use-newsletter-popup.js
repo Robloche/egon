@@ -1,6 +1,6 @@
 /* @flow */
 
-import {useState} from 'react';
+import { useState } from 'react';
 
 const useNewsletterPopup = (): [boolean, () => void, () => void] => {
   const [isVisible, setIsVisible] = useState(false);

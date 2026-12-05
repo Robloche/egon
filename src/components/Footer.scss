@@ -8,11 +8,11 @@
   position: relative;
 
   > .footer__version {
-    bottom: .2rem;
-    color: #AAA;
-    font-size: .6rem;
+    bottom: 0.2rem;
+    color: #aaa;
+    font-size: 0.6rem;
     position: absolute;
-    right: .2rem;
+    right: 0.2rem;
   }
 
   &.footer__flyout {
@@ -20,7 +20,7 @@
     padding-bottom: var(--flyout-height);
 
     > .footer__version {
-      bottom: calc(.2rem + var(--flyout-height));
+      bottom: calc(0.2rem + var(--flyout-height));
     }
   }
 
@@ -39,8 +39,8 @@
       border: 0;
       color: var(--white);
       cursor: pointer;
-      font: .8rem var(--font-family-body);
-      padding: .5rem 1rem;
+      font: 0.8rem var(--font-family-body);
+      padding: 0.5rem 1rem;
       text-transform: uppercase;
 
       &:hover {

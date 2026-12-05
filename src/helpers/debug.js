@@ -13,8 +13,4 @@ const logError = (...args: Array<any>): void => {
   console.error(...args);
 };
 
-export {
-  logError,
-  logInfo,
-  logWarning
-};
+export { logError, logInfo, logWarning };

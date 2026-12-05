@@ -30,15 +30,12 @@ const Project = (): React.Node => {
   }, [language, navigate]);
 
   return (
-    <div
-      className='page page-project'
-      id='top'>
+    <div className='page page-project' id='top'>
       <Header />
       {Projects[name]}
-      <button
-        className='outlined-button'
-        onClick={goToReferences}
-        type='button'>{Localizer.localize('references.projects.common.discover_all_projects')}</button>
+      <button className='outlined-button' onClick={goToReferences} type='button'>
+        {Localizer.localize('references.projects.common.discover_all_projects')}
+      </button>
       <Footer />
     </div>
   );

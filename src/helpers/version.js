@@ -1,8 +1,8 @@
 /* @flow */
 
-import {logError, logInfo} from './debug';
+import { logError, logInfo } from './debug';
 
-const fetchVersion = async(): Promise<string> => {
+const fetchVersion = async (): Promise<string> => {
   try {
     const response = await fetch('/version.json');
     const json = await response.json();
@@ -17,6 +17,4 @@ const fetchVersion = async(): Promise<string> => {
   }
 };
 
-export {
-  fetchVersion
-};
+export { fetchVersion };

@@ -3,19 +3,17 @@
 import './LegalNotice.scss';
 import * as React from 'react';
 import Footer from './Footer';
-import {HashLink} from 'react-router-hash-link';
+import { HashLink } from 'react-router-hash-link';
 import Header from './Header';
-import {Localizer} from '../helpers/localizer';
-import {scrollTopWithHeader} from '../helpers/scroll';
-import {useSelector} from 'react-redux';
+import { Localizer } from '../helpers/localizer';
+import { scrollTopWithHeader } from '../helpers/scroll';
+import { useSelector } from 'react-redux';
 
 const LegalNotice = (): React.Node => {
   const language = useSelector((state) => state.language);
 
   return (
-    <div
-      className='page page-legal-notice'
-      id='top'>
+    <div className='page page-legal-notice' id='top'>
       <Header />
       <div className='legal-notice__container'>
         <div className='legal-notice__title page-title'>{Localizer.localize('legal_notice.title')}</div>
@@ -27,10 +25,9 @@ const LegalNotice = (): React.Node => {
         <div className='legal-notice__paragraph'>{Localizer.localize('legal_notice.address')}</div>
         <div className='legal-notice__paragraph'>
           <span>{Localizer.localize('legal_notice.publication_director')}</span>
-          <a
-            href='mailto:sbreton@egonparis.com'
-            rel='noopener noreferrer'
-            target='_blank'>sbreton@egonparis.com</a>
+          <a href='mailto:sbreton@egonparis.com' rel='noopener noreferrer' target='_blank'>
+            sbreton@egonparis.com
+          </a>
         </div>
         <div className='legal-notice__paragraph'>{Localizer.localize('legal_notice.host')}</div>
         <div className='legal-notice__paragraph'>{Localizer.localize('legal_notice.please_read')}</div>
@@ -48,15 +45,15 @@ const LegalNotice = (): React.Node => {
         <div className='legal-notice__title'>{Localizer.localize('legal_notice.data_protection')}</div>
         <div className='legal-notice__paragraph'>
           <span>{Localizer.localize('legal_notice.no_data_collect')}</span>
-          <a
-            href='mailto:egon@egonparis.com'
-            rel='noopener noreferrer'
-            target='_blank'>egon@egonparis.com</a></div>
+          <a href='mailto:egon@egonparis.com' rel='noopener noreferrer' target='_blank'>
+            egon@egonparis.com
+          </a>
+        </div>
         <div className='legal-notice__paragraph'>
           <span>{Localizer.localize('legal_notice.privacy_policy_introduction')}</span>
-          <HashLink
-            scroll={scrollTopWithHeader}
-            to={`/${language}/privacy-policy#top`}>{Localizer.localize('legal_notice.privacy_policy_link')}</HashLink>
+          <HashLink scroll={scrollTopWithHeader} to={`/${language}/privacy-policy#top`}>
+            {Localizer.localize('legal_notice.privacy_policy_link')}
+          </HashLink>
         </div>
       </div>
       <Footer />

@@ -1,5 +1,7 @@
 .animated-text {
-  transition: opacity 1s ease-out, transform 1s ease-out;
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
 
   &.visible {
     opacity: 100%;

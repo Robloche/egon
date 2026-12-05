@@ -16,9 +16,9 @@ const StripeBuyButton = ({ isLight }: StripeBuyButtonProps): React.Node => {
   const stripeLink = `${process.env.REACT_APP_STRIPE_PAYMENT_LINK ?? ''}?locale=${Localizer.language}`;
 
   return (
-    <a
-      className={clsx('stripe-buy-button', isLight ? 'stripe-buy-button__light' : 'stripe-buy-button__dark')}
-      href={stripeLink}>{Localizer.localize('shop.buy')}</a>
+    <a className={clsx('stripe-buy-button', isLight ? 'stripe-buy-button__light' : 'stripe-buy-button__dark')} href={stripeLink}>
+      {Localizer.localize('shop.buy')}
+    </a>
   );
 };
 

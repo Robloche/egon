@@ -42,26 +42,10 @@ const renderStake = () => (
 
 const renderShots = () => (
   <div className='project__four-shots'>
-    <img
-      alt=''
-      sizes='336px'
-      src={vintage2015L336}
-      srcSet={`${vintage2015L336} 336w`} />
-    <img
-      alt=''
-      sizes='336px'
-      src={vintage2015RoseL336}
-      srcSet={`${vintage2015RoseL336} 336w`} />
-    <img
-      alt=''
-      sizes='336px'
-      src={vintage2006L336}
-      srcSet={`${vintage2006L336} 336w`} />
-    <img
-      alt=''
-      sizes='336px'
-      src={vintage1999L336}
-      srcSet={`${vintage1999L336} 336w`} />
+    <img alt='' sizes='336px' src={vintage2015L336} srcSet={`${vintage2015L336} 336w`} />
+    <img alt='' sizes='336px' src={vintage2015RoseL336} srcSet={`${vintage2015RoseL336} 336w`} />
+    <img alt='' sizes='336px' src={vintage2006L336} srcSet={`${vintage2006L336} 336w`} />
+    <img alt='' sizes='336px' src={vintage1999L336} srcSet={`${vintage1999L336} 336w`} />
   </div>
 );
 
@@ -71,7 +55,8 @@ const renderVintages = () => (
       alt=''
       sizes='(max-width: 700px) 336px, (max-width: 900px) 400px, (max-width: 1400px) 600px, (max-width: 1700px) 800px, 960px'
       src={vintage1999Cropped960}
-      srcSet={`${vintage1999Cropped336} 336w, ${vintage1999Cropped400} 400w, ${vintage1999Cropped600} 600w, ${vintage1999Cropped800} 800w, ${vintage1999Cropped960} 960w`} />
+      srcSet={`${vintage1999Cropped336} 336w, ${vintage1999Cropped400} 400w, ${vintage1999Cropped600} 600w, ${vintage1999Cropped800} 800w, ${vintage1999Cropped960} 960w`}
+    />
 
     <div className='project__vintages-list'>
       <div className='project__vintages-year'>2015</div>
@@ -94,12 +79,7 @@ const renderScreens = () => (
     {/*  Sizes='960px'*/}
     {/*  Src={vintage1999Cropped960}*/}
     {/*  SrcSet={`${vintage1999Cropped960} 960w`} />*/}
-    <img
-      alt=''
-      className='project__screens-computer'
-      sizes='960px'
-      src=''
-      srcSet='' />
+    <img alt='' className='project__screens-computer' sizes='960px' src='' srcSet='' />
     <div className='project__screens-phones' />
   </div>
 );
@@ -113,41 +93,19 @@ const renderEnd = () => (
       <span>{Localizer.localize('references.projects.common.styling')} @charlene.viseux</span>
       <span>{Localizer.localize('references.projects.common.post_production')} @Paul Pomorski</span>
     </div>
-    <a
-      className='project__contact'
-      href='mailto:egon@egonparis.com'
-      rel='noopener noreferrer'
-      target='_blank'>{Localizer.localize('references.projects.common.contact_us')}</a>
+    <a className='project__contact' href='mailto:egon@egonparis.com' rel='noopener noreferrer' target='_blank'>
+      {Localizer.localize('references.projects.common.contact_us')}
+    </a>
   </div>
 );
 
 const renderMakingOf = () => (
   <div className='project__making-of'>
-    <img
-      alt=''
-      sizes='296px'
-      src={making1Of296}
-      srcSet={`${making1Of296} 296w`} />
-    <img
-      alt=''
-      sizes='296px'
-      src={making2Of296}
-      srcSet={`${making2Of296} 296w`} />
-    <img
-      alt=''
-      sizes='296px'
-      src={making3Of296}
-      srcSet={`${making3Of296} 296w`} />
-    <img
-      alt=''
-      sizes='296px'
-      src={making4Of296}
-      srcSet={`${making4Of296} 296w`} />
-    <img
-      alt=''
-      sizes='296px'
-      src={making5Of296}
-      srcSet={`${making5Of296} 296w`} />
+    <img alt='' sizes='296px' src={making1Of296} srcSet={`${making1Of296} 296w`} />
+    <img alt='' sizes='296px' src={making2Of296} srcSet={`${making2Of296} 296w`} />
+    <img alt='' sizes='296px' src={making3Of296} srcSet={`${making3Of296} 296w`} />
+    <img alt='' sizes='296px' src={making4Of296} srcSet={`${making4Of296} 296w`} />
+    <img alt='' sizes='296px' src={making5Of296} srcSet={`${making5Of296} 296w`} />
   </div>
 );
 
@@ -162,7 +120,8 @@ const ProjectMoet = (): React.Node => {
         className='project__image-full-width'
         sizes='(max-width: 400px) 368px, (max-width: 900px) 832px, (max-width: 1400px) 1288px, 1768px'
         src={fullWidthLabel1768}
-        srcSet={`${fullWidthLabel368} 368w, ${fullWidthLabel832} 832w, ${fullWidthLabel1288} 1288w, ${fullWidthLabel1768} 1768w`} />
+        srcSet={`${fullWidthLabel368} 368w, ${fullWidthLabel832} 832w, ${fullWidthLabel1288} 1288w, ${fullWidthLabel1768} 1768w`}
+      />
       {renderStake()}
       {renderShots()}
       {renderVintages()}

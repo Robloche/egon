@@ -4,10 +4,11 @@
   align-items: center;
   background-color: var(--white);
   bottom: 0;
-  box-shadow: 0 -0.2px 0.2px hsl(var(--shadow-color) / 36%),
-  0 -0.6px 0.7px -0.8px hsl(var(--shadow-color) / 36%),
-  0 -1.5px 1.7px -1.7px hsl(var(--shadow-color) / 36%),
-  0 -3.6px 4.1px -2.5px hsl(var(--shadow-color) / 36%);
+  box-shadow:
+    0 -0.2px 0.2px hsl(var(--shadow-color) / 36%),
+    0 -0.6px 0.7px -0.8px hsl(var(--shadow-color) / 36%),
+    0 -1.5px 1.7px -1.7px hsl(var(--shadow-color) / 36%),
+    0 -3.6px 4.1px -2.5px hsl(var(--shadow-color) / 36%);
   display: grid;
   grid-template-columns: 1fr 49px 1fr;
   height: 100px;
@@ -15,14 +16,18 @@
   justify-content: flex-end;
   position: fixed;
   transform: translateY(100%);
-  transition: transform var(--medium-transition) ease, visibility 0s linear var(--medium-transition);
+  transition:
+    transform var(--medium-transition) ease,
+    visibility 0s linear var(--medium-transition);
   visibility: hidden;
   width: 100%;
   z-index: 10000;
 
   &.shop-flyout--open {
     transform: translateY(0);
-    transition: transform var(--medium-transition) ease, visibility 0s;
+    transition:
+      transform var(--medium-transition) ease,
+      visibility 0s;
     visibility: visible;
   }
 
@@ -55,18 +60,18 @@
       margin-inline: 2rem;
 
       .shop-flyout__new {
-        color: #C00000;
+        color: #c00000;
         font: 1.6rem var(--font-family-black);
         text-transform: uppercase;
       }
 
       .shop-flyout__price {
-        font: .6rem var(--font-family-body-bold);
-        margin-bottom: .5rem;
+        font: 0.6rem var(--font-family-body-bold);
+        margin-bottom: 0.5rem;
       }
 
       > .stripe-buy-button {
-        font-size: .6rem;
+        font-size: 0.6rem;
         text-align: center;
         width: 100%;
       }

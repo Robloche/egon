@@ -61,9 +61,10 @@
   .page-contact {
     > .page-contact__content {
       display: grid;
-      grid-template: 'title logo' 120px
-                     '.     content'
-                     / 4rem 1fr;
+      grid-template:
+        'title logo' 120px
+        '.     content'
+        / 4rem 1fr;
       padding: 4rem 0;
 
       > img {
@@ -81,9 +82,10 @@
 @media (width <= 400px) {
   .page-contact {
     > .page-contact__content {
-      grid-template: 'title logo' 120px
-                     '.     content'
-                     / 2rem 1fr;
+      grid-template:
+        'title logo' 120px
+        '.     content'
+        / 2rem 1fr;
     }
 
     > .page-contact__landscape {

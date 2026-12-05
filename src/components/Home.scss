@@ -47,7 +47,7 @@
 
       > .first-name__copyright {
         bottom: 180px;
-        font-size: .8rem;
+        font-size: 0.8rem;
         position: absolute;
         right: 90px;
         transform: rotate(-90deg);
@@ -129,7 +129,7 @@
 
         > a {
           color: var(--white);
-          margin-left: .4rem;
+          margin-left: 0.4rem;
         }
       }
     }
@@ -187,7 +187,7 @@
             span {
               &:first-child {
                 font-family: var(--font-family-body-bold);
-                margin-right: .2rem;
+                margin-right: 0.2rem;
               }
             }
           }
@@ -290,7 +290,7 @@
 
           > a {
             color: var(--white);
-            margin-left: .4rem;
+            margin-left: 0.4rem;
           }
         }
       }
@@ -440,7 +440,7 @@
 
         > .team__label {
           font-size: 1.2rem;
-          margin-bottom: .6rem;
+          margin-bottom: 0.6rem;
         }
 
         > .team__paragraph {
@@ -453,7 +453,7 @@
         }
 
         > .founder__contact {
-          margin-top: .4rem;
+          margin-top: 0.4rem;
         }
       }
     }
@@ -471,13 +471,13 @@
 
         > .team__label {
           font-size: 1rem;
-          margin-bottom: .4rem;
+          margin-bottom: 0.4rem;
         }
 
         > .team__paragraph {
-          font-size: .9rem;
+          font-size: 0.9rem;
           line-height: 1.2rem;
-          margin-bottom: .8rem;
+          margin-bottom: 0.8rem;
 
           &.paragraph-highlight {
             font-size: 1.2rem;
@@ -486,7 +486,7 @@
         }
 
         > .founder__contact {
-          margin-top: .4rem;
+          margin-top: 0.4rem;
         }
       }
     }
@@ -559,9 +559,10 @@
     > .page-agency__first-name {
       align-items: flex-start;
       display: grid;
-      grid-template: 'drawing drawing'
-                     'title content'
-                     / 4rem 1fr;
+      grid-template:
+        'drawing drawing'
+        'title content'
+        / 4rem 1fr;
       padding: 2rem 0;
 
       > .first-name__drawing {

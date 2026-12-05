@@ -23,11 +23,7 @@ import { useSelector } from 'react-redux';
 
 const PAGE_WIDTH_THRESHOLD = 500;
 
-const updateMetaTag = (
-  attribute: 'name' | 'property',
-  key: string,
-  content: string,
-) => {
+const updateMetaTag = (attribute: 'name' | 'property', key: string, content: string) => {
   const existing = document.head?.querySelector(`meta[${attribute}="${key}"]`);
 
   if (existing) {
@@ -50,13 +46,8 @@ const updateMetaTag = (
   return () => meta.remove();
 };
 
-const updateLinkTag = (
-  attribute: 'rel' | 'hreflang',
-  key: string,
-  href: string,
-) => {
-  const selector =
-    attribute === 'rel' ? `link[rel="${key}"]` : `link[hreflang="${key}"]`;
+const updateLinkTag = (attribute: 'rel' | 'hreflang', key: string, href: string) => {
+  const selector = attribute === 'rel' ? `link[rel="${key}"]` : `link[hreflang="${key}"]`;
   const existing = document.head?.querySelector(selector);
 
   if (existing) {
@@ -173,13 +164,11 @@ const Shop = (): React.Node => {
 
   const covers = [
     { q1: bookCover247, q2: bookCover494, q3: bookCover740 },
-    { q1: bookBackCover247, q2: bookBackCover494, q3: bookBackCover740 }
+    { q1: bookBackCover247, q2: bookBackCover494, q3: bookBackCover740 },
   ];
 
   return (
-    <div
-      className='page page-shop'
-      id='top'>
+    <div className='page page-shop' id='top'>
       <Header />
 
       <div className='page-shop__section page-shop__book'>
@@ -213,7 +202,8 @@ const Shop = (): React.Node => {
           alt="Photo d'Azélina Jaboulet-Vercherre"
           sizes='(max-width: 600px) 190px, (max-width: 900px) 379px, (max-width: 1400px) 569px, 758px'
           src={azelina4}
-          srcSet={`${azelina1} 190w, ${azelina2} 379w, ${azelina3} 569w, ${azelina4} 758w`} />
+          srcSet={`${azelina1} 190w, ${azelina2} 379w, ${azelina3} 569w, ${azelina4} 758w`}
+        />
         <div className='page-shop__about'>
           <div className='page-shop__about_title'>{Localizer.localize('shop.part_3.about_author')}</div>
           <div className='page-shop__about_bio'>{Localizer.localize('shop.part_3.author_bio')}</div>
@@ -233,16 +223,14 @@ const Shop = (): React.Node => {
                   key={`cover-img-${index}`}
                   src={cover.q1}
                   srcSet={`${cover.q1} 1x, ${cover.q2} 2x, ${cover.q3} 3x`}
-                  width={247} />
+                  width={247}
+                />
               ))}
             </div>
             <div className='book-cover__carousel'>
-              {covers.length > 1 ? covers.map((_, index) => <Bullet
-                index={index}
-                isFull={index === currentIndex}
-                isLight={false}
-                key={`cover-bullet-${index}`}
-                onClick={handleBulletOnClick} />) : null}
+              {covers.length > 1
+                ? covers.map((_, index) => <Bullet index={index} isFull={index === currentIndex} isLight={false} key={`cover-bullet-${index}`} onClick={handleBulletOnClick} />)
+                : null}
             </div>
             {/* eslint-enable react/no-array-index-key */}
           </div>
@@ -258,15 +246,12 @@ const Shop = (): React.Node => {
           <div className='egon-table__title'>{Localizer.localize('shop.part_4.egon_table_title')}</div>
           <div className='egon-table__paragraph'>{Localizer.localize('shop.part_4.egon_table_paragraph1')}</div>
           <div className='egon-table__paragraph'>{Localizer.localize('shop.part_4.egon_table_paragraph2')}</div>
-          <div
-            className='egon-table__paragraph final-paragraph'>{Localizer.localize('shop.part_4.egon_table_paragraph3')}</div>
-          <div
-            className='egon-table__paragraph contact'>
+          <div className='egon-table__paragraph final-paragraph'>{Localizer.localize('shop.part_4.egon_table_paragraph3')}</div>
+          <div className='egon-table__paragraph contact'>
             <span>{Localizer.localize('shop.part_4.contact')}</span>
-            <a
-              href='mailto:egon@egonparis.com'
-              rel='noopener noreferrer'
-              target='_blank'>egon@egonparis.com</a>
+            <a href='mailto:egon@egonparis.com' rel='noopener noreferrer' target='_blank'>
+              egon@egonparis.com
+            </a>
           </div>
         </div>
       </div>

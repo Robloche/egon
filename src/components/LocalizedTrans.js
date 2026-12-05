@@ -11,21 +11,11 @@ type LocalizedTransProps = {
   +options?: Record<string, mixed>,
 };
 
-const LocalizedTrans = ({
-  keyName,
-  options,
-  ...props
-}: LocalizedTransProps): React.Node => {
+const LocalizedTrans = ({ keyName, options, ...props }: LocalizedTransProps): React.Node => {
   const localizedString = Localizer.localize(keyName, options);
 
   /* eslint-disable react/jsx-props-no-spreading */
-  return (
-    <Trans
-      components={{ bold: <span className='bold' /> }}
-      defaults={localizedString}
-      i18nKey='this_key_will_never_exist'
-      {...props} />
-  );
+  return <Trans components={{ bold: <span className='bold' /> }} defaults={localizedString} i18nKey='this_key_will_never_exist' {...props} />;
 };
 
 export default LocalizedTrans;

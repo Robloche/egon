@@ -42,34 +42,16 @@ const Film = (): React.Node => {
 
   return (
     <div className='film'>
-      <video
-        autoPlay
-        muted={isMuted}
-        onCanPlay={showSkipButton}
-        onEnded={goToHome}
-        playsInline
-        preload='auto'>
-        <source
-          media='(orientation: landscape)'
-          src={horizontalFilm}
-          type='video/mp4' />
-        <source
-          media='(orientation: portrait)'
-          src={verticalFilm}
-          type='video/mp4' />
+      <video autoPlay muted={isMuted} onCanPlay={showSkipButton} onEnded={goToHome} playsInline preload='auto'>
+        <source media='(orientation: landscape)' src={horizontalFilm} type='video/mp4' />
+        <source media='(orientation: portrait)' src={verticalFilm} type='video/mp4' />
         Video not supported
       </video>
-      <HashLink
-        className='skip'
-        ref={buttonRef}
-        to={`/${language}/home`}>{Localizer.localize('film.skip_intro')}</HashLink>
-      <button
-        className='sound'
-        onClick={toggleSound}
-        type='button'>
-        <img
-          alt={isMuted ? 'Activer le son' : 'Couper le son'}
-          src={isMuted ? soundOff : soundOn} />
+      <HashLink className='skip' ref={buttonRef} to={`/${language}/home`}>
+        {Localizer.localize('film.skip_intro')}
+      </HashLink>
+      <button className='sound' onClick={toggleSound} type='button'>
+        <img alt={isMuted ? 'Activer le son' : 'Couper le son'} src={isMuted ? soundOff : soundOn} />
       </button>
     </div>
   );

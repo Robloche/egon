@@ -28,35 +28,28 @@ import { useSelector } from 'react-redux';
 
 const renderSectionFirstName = () => (
   <>
-    <div
-      className='page-agency__first-name page-agency__section'
-      data-id='first-name'>
+    <div className='page-agency__first-name page-agency__section' data-id='first-name'>
       <div className='side-title'>{Localizer.localize('agency.first_name.side_title')}</div>
       <div className='first-name__drawing'>
         <img
           alt='Egon by Séverine'
           sizes='(max-width: 900px) 144px, (max-width: 1200px) 287px, (max-width: 1400px) 430px, 573px'
           src={egon4}
-          srcSet={`${egon1} 144w, ${egon2} 287w, ${egon3} 430w, ${egon4} 573w`} />
+          srcSet={`${egon1} 144w, ${egon2} 287w, ${egon3} 430w, ${egon4} 573w`}
+        />
         <div className='first-name__copyright'>&#169; SB</div>
       </div>
-      <AnimatedText
-        classList='first-name__content'
-        direction='up'>
+      <AnimatedText classList='first-name__content' direction='up'>
         <div className='first-name__title title'>{Localizer.localize('agency.first_name.why_egon')}</div>
         <div className='first-name__paragraph text-balance'>{Localizer.localize('agency.first_name.paragraph1')}</div>
-        <div
-          className='first-name__paragraph paragraph-bold text-balance'>{Localizer.localize('agency.first_name.paragraph2')}</div>
+        <div className='first-name__paragraph paragraph-bold text-balance'>{Localizer.localize('agency.first_name.paragraph2')}</div>
         <div className='first-name__severine'>Séverine Breton Join-Diéterle</div>
         <div className='first-name__founder'>{Localizer.localize('agency.first_name.founder')}</div>
       </AnimatedText>
     </div>
     <div className='section__closing first-name__closing'>
       <div className='first-name__closing-content'>
-        <AnimatedText
-          classList='first-name__title title verbatim title-white'
-          direction='up'
-          stringKey='agency.first_name.closing' />
+        <AnimatedText classList='first-name__title title verbatim title-white' direction='up' stringKey='agency.first_name.closing' />
       </div>
     </div>
   </>
@@ -67,12 +60,8 @@ const renderSectionPhilosophy = () => (
     <div className='page-agency__grid-section section__left'>
       <div className='side-title'>{Localizer.localize('agency.philosophy.side_title')}</div>
     </div>
-    <div
-      className='page-agency__philosophy page-agency__grid-section'
-      data-id='philosophy'>
-      <AnimatedText
-        classList='philosophy__content'
-        direction='up'>
+    <div className='page-agency__philosophy page-agency__grid-section' data-id='philosophy'>
+      <AnimatedText classList='philosophy__content' direction='up'>
         <div className='philosophy__title title'>{Localizer.localize('agency.philosophy.title')}</div>
         <div className='exergue'>
           <div className='philosophy__paragraph-title'>{Localizer.localize('agency.philosophy.paragraph1_title')}</div>
@@ -90,16 +79,12 @@ const renderSectionPhilosophy = () => (
     <div className='page-agency__grid-section section__right' />
     <div className='section__closing philosophy__closing'>
       <div className='philosophy__closing-content'>
-        <AnimatedText
-          classList='philosophy__title title verbatim title-white'
-          direction='up'
-          stringKey='agency.philosophy.closing' />
+        <AnimatedText classList='philosophy__title title verbatim title-white' direction='up' stringKey='agency.philosophy.closing' />
         <div className='philosophy__contact'>
           <div>{Localizer.localize('agency.philosophy.contact_us')}</div>
-          <a
-            href='mailto:egon@egonparis.com'
-            rel='noopener noreferrer'
-            target='_blank'>egon@egonparis.com</a>
+          <a href='mailto:egon@egonparis.com' rel='noopener noreferrer' target='_blank'>
+            egon@egonparis.com
+          </a>
         </div>
       </div>
     </div>
@@ -115,9 +100,7 @@ const renderSectionManifest = () => {
       <div className='page-agency__grid-section section__left section__manifest'>
         <div className='side-title title-white'>{Localizer.localize('agency.manifest.side_title')}</div>
       </div>
-      <div
-        className='page-agency__manifest page-agency__grid-section'
-        data-id='manifest'>
+      <div className='page-agency__manifest page-agency__grid-section' data-id='manifest'>
         <div className='manifest__content'>
           <div className='manifest__title title'>
             <div>{Localizer.localize('agency.manifest.paragraph1_title')}</div>
@@ -139,9 +122,7 @@ const renderSectionManifest = () => {
             <div>{Localizer.localize('agency.manifest.paragraph3_title')}</div>
             <div className='manifest__title-line-number'>
               <div className='manifest__title-number'>{Localizer.localize('agency.manifest.paragraph3_number')}</div>
-              <div
-                className={clsx('manifest__title-line', 'right', inView && 'visible')}
-                ref={ref} />
+              <div className={clsx('manifest__title-line', 'right', inView && 'visible')} ref={ref} />
             </div>
           </div>
           <div className='manifest__text'>{Localizer.localize('agency.manifest.paragraph3_text')}</div>
@@ -158,14 +139,13 @@ const renderSectionManifest = () => {
 };
 
 const renderSectionFounder = () => (
-  <div
-    className='page-agency__team founder page-agency__section'
-    data-id='founder'>
+  <div className='page-agency__team founder page-agency__section' data-id='founder'>
     <img
       alt="Séverine Breton Join-Diéterle, fondatrice d'Egon Paris"
       sizes='(max-width: 600px) 200px, (max-width: 900px) 400px, (max-width: 1400px) 600px, 800px'
       src={severine4}
-      srcSet={`${severine1} 200w, ${severine2} 400w, ${severine3} 600w, ${severine4} 800w`} />
+      srcSet={`${severine1} 200w, ${severine2} 400w, ${severine3} 600w, ${severine4} 800w`}
+    />
     <div className='team__content founder'>
       <div className='team__title title'>Séverine Breton Join-Diéterle</div>
       <div className='team__label'>{Localizer.localize('agency.founder.title')}</div>
@@ -173,31 +153,28 @@ const renderSectionFounder = () => (
       <div className='team__paragraph'>{Localizer.localize('agency.founder.paragraph2')}</div>
       <div className='founder__contact'>
         <div>{Localizer.localize('agency.founder.contact_me')}</div>
-        <a
-          href='mailto:sbreton@egonparis.com'
-          rel='noopener noreferrer'
-          target='_blank'>sbreton@egonparis.com</a>
+        <a href='mailto:sbreton@egonparis.com' rel='noopener noreferrer' target='_blank'>
+          sbreton@egonparis.com
+        </a>
       </div>
     </div>
   </div>
 );
 
 const renderSectionCreativeDirector = () => (
-  <div
-    className='page-agency__team creative-director page-agency__section'
-    data-id='creative-director'>
+  <div className='page-agency__team creative-director page-agency__section' data-id='creative-director'>
     <div className='team__content creative-director'>
       <div className='team__title title'>Michele Bulgherini</div>
       <div className='team__label'>{Localizer.localize('agency.creative_director.title')}</div>
-      <div
-        className='team__paragraph paragraph-highlight'>{Localizer.localize('agency.creative_director.paragraph1')}</div>
+      <div className='team__paragraph paragraph-highlight'>{Localizer.localize('agency.creative_director.paragraph1')}</div>
       <div className='team__paragraph'>{Localizer.localize('agency.creative_director.paragraph2')}</div>
     </div>
     <img
       alt="Michele Bulgherini, directeur de création d'Egon Paris"
       sizes='(max-width: 600px) 200px, (max-width: 900px) 400px, (max-width: 1400px) 600px, 800px'
       src={michele4}
-      srcSet={`${michele1} 200w, ${michele2} 400w, ${michele3} 600w, ${michele4} 800w`} />
+      srcSet={`${michele1} 200w, ${michele2} 400w, ${michele3} 600w, ${michele4} 800w`}
+    />
   </div>
 );
 
@@ -214,9 +191,7 @@ const Home = (): React.Node => {
   }, []);
 
   return (
-    <div
-      className='page page-agency'
-      id='top'>
+    <div className='page page-agency' id='top'>
       <CarouselManifest />
       <Header />
       <CarouselClients />

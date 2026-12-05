@@ -28,7 +28,7 @@ const scrollTop = (el: HTMLElement, withHeader: boolean): void => {
   const yTarget = el.getBoundingClientRect().top + root.scrollTop;
   root.scrollTo({
     behavior: 'smooth',
-    top: yTarget - yOffset
+    top: yTarget - yOffset,
   });
 };
 
@@ -36,8 +36,4 @@ const scrollTopWithHeader = (el: HTMLElement): void => scrollTop(el, true);
 
 const scrollTopNoHeader = (el: HTMLElement): void => scrollTop(el, false);
 
-export {
-  delayedSetIds,
-  scrollTopWithHeader,
-  scrollTopNoHeader
-};
+export { delayedSetIds, scrollTopWithHeader, scrollTopNoHeader };

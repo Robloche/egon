@@ -11,9 +11,7 @@ const ShopConfirmation = (): React.Node => {
   useSelector((state) => state.language);
 
   return (
-    <div
-      className='page page-shop-confirmation'
-      id='top'>
+    <div className='page page-shop-confirmation' id='top'>
       <Header />
 
       <div className='page-shop-confirmation__content'>

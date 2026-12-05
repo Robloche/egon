@@ -1,18 +1,18 @@
 /* @flow */
 
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 
 const useWindowSize = (): [number, number] => {
   const [windowSize, setWindowSize] = useState({
     height: window.innerHeight,
-    width: window.innerWidth
+    width: window.innerWidth,
   });
 
   useEffect(() => {
     const handleResize = () => {
       setWindowSize({
         height: window.innerHeight,
-        width: window.innerWidth
+        width: window.innerWidth,
       });
     };
 

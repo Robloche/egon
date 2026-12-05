@@ -19,10 +19,10 @@
     &.sound {
       background-color: var(--black-transparent-10);
       border: 0;
-      border-radius: .2em;
+      border-radius: 0.2em;
       cursor: pointer;
       left: 2em;
-      padding: .1em .4em;
+      padding: 0.1em 0.4em;
       position: absolute;
       top: 2em;
       z-index: 1000;
@@ -47,9 +47,9 @@
     color: var(--white);
     cursor: pointer;
     display: none;
-    font: .8rem var(--font-family-body);
-    letter-spacing: .08rem;
-    padding: .5rem 1rem;
+    font: 0.8rem var(--font-family-body);
+    letter-spacing: 0.08rem;
+    padding: 0.5rem 1rem;
     position: absolute;
     text-transform: uppercase;
     text-decoration: none;

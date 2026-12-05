@@ -1,0 +1,13 @@
+{
+  "jsxSingleQuote": true,
+  "printWidth": 200,
+  "singleQuote": true,
+  "overrides": [
+    {
+      "files": ["*.js", "*.jsx"],
+      "options": {
+        "parser": "flow"
+      }
+    }
+  ]
+}

@@ -166,7 +166,7 @@
 
         a {
           color: var(--black);
-          margin-left: .4rem;
+          margin-left: 0.4rem;
         }
       }
     }
@@ -203,10 +203,7 @@
         .page-shop__background {
           /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
           background-image: url('../assets/images/shop/book-with-background_1400.png');
-          background-image: image-set(
-                  url('../assets/images/shop/book-with-background_1400.png') 1x,
-                  url('../assets/images/shop/book-with-background_1920.png') 1.5x
-          );
+          background-image: image-set(url('../assets/images/shop/book-with-background_1400.png') 1x, url('../assets/images/shop/book-with-background_1920.png') 1.5x);
           height: 581px;
         }
       }
@@ -214,10 +211,7 @@
       &.page-shop__book-zoom {
         /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
         background-image: url('../assets/images/shop/book-zoom_1400.png');
-        background-image: image-set(
-                url('../assets/images/shop/book-zoom_1400.png') 1x,
-                url('../assets/images/shop/book-zoom_1920.png') 1.5x
-        );
+        background-image: image-set(url('../assets/images/shop/book-zoom_1400.png') 1x, url('../assets/images/shop/book-zoom_1920.png') 1.5x);
         height: 583px;
       }
 
@@ -262,9 +256,9 @@
           /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
           background-image: url('../assets/images/shop/book-with-background_900.png');
           background-image: image-set(
-                  url('../assets/images/shop/book-with-background_900.png') 1x,
-                  url('../assets/images/shop/book-with-background_1400.png') 1.5x,
-                  url('../assets/images/shop/book-with-background_1920.png') 2x
+            url('../assets/images/shop/book-with-background_900.png') 1x,
+            url('../assets/images/shop/book-with-background_1400.png') 1.5x,
+            url('../assets/images/shop/book-with-background_1920.png') 2x
           );
           height: 374px;
         }
@@ -293,11 +287,7 @@
       &.page-shop__book-zoom {
         /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
         background-image: url('../assets/images/shop/book-zoom_900.png');
-        background-image: image-set(
-                url('../assets/images/shop/book-zoom_900.png') 1x,
-                url('../assets/images/shop/book-zoom_1400.png') 1.5x,
-                url('../assets/images/shop/book-zoom_1920.png') 2x
-        );
+        background-image: image-set(url('../assets/images/shop/book-zoom_900.png') 1x, url('../assets/images/shop/book-zoom_1400.png') 1.5x, url('../assets/images/shop/book-zoom_1920.png') 2x);
         height: 375px;
       }
     }
@@ -322,11 +312,11 @@
           }
 
           .page-shop__synopsis {
-            margin-block: .8rem;
+            margin-block: 0.8rem;
           }
 
           .page-shop__tagline {
-            font-size: .9rem;
+            font-size: 0.9rem;
             margin-bottom: 1rem;
           }
 
@@ -338,7 +328,7 @@
             }
 
             .stripe-buy-button {
-              padding: .2rem .5rem;
+              padding: 0.2rem 0.5rem;
             }
           }
         }
@@ -400,10 +390,7 @@
         .page-shop__background {
           /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
           background-image: url('../assets/images/shop/book-with-background-centered_400.png');
-          background-image: image-set(
-                  url('../assets/images/shop/book-with-background-centered_400.png') 1x,
-                  url('../assets/images/shop/book-with-background-centered_900.png') 2x
-          );
+          background-image: image-set(url('../assets/images/shop/book-with-background-centered_400.png') 1x, url('../assets/images/shop/book-with-background-centered_900.png') 2x);
           height: 233px;
         }
 
@@ -432,19 +419,19 @@
 
           .page-shop__title,
           .page-shop__author {
-            font-size: .9rem;
+            font-size: 0.9rem;
           }
 
           .page-shop__foreword {
-            font-size: .8rem;
+            font-size: 0.8rem;
           }
 
           .page-shop__synopsis {
-            margin-block: .7rem;
+            margin-block: 0.7rem;
           }
 
           .page-shop__tagline {
-            font-size: .8rem;
+            font-size: 0.8rem;
             margin-bottom: 1rem;
           }
 
@@ -461,10 +448,7 @@
       &.page-shop__book-zoom {
         /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
         background-image: url('../assets/images/shop/book-zoom_400.png');
-        background-image: image-set(
-                url('../assets/images/shop/book-zoom_400.png') 1x,
-                url('../assets/images/shop/book-zoom_900.png') 2x
-        );
+        background-image: image-set(url('../assets/images/shop/book-zoom_400.png') 1x, url('../assets/images/shop/book-zoom_900.png') 2x);
         height: 167px;
       }
     }

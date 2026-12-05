@@ -17,8 +17,7 @@ const renderHeader = () => (
   <div className='page-project__header'>
     <div className='project__introduction'>
       <div className='project__title'>{Localizer.localize('references.projects.relais_chateaux.title')}</div>
-      <div
-        className='project__description-huge'>{Localizer.localize('references.projects.relais_chateaux.subtitle2')}</div>
+      <div className='project__description-huge'>{Localizer.localize('references.projects.relais_chateaux.subtitle2')}</div>
       <div>{Localizer.localize('references.projects.relais_chateaux.description')}</div>
     </div>
   </div>
@@ -33,26 +32,10 @@ const renderStake = () => (
 
 const renderShots = () => (
   <div className='project__four-shots'>
-    <img
-      alt=''
-      sizes='296px'
-      src={image1}
-      srcSet={`${image1} 296w`} />
-    <img
-      alt=''
-      sizes='296px'
-      src={image2}
-      srcSet={`${image2} 296w`} />
-    <img
-      alt=''
-      sizes='296px'
-      src={image3}
-      srcSet={`${image3} 296w`} />
-    <img
-      alt=''
-      sizes='296px'
-      src={image4}
-      srcSet={`${image4} 296w`} />
+    <img alt='' sizes='296px' src={image1} srcSet={`${image1} 296w`} />
+    <img alt='' sizes='296px' src={image2} srcSet={`${image2} 296w`} />
+    <img alt='' sizes='296px' src={image3} srcSet={`${image3} 296w`} />
+    <img alt='' sizes='296px' src={image4} srcSet={`${image4} 296w`} />
   </div>
 );
 
@@ -62,11 +45,9 @@ const renderEnd = () => (
     <div className='project__cast'>
       <span>{Localizer.localize('references.projects.common.client')} @RelaisChâteaux</span>
     </div>
-    <a
-      className='project__contact'
-      href='mailto:egon@egonparis.com'
-      rel='noopener noreferrer'
-      target='_blank'>{Localizer.localize('references.projects.common.contact_us')}</a>
+    <a className='project__contact' href='mailto:egon@egonparis.com' rel='noopener noreferrer' target='_blank'>
+      {Localizer.localize('references.projects.common.contact_us')}
+    </a>
   </div>
 );
 
@@ -105,21 +86,11 @@ const ProjectRelaisChateaux = (): React.Node => {
     <>
       {renderHeader()}
       <figure>
-        <video
-          loop
-          preload='auto'
-          ref={videoRef}
-          src={projectRelaisChateaux} />
-        <div
-          className={clsx('video__overlay', !isPaused && 'video__overlay-clickable')}
-          onClick={handleOverlayOnClick}>
+        <video loop preload='auto' ref={videoRef} src={projectRelaisChateaux} />
+        <div className={clsx('video__overlay', !isPaused && 'video__overlay-clickable')} onClick={handleOverlayOnClick}>
           {isPaused ? (
-            <button
-              onClick={handleButtonOnClick}
-              type='button'>
-              <img
-                alt=''
-                src={play} />
+            <button onClick={handleButtonOnClick} type='button'>
+              <img alt='' src={play} />
             </button>
           ) : null}
         </div>

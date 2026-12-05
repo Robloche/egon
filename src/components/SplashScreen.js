@@ -56,10 +56,9 @@ const SplashScreen = (): React.Node => {
   return (
     <div className={clsx('splash-screen', fadeOut && 'fade-out')}>
       <div className='image-container'>
-        {frames.map((frame, index) => <img
-          alt='Logo Egon Paris'
-          key={index}
-          src={frame} />)}
+        {frames.map((frame, index) => (
+          <img alt='Logo Egon Paris' key={index} src={frame} />
+        ))}
       </div>
     </div>
   );

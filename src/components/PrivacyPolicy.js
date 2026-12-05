@@ -4,16 +4,14 @@ import './LegalNotice.scss';
 import * as React from 'react';
 import Footer from './Footer';
 import Header from './Header';
-import {Localizer} from '../helpers/localizer';
-import {useSelector} from 'react-redux';
+import { Localizer } from '../helpers/localizer';
+import { useSelector } from 'react-redux';
 
 const PrivacyPolicy = (): React.Node => {
   useSelector((state) => state.language);
 
   return (
-    <div
-      className='page page-legal-notice'
-      id='top'>
+    <div className='page page-legal-notice' id='top'>
       <Header />
       <div className='legal-notice__container'>
         <div className='legal-notice__title page-title'>{Localizer.localize('privacy_policy.title')}</div>
@@ -39,10 +37,9 @@ const PrivacyPolicy = (): React.Node => {
         </ul>
         <div className='legal-notice__paragraph paragraph-bold'>
           <span>{Localizer.localize('privacy_policy.goal_paragraph3')}</span>
-          <a
-            href='mailto:egon@egonparis.com'
-            rel='noopener noreferrer'
-            target='_blank'>egon@egonparis.com</a>
+          <a href='mailto:egon@egonparis.com' rel='noopener noreferrer' target='_blank'>
+            egon@egonparis.com
+          </a>
         </div>
         <div className='legal-notice__title'>{Localizer.localize('privacy_policy.confidentiality_title')}</div>
         <div className='legal-notice__paragraph'>{Localizer.localize('privacy_policy.confidentiality_paragraph1')}</div>
@@ -60,10 +57,11 @@ const PrivacyPolicy = (): React.Node => {
         <div className='legal-notice__paragraph paragraph-center paragraph-address'>EGON PARIS</div>
         <div className='legal-notice__paragraph paragraph-center paragraph-address'>{Localizer.localize('privacy_policy.address1')}</div>
         <div className='legal-notice__paragraph paragraph-center paragraph-address'>{Localizer.localize('privacy_policy.address2')}</div>
-        <div className='legal-notice__paragraph paragraph-center'><a
-          href='mailto:egon@egonparis.com'
-          rel='noopener noreferrer'
-          target='_blank'>egon@egonparis.com</a></div>
+        <div className='legal-notice__paragraph paragraph-center'>
+          <a href='mailto:egon@egonparis.com' rel='noopener noreferrer' target='_blank'>
+            egon@egonparis.com
+          </a>
+        </div>
         <div className='legal-notice__paragraph'>{Localizer.localize('privacy_policy.your_rights_paragraph3')}</div>
         <div className='legal-notice__title'>{Localizer.localize('privacy_policy.cookies_title')}</div>
         <div className='legal-notice__paragraph'>{Localizer.localize('privacy_policy.cookies_paragraph1')}</div>
@@ -78,16 +76,16 @@ const PrivacyPolicy = (): React.Node => {
         <div className='legal-notice__paragraph paragraph-center paragraph-address'>EGON PARIS</div>
         <div className='legal-notice__paragraph paragraph-center paragraph-address'>{Localizer.localize('privacy_policy.address1')}</div>
         <div className='legal-notice__paragraph paragraph-center paragraph-address'>{Localizer.localize('privacy_policy.address2')}</div>
-        <div className='legal-notice__paragraph paragraph-center'><a
-          href='mailto:egon@egonparis.com'
-          rel='noopener noreferrer'
-          target='_blank'>egon@egonparis.com</a></div>
+        <div className='legal-notice__paragraph paragraph-center'>
+          <a href='mailto:egon@egonparis.com' rel='noopener noreferrer' target='_blank'>
+            egon@egonparis.com
+          </a>
+        </div>
         <div className='legal-notice__paragraph'>
           <span>{Localizer.localize('privacy_policy.applicable_law_paragraph3')}</span>
-          <a
-            href='https://www.cnil.fr'
-            rel='noopener noreferrer'
-            target='_blank'>www.cnil.fr</a>
+          <a href='https://www.cnil.fr' rel='noopener noreferrer' target='_blank'>
+            www.cnil.fr
+          </a>
         </div>
       </div>
       <Footer />

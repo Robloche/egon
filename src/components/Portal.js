@@ -1,13 +1,13 @@
 /* @flow */
 
 import * as React from 'react';
-import {createPortal} from 'react-dom';
+import { createPortal } from 'react-dom';
 
 type PortalProps = {|
-  +children: React.Node
+  +children: React.Node,
 |};
 
-function Portal({children}: PortalProps): React.Node {
+function Portal({ children }: PortalProps): React.Node {
   const [portalElt, setPortalElt] = React.useState<HTMLDivElement | null>(null);
 
   React.useEffect(() => {

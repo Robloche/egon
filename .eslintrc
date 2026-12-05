@@ -26,7 +26,8 @@
   },
   "extends": [
     "eslint:all",
-    "plugin:react/all"
+    "plugin:react/all",
+    "prettier"
   ],
   "rules": {
     "array-element-newline": [
@@ -170,7 +171,7 @@
       "error",
       {
         "blocks": "never",
-        "classes": "always",
+        "classes": "never",
         "switches": "never"
       }
     ],
@@ -189,13 +190,6 @@
     "react/forbid-component-props": "off",
     "react/function-component-definition": [
       0
-    ],
-    "react/jsx-closing-bracket-location": [
-      1,
-      {
-        "selfClosing": "after-props",
-        "nonEmpty": "after-props"
-      }
     ],
     "react/jsx-closing-tag-location": "off",
     "react/jsx-filename-extension": [
@@ -248,10 +242,6 @@
         ]
       }
     ],
-    "react-hooks/exhaustive-deps": "warn",
-    "space-before-function-paren": [
-      "error",
-      "never"
-    ]
+    "react-hooks/exhaustive-deps": "warn"
   }
 }

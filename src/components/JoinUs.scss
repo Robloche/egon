@@ -35,9 +35,10 @@
   .page-join-us {
     > .page-join-us__content {
       display: grid;
-      grid-template: 'title logo' 120px
-                     '.     content'
-                     / 4rem 1fr;
+      grid-template:
+        'title logo' 120px
+        '.     content'
+        / 4rem 1fr;
       padding: 4rem 0;
 
       > img {
@@ -55,9 +56,10 @@
 @media (width <= 500px) {
   .page-join-us {
     > .page-join-us__content {
-      grid-template: 'title logo' 120px
-                     '.     content'
-                     / 2rem 1fr;
+      grid-template:
+        'title logo' 120px
+        '.     content'
+        / 2rem 1fr;
     }
   }
 }

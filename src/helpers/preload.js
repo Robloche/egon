@@ -26,6 +26,4 @@ const preloadCarouselImages = (name: string, count: number): void => {
   }
 };
 
-export {
-  preloadCarouselImages
-};
+export { preloadCarouselImages };

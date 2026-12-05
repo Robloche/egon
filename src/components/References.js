@@ -30,30 +30,19 @@ type ProjectDataType = {|
 |};
 /* eslint-enable react/require-default-props */
 
-const renderProject = ({
-  images = [],
-  imageAltText,
-  isReversed = false,
-  language,
-  name,
-  video
-}: ProjectDataType): React.Node => {
+const renderProject = ({ images = [], imageAltText, isReversed = false, language, name, video }: ProjectDataType): React.Node => {
   const [imageXXS, imageXS, imageS, image] = images;
 
-  const illustrationElt = video ?
-    <video
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload='auto'
-      src={video} />
-    :
+  const illustrationElt = video ? (
+    <video autoPlay loop muted playsInline preload='auto' src={video} />
+  ) : (
     <img
       alt={imageAltText}
       sizes='(max-width: 800px) 168px, (max-width: 1100px) 384px, (max-width: 1400px) 600px, 848px'
       src={image}
-      srcSet={`${imageXXS} 168w, ${imageXS} 384w, ${imageS} 600w, ${image} 848w`} />;
+      srcSet={`${imageXXS} 168w, ${imageXS} 384w, ${imageS} 600w, ${image} 848w`}
+    />
+  );
 
   return (
     <div className={clsx('page-references__project', isReversed && 'reversed')}>
@@ -66,9 +55,9 @@ const renderProject = ({
           <br />
           {Localizer.localize(`references.projects.${name}.description2`)}
         </div>
-        <HashLink
-          className='underlined'
-          to={`/${language}/projects/${name}#top`}>{Localizer.localize('references.projects.more')}</HashLink>
+        <HashLink className='underlined' to={`/${language}/projects/${name}#top`}>
+          {Localizer.localize('references.projects.more')}
+        </HashLink>
       </div>
     </div>
   );
@@ -82,21 +71,21 @@ const renderSectionProjects = (language: string) => (
       images: [projectChateauMontrose168, projectChateauMontrose384, projectChateauMontrose600, projectChateauMontrose848],
       isReversed: true,
       language,
-      name: 'chateau_montrose'
+      name: 'chateau_montrose',
     })}
     {/* Egon x Moët & Chandon */}
     {renderProject({
       imageAltText: 'Étiquette de bouteille de champagne Moët & Chandon Grand Vintage 2015',
       images: [projectMoet168, projectMoet384, projectMoet600, projectMoet848],
       language,
-      name: 'moet'
+      name: 'moet',
     })}
     {/* Egon x Relais & Châteaux */}
     {renderProject({
       isReversed: true,
       language,
       name: 'relais_chateaux',
-      video: projectRelaisChateaux
+      video: projectRelaisChateaux,
     })}
   </div>
 );
@@ -105,17 +94,12 @@ const References = (): React.Node => {
   const language = useSelector((state) => state.language);
 
   return (
-    <div
-      className='page page-references'
-      id='top'>
+    <div className='page page-references' id='top'>
       <Header />
       <div className='page-references__container'>
         {renderSectionProjects(language)}
         <div className='page-references__closing'>
-          <AnimatedText
-            classList='title verbatim'
-            direction='up'
-            stringKey='references.projects.closing' />
+          <AnimatedText classList='title verbatim' direction='up' stringKey='references.projects.closing' />
         </div>
       </div>
       <Footer />
