@@ -4,8 +4,28 @@
 
     <!-- 0. Root Splash Screen -->
     <url>
-        <loc>https://egonparis.com/</loc>
-        <lastmod>2026-12-05</lastmod>
+        <loc>https://egonparis.com/fr</loc>
+        <lastmod>2026-12-07</lastmod>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en" />
+        <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/" />
+    </url>
+    <url>
+        <loc>https://egonparis.com/en</loc>
+        <lastmod>2026-12-07</lastmod>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en" />
+        <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/" />
+    </url>
+    <url>
+        <loc>https://egonparis.com/it</loc>
+        <lastmod>2026-12-07</lastmod>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en" />
+        <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/" />
     </url>
 
     <!-- 1. Home -->

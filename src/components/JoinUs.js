@@ -5,6 +5,7 @@ import * as React from 'react';
 import Footer from './Footer';
 import Header from './Header';
 import { Localizer } from '../helpers/localizer';
+import SeoHead from './SeoHead';
 import logoLarge from '../assets/images/logo_400.png';
 import logoSmall from '../assets/images/logo_200.png';
 import { useSelector } from 'react-redux';
@@ -14,6 +15,7 @@ const JoinUs = (): React.Node => {
 
   return (
     <div className='page page-join-us' id='top'>
+      <SeoHead path='/join-us' title={Localizer.localize('footer.join_us', { skipNbsp: true })}/>
       <Header />
       <div className='page-join-us__content'>
         <div className='section__left'>

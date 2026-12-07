@@ -8,6 +8,7 @@ import CarouselManifest from './CarouselManifest';
 import Footer from './Footer';
 import Header from './Header';
 import { Localizer } from '../helpers/localizer';
+import SeoHead from './SeoHead';
 import clsx from 'clsx';
 import { delayedSetIds } from '../helpers/scroll';
 import egon1 from '../assets/images/homepage/egon-by-severine_144.png';
@@ -192,6 +193,7 @@ const Home = (): React.Node => {
 
   return (
     <div className='page page-agency' id='top'>
+      <SeoHead path='/' />
       <CarouselManifest />
       <Header />
       <CarouselClients />

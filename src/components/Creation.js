@@ -6,6 +6,7 @@ import AnimatedText from './AnimatedText';
 import Footer from './Footer';
 import Header from './Header';
 import { Localizer } from '../helpers/localizer';
+import SeoHead from './SeoHead';
 import creationFace1400 from '../assets/images/creation/creation1_1400.png';
 import creationFace1920 from '../assets/images/creation/creation1_1920.png';
 import creationFace400 from '../assets/images/creation/creation1_400.png';
@@ -61,6 +62,7 @@ const renderSectionCustomers = () => (
 
 const Creation = (): React.Node => (
   <div className='page page-creation' id='top'>
+    <SeoHead path='/creation' title={Localizer.localize('menu.creation.label', { skipNbsp: true })}/>
     <Header />
     <div className='page-creation__container'>
       {renderSectionIntroduction()}

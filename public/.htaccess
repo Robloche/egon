@@ -1,8 +1,14 @@
 RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirect HTTP or www.egonparis.com to https://egonparis.com in a single 301 redirect
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.egonparis\.com$ [NC]
+RewriteRule ^(.*)$ https://egonparis.com/$1 [L,R=301]
+
+# Serve existing files and directories directly (including sitemap.xml and robots.txt)
 RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]
 RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d
 RewriteRule ^ - [L]
 
+# Fallback all other routes to React's index.html
 RewriteRule ^ /index.html [L]

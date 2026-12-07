@@ -6,6 +6,7 @@ import Footer from './Footer';
 import { HashLink } from 'react-router-hash-link';
 import Header from './Header';
 import { Localizer } from '../helpers/localizer';
+import SeoHead from './SeoHead';
 import { scrollTopWithHeader } from '../helpers/scroll';
 import { useSelector } from 'react-redux';
 
@@ -14,6 +15,7 @@ const LegalNotice = (): React.Node => {
 
   return (
     <div className='page page-legal-notice' id='top'>
+      <SeoHead path='/legal-notice' title={Localizer.localize('footer.legal_notice', { skipNbsp: true })}/>
       <Header />
       <div className='legal-notice__container'>
         <div className='legal-notice__title page-title'>{Localizer.localize('legal_notice.title')}</div>

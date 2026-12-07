@@ -6,6 +6,7 @@ import AnimatedText from './AnimatedText';
 import Footer from './Footer';
 import Header from './Header';
 import { Localizer } from '../helpers/localizer';
+import SeoHead from './SeoHead';
 import { useSelector } from 'react-redux';
 
 const renderSectionStrategy = () => (
@@ -207,6 +208,7 @@ const Expertises = (): React.Node => {
 
   return (
     <div className='page page-expertises' id='top'>
+      <SeoHead path='/expertises' title={Localizer.localize('menu.expertises.label', { skipNbsp: true })}/>
       <Header />
       <div className='page-expertises__container'>
         {renderSectionStrategy()}

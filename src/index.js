@@ -11,6 +11,8 @@ import translationEn from './locales/en.json';
 import translationFr from './locales/fr.json';
 import translationIt from './locales/it.json';
 
+export const SUPPORTED_LANGS = ['fr', 'en', 'it'];
+
 const translations = Object.freeze({
   en: translationEn,
   fr: translationFr,
@@ -20,7 +22,7 @@ const translations = Object.freeze({
 const mainElement: ?HTMLElement = document.querySelector('.root');
 if (mainElement) {
   // Initialize the localization module
-  Localizer.initialize(['fr', 'en', 'it'], translations).then((i18n) => {
+  Localizer.initialize(SUPPORTED_LANGS, translations).then((i18n) => {
     ReactDOM.createRoot(mainElement).render(
       <React.StrictMode>
         <I18nextProvider i18n={i18n}>

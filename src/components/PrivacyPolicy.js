@@ -5,6 +5,7 @@ import * as React from 'react';
 import Footer from './Footer';
 import Header from './Header';
 import { Localizer } from '../helpers/localizer';
+import SeoHead from './SeoHead';
 import { useSelector } from 'react-redux';
 
 const PrivacyPolicy = (): React.Node => {
@@ -12,6 +13,7 @@ const PrivacyPolicy = (): React.Node => {
 
   return (
     <div className='page page-legal-notice' id='top'>
+      <SeoHead path='/privacy-policy' title={Localizer.localize('footer.privacy_policy', { skipNbsp: true })}/>
       <Header />
       <div className='legal-notice__container'>
         <div className='legal-notice__title page-title'>{Localizer.localize('privacy_policy.title')}</div>

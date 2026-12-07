@@ -5,6 +5,7 @@ import * as React from 'react';
 import { useCallback, useRef } from 'react';
 import { HashLink } from 'react-router-hash-link';
 import { Localizer } from '../helpers/localizer';
+import SeoHead from './SeoHead';
 import horizontalFilm from '../assets/videos/egon-film-horizontal.mp4';
 import soundOff from '../assets/images/sound-off.png';
 import soundOn from '../assets/images/sound-on.png';
@@ -42,6 +43,8 @@ const Film = (): React.Node => {
 
   return (
     <div className='film'>
+      <SeoHead path='/' />
+
       <video autoPlay muted={isMuted} onCanPlay={showSkipButton} onEnded={goToHome} playsInline preload='auto'>
         <source media='(orientation: landscape)' src={horizontalFilm} type='video/mp4' />
         <source media='(orientation: portrait)' src={verticalFilm} type='video/mp4' />

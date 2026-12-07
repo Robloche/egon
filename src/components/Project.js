@@ -9,6 +9,7 @@ import { Localizer } from '../helpers/localizer';
 import ProjectChateauMontrose from './ProjectChateauMontrose';
 import ProjectMoet from './ProjectMoet';
 import ProjectRelaisChateaux from './ProjectRelaisChateaux';
+import SeoHead from './SeoHead';
 import { useCallback } from 'react';
 import { useSelector } from 'react-redux';
 
@@ -31,6 +32,7 @@ const Project = (): React.Node => {
 
   return (
     <div className='page page-project' id='top'>
+      <SeoHead path={`/projects/${name}`} title={Localizer.localize(`references.projects.${name}.title`, { skipNbsp: true })} />
       <Header />
       {Projects[name]}
       <button className='outlined-button' onClick={goToReferences} type='button'>

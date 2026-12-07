@@ -29,6 +29,8 @@
         .page-shop__title,
         .page-shop__author {
           font-size: 2rem;
+          font-weight: inherit;
+          margin: 0;
         }
 
         .page-shop__foreword {
@@ -256,9 +258,9 @@
           /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
           background-image: url('../assets/images/shop/book-with-background_900.png');
           background-image: image-set(
-            url('../assets/images/shop/book-with-background_900.png') 1x,
-            url('../assets/images/shop/book-with-background_1400.png') 1.5x,
-            url('../assets/images/shop/book-with-background_1920.png') 2x
+                  url('../assets/images/shop/book-with-background_900.png') 1x,
+                  url('../assets/images/shop/book-with-background_1400.png') 1.5x,
+                  url('../assets/images/shop/book-with-background_1920.png') 2x
           );
           height: 374px;
         }

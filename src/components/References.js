@@ -7,6 +7,7 @@ import Footer from './Footer';
 import { HashLink } from 'react-router-hash-link';
 import Header from './Header';
 import { Localizer } from '../helpers/localizer';
+import SeoHead from './SeoHead';
 import clsx from 'clsx';
 import projectChateauMontrose168 from '../assets/images/projects/chateau-montrose/intro_168.png';
 import projectChateauMontrose384 from '../assets/images/projects/chateau-montrose/intro_384.png';
@@ -95,6 +96,7 @@ const References = (): React.Node => {
 
   return (
     <div className='page page-references' id='top'>
+      <SeoHead path='/references' title={Localizer.localize('menu.references.label', { skipNbsp: true })} />
       <Header />
       <div className='page-references__container'>
         {renderSectionProjects(language)}

@@ -7,6 +7,7 @@ import { HashLink } from 'react-router-hash-link';
 import Header from './Header';
 import LocalizedTrans from './LocalizedTrans';
 import { Localizer } from '../helpers/localizer';
+import SeoHead from './SeoHead';
 import bucketGlass from '../assets/images/egon-editions/bucket-glass_427.png';
 import glasses from '../assets/images/egon-editions/glasses_427.png';
 import pot from '../assets/images/egon-editions/pot_427.png';
@@ -22,6 +23,7 @@ const EgonEditions = (): React.Node => {
 
   return (
     <div className='page page-egon-editions' id='top'>
+      <SeoHead path='/egon-editions' title={Localizer.localize('menu.egon_editions.label', { skipNbsp: true })}/>
       <Header />
       <div className='page-egon-editions__container'>
         <div className='egon-editions__title'>{Localizer.localize('egon_editions.title')}</div>

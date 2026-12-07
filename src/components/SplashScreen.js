@@ -5,6 +5,7 @@ import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { PAGE_COUNT as CLIENTS_PAGE_COUNT } from './CarouselClients';
 import { PAGE_COUNT as MANIFEST_PAGE_COUNT } from './CarouselManifest';
+import SeoHead from './SeoHead';
 import clsx from 'clsx';
 import frame1 from '../assets/images/splashscreen/egon-frame1.png';
 import frame2 from '../assets/images/splashscreen/egon-frame2.png';
@@ -55,6 +56,7 @@ const SplashScreen = (): React.Node => {
   /* eslint-disable react/no-array-index-key */
   return (
     <div className={clsx('splash-screen', fadeOut && 'fade-out')}>
+      <SeoHead path='/splash-screen' robots='noindex, nofollow' />
       <div className='image-container'>
         {frames.map((frame, index) => (
           <img alt='Logo Egon Paris' key={index} src={frame} />
