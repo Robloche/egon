@@ -342,8 +342,11 @@ references.projects.rothschild.subtitle;Création & Production
 references.projects.rothschild.title;Egon x Barons de Rothschild Champagne
 references.projects.paragraph;Nous aimons ce que vous aimez à travers vos yeux, votre histoire, votre sens, vos sens. Notre inspiration naît d'ailleurs, d'ici, de votre héritage, de vos mots surtout qui nous guident à chaque pas de notre réflexion. Nous revendiquons la justesse, la cohérence, la longévité.
 references.projects.title;La création est un parcours. Un parcours de sens, de culture, d'imaginaire. L'issue est plurielle, protéiforme.
-shop.meta_description;Commandez « Le Dîner de verre » d'Azélina Jaboulet-Vercherre aux éditions EGON Éditions (ISBN 979-1-099-07960-2). Un roman à huis clos où l’art de recevoir devient l’art de se révéler.
-shop.meta_description_short;Commandez « Le Dîner de verre » d'Azélina Jaboulet-Vercherre aux éditions EGON Éditions (ISBN 979-1-099-07960-2).
+seo.default_title;Egon Paris – Agence Conseil en communication
+seo.meta_description.default;Egon Paris, Agence Conseil en communication, dédiée à l'art de vivre, libre, créative et engagée.
+seo.meta_description.shop;Commandez « Le Dîner de verre » d'Azélina Jaboulet-Vercherre aux éditions EGON Éditions (ISBN 979-1-099-07960-2). Un roman à huis clos où l’art de recevoir devient l’art de se révéler.
+seo.meta_description.shop_short;Commandez « Le Dîner de verre » d'Azélina Jaboulet-Vercherre aux éditions EGON Éditions (ISBN 979-1-099-07960-2).
+seo.title.shop_confirmation;Confirmation d'achat
 shop.part_1.title;Le Dîner de verre
 shop.part_1.author;Azélina Jaboulet-Vercherre
 shop.part_1.foreword;Préface de Stéphane Derenoncourt

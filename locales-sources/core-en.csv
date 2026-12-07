@@ -342,8 +342,11 @@ references.projects.rothschild.subtitle;Creation & Production
 references.projects.rothschild.title;Egon x Barons de Rothschild Champagne
 references.projects.paragraph;We love what you love through your eyes, your story, your meaning and your senses. We are inspired by faraway places, here, your heritage and, most of all, your words which guide every step of the creative process. We advocate precision, coherence and longevity.
 references.projects.title;Design is a journey. A journey of meaning, culture and imagination. The outcome is multi-faceted and shapeshifting.
-shop.meta_description;Order "Le Dîner de verre" by Azélina Jaboulet-Vercherre, published by EGON Éditions (ISBN 979-1-099-07960-2). A closed-door novel where the art of hosting becomes the art of revealing oneself.
-shop.meta_description_short;Order "Le Dîner de verre" by Azélina Jaboulet-Vercherre, published by EGON Éditions (ISBN 979-1-099-07960-2).
+seo.default_title;Egon Paris – Advertising Agency
+seo.meta_description.default;Egon Paris, an Advertising Agency dedicated to the art of living, independent, creative, and committed.
+seo.meta_description.shop;Order "Le Dîner de verre" by Azélina Jaboulet-Vercherre, published by EGON Éditions (ISBN 979-1-099-07960-2). A closed-door novel where the art of hosting becomes the art of revealing oneself.
+seo.meta_description.shop_short;Order "Le Dîner de verre" by Azélina Jaboulet-Vercherre, published by EGON Éditions (ISBN 979-1-099-07960-2).
+seo.title.shop_confirmation;Order confirmation
 shop.part_1.title;Le Dîner de verre
 shop.part_1.author;Azélina Jaboulet-Vercherre
 shop.part_1.foreword;Préface de Stéphane Derenoncourt
