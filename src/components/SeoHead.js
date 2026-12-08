@@ -93,7 +93,7 @@ const addJsonLdScript = (schema: Object) => {
 
 const SeoHead = ({
   author,
-  description = Localizer.localize('seo.default_description', { skipNbsp: true }),
+  description = Localizer.localize('seo.meta_description.default', { skipNbsp: true }),
   extraMeta = EMPTY_EXTRA_META,
   image = `${BASE_URL}/meta-image.png`,
   jsonLd,
