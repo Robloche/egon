@@ -6,26 +6,26 @@
     <url>
         <loc>https://egonparis.com/fr</loc>
         <lastmod>2026-12-07</lastmod>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr" />
-        <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en" />
-        <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it" />
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/" />
+        <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr"/>
     </url>
     <url>
         <loc>https://egonparis.com/en</loc>
         <lastmod>2026-12-07</lastmod>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr" />
-        <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en" />
-        <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it" />
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/" />
+        <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr"/>
     </url>
     <url>
         <loc>https://egonparis.com/it</loc>
         <lastmod>2026-12-07</lastmod>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr" />
-        <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en" />
-        <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it" />
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/" />
+        <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr"/>
     </url>
 
     <!-- 1. Home -->
@@ -35,7 +35,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/home"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/home"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/home"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/home"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/home"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/home</loc>
@@ -43,7 +43,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/home"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/home"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/home"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/home"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/home"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/home</loc>
@@ -51,7 +51,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/home"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/home"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/home"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/home"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/home"/>
     </url>
 
     <!-- 2. Expertises -->
@@ -61,7 +61,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/expertises"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/expertises"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/expertises"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/expertises"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/expertises"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/expertises</loc>
@@ -69,7 +69,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/expertises"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/expertises"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/expertises"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/expertises"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/expertises"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/expertises</loc>
@@ -77,7 +77,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/expertises"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/expertises"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/expertises"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/expertises"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/expertises"/>
     </url>
 
     <!-- 3. Creation -->
@@ -87,7 +87,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/creation"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/creation"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/creation"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/creation"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/creation"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/creation</loc>
@@ -95,7 +95,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/creation"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/creation"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/creation"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/creation"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/creation"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/creation</loc>
@@ -103,7 +103,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/creation"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/creation"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/creation"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/creation"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/creation"/>
     </url>
 
     <!-- 4. References -->
@@ -113,7 +113,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/references"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/references"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/references"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/references"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/references"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/references</loc>
@@ -121,7 +121,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/references"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/references"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/references"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/references"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/references"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/references</loc>
@@ -129,7 +129,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/references"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/references"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/references"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/references"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/references"/>
     </url>
 
     <!-- 5. Project: Chateau Montrose -->
@@ -139,7 +139,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/projects/chateau_montrose"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/projects/chateau_montrose"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/projects/chateau_montrose"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/projects/chateau_montrose"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/projects/chateau_montrose"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/projects/chateau_montrose</loc>
@@ -147,7 +147,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/projects/chateau_montrose"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/projects/chateau_montrose"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/projects/chateau_montrose"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/projects/chateau_montrose"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/projects/chateau_montrose"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/projects/chateau_montrose</loc>
@@ -155,7 +155,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/projects/chateau_montrose"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/projects/chateau_montrose"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/projects/chateau_montrose"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/projects/chateau_montrose"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/projects/chateau_montrose"/>
     </url>
 
     <!-- 6. Project: Moet -->
@@ -165,7 +165,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/projects/moet"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/projects/moet"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/projects/moet"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/projects/moet"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/projects/moet"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/projects/moet</loc>
@@ -173,7 +173,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/projects/moet"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/projects/moet"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/projects/moet"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/projects/moet"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/projects/moet"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/projects/moet</loc>
@@ -181,7 +181,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/projects/moet"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/projects/moet"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/projects/moet"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/projects/moet"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/projects/moet"/>
     </url>
 
     <!-- 7. Project: Relais & Chateaux -->
@@ -191,7 +191,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/projects/relais_chateaux"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/projects/relais_chateaux"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/projects/relais_chateaux"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/projects/relais_chateaux"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/projects/relais_chateaux"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/projects/relais_chateaux</loc>
@@ -199,7 +199,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/projects/relais_chateaux"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/projects/relais_chateaux"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/projects/relais_chateaux"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/projects/relais_chateaux"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/projects/relais_chateaux"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/projects/relais_chateaux</loc>
@@ -207,7 +207,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/projects/relais_chateaux"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/projects/relais_chateaux"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/projects/relais_chateaux"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/projects/relais_chateaux"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/projects/relais_chateaux"/>
     </url>
 
     <!-- 8. Egon Editions -->
@@ -217,7 +217,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/egon-editions"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/egon-editions"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/egon-editions"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/egon-editions"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/egon-editions"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/egon-editions</loc>
@@ -225,7 +225,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/egon-editions"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/egon-editions"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/egon-editions"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/egon-editions"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/egon-editions"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/egon-editions</loc>
@@ -233,7 +233,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/egon-editions"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/egon-editions"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/egon-editions"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/egon-editions"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/egon-editions"/>
     </url>
 
     <!-- 9. Shop -->
@@ -243,7 +243,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/shop"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/shop"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/shop"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/shop"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/shop"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/shop</loc>
@@ -251,7 +251,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/shop"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/shop"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/shop"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/shop"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/shop"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/shop</loc>
@@ -259,7 +259,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/shop"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/shop"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/shop"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/shop"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/shop"/>
     </url>
 
     <!-- 10. Contact -->
@@ -269,7 +269,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/contact"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/contact"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/contact"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/contact"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/contact"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/contact</loc>
@@ -277,7 +277,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/contact"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/contact"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/contact"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/contact"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/contact"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/contact</loc>
@@ -285,7 +285,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/contact"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/contact"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/contact"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/contact"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/contact"/>
     </url>
 
     <!-- 11. Join Us -->
@@ -295,7 +295,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/join-us"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/join-us"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/join-us"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/join-us"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/join-us"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/join-us</loc>
@@ -303,7 +303,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/join-us"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/join-us"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/join-us"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/join-us"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/join-us"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/join-us</loc>
@@ -311,7 +311,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/join-us"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/join-us"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/join-us"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/join-us"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/join-us"/>
     </url>
 
     <!-- 12. Legal Notice -->
@@ -321,7 +321,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/legal-notice"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/legal-notice"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/legal-notice"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/legal-notice"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/legal-notice"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/legal-notice</loc>
@@ -329,7 +329,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/legal-notice"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/legal-notice"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/legal-notice"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/legal-notice"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/legal-notice"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/legal-notice</loc>
@@ -337,7 +337,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/legal-notice"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/legal-notice"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/legal-notice"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/legal-notice"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/legal-notice"/>
     </url>
 
     <!-- 13. Privacy Policy -->
@@ -347,7 +347,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/privacy-policy"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/privacy-policy"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/privacy-policy"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/privacy-policy"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/privacy-policy"/>
     </url>
     <url>
         <loc>https://egonparis.com/en/privacy-policy</loc>
@@ -355,7 +355,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/privacy-policy"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/privacy-policy"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/privacy-policy"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/privacy-policy"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/privacy-policy"/>
     </url>
     <url>
         <loc>https://egonparis.com/it/privacy-policy</loc>
@@ -363,7 +363,7 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://egonparis.com/fr/privacy-policy"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://egonparis.com/en/privacy-policy"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://egonparis.com/it/privacy-policy"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/privacy-policy"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://egonparis.com/fr/privacy-policy"/>
     </url>
 
 </urlset>

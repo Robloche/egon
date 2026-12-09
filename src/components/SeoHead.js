@@ -109,7 +109,7 @@ const SeoHead = ({
     const lang = language || Localizer.language || 'fr';
     const normalizedPath = path === '/' ? '' : path;
     const canonicalUrl = `${BASE_URL}/${lang}${normalizedPath}`;
-    const xDefaultUrl = `${BASE_URL}${path}`;
+    const xDefaultUrl = `${BASE_URL}/fr${normalizedPath}`;
     const socialDescription = ogDescription || description;
     const defaultTitle = Localizer.localize('seo.default_title', { skipNbsp: true });
     const localTitle = title ? `${title} | Egon Paris` : defaultTitle;

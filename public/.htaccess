@@ -1,9 +1,14 @@
 RewriteEngine On
 
-# Redirect HTTP or www.egonparis.com to https://egonparis.com in a single 301 redirect
-RewriteCond %{HTTPS} off [OR]
+# Redirect HTTP (including behind OVH SSL proxy) or www.egonparis.com to https://egonparis.com in a single 301 redirect
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteCond %{HTTP_HOST} ^www\.egonparis\.com$ [NC]
-RewriteRule ^(.*)$ https://egonparis.com/$1 [L,R=301]
+RewriteRule ^ https://egonparis.com%{REQUEST_URI} [L,R=301,NE]
+
+# Catch www.egonparis.com even when already on HTTPS
+RewriteCond %{HTTP_HOST} ^www\.egonparis\.com$ [NC]
+RewriteRule ^ https://egonparis.com%{REQUEST_URI} [L,R=301,NE]
 
 # Serve existing files and directories directly (including sitemap.xml and robots.txt)
 RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]
