@@ -64,6 +64,11 @@ const Shop = (): React.Node => {
           '@type': ['Book', 'Product'],
           author: { '@type': 'Person', name: 'Azélina Jaboulet-Vercherre' },
           datePublished: '2026-11-16',
+          description: Localizer.localize('seo.meta_description.shop', { skipNbsp: true }),
+          image: [
+            `https://egonparis.com${bookCover740}`,
+            `https://egonparis.com${bookBackCover740}`,
+          ],
           inLanguage: 'fr',
           isbn: '9791099079602',
           name: 'Le Dîner de verre',
