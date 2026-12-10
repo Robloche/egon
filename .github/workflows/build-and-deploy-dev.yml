@@ -42,6 +42,7 @@ jobs:
         with:
           name: egon-artifact
           path: build/
+          include-hidden-files: true
           if-no-files-found: error
 
   deploy:
