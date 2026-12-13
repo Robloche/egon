@@ -1,0 +1,221 @@
+.page-project {
+  > .project__missions {
+    margin: var(--margin-block) var(--margin-inline);
+    max-width: 60%;
+
+    > .missions__title {
+      font: var(--project-big-size) var(--font-family-title);
+      margin-bottom: 1rem;
+    }
+  }
+
+  > .project__mission-shots {
+    align-items: center;
+    display: flex;
+    flex-flow: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin: 0 var(--margin-inline) var(--margin-block);
+
+    > img {
+      flex: 1 1 300px;
+      max-width: 32%;
+    }
+  }
+
+  > .project__name {
+    margin: var(--margin-block) var(--margin-inline) 0;
+    max-width: 60%;
+
+    > .name__title {
+      font: var(--project-big-size) var(--font-family-title);
+      margin-bottom: 1rem;
+    }
+  }
+
+  > .project__quote {
+    font: 2rem var(--font-family-verbatim);
+    margin: var(--margin-block) 15%;
+    text-align: center;
+    white-space: pre-line;
+  }
+
+  > .project__website {
+    margin: var(--margin-block) var(--margin-inline);
+
+    > .website__title {
+      font: var(--project-big-size) var(--font-family-title);
+    }
+
+    > .website__conception {
+      font-size: 1.4rem;
+      margin-block: 1rem;
+    }
+
+    > a {
+      color: var(--black);
+    }
+  }
+
+  > .project__website-description {
+    font-size: 1.4rem;
+    margin: var(--margin-block) var(--margin-inline);
+    white-space: pre-line;
+  }
+
+  > .project__photos {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 var(--margin-inline) var(--margin-block);
+
+    > img {
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+  }
+
+  > .project__credits {
+    margin: var(--margin-block) var(--margin-inline);
+    text-align: center;
+
+    > span {
+      display: inline-block;
+
+      &:not(:last-child) {
+        &::after {
+          content: 'I';
+          margin-inline: 1rem;
+        }
+      }
+    }
+  }
+
+  > .project__final-shots {
+    align-items: center;
+    display: flex;
+    flex-flow: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin: 0 var(--margin-inline) var(--margin-block);
+
+    > img {
+      max-width: calc(50% - 1rem);
+    }
+  }
+
+  > .project__coffrets {
+    display: flex;
+    flex-direction: column;
+    margin: 0 var(--margin-inline) var(--margin-block);
+
+    > img {
+      width: 100%;
+    }
+  }
+
+  > .project__carousel-wrapper {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    margin: 0 var(--margin-inline) var(--margin-block);
+    row-gap: 1rem;
+
+    > .project__carousel {
+      display: grid;
+      position: relative;
+
+      > .project__carousel-image {
+        grid-area: 1 / 1;
+        opacity: 0%;
+        transition: opacity var(--medium-transition) ease-in-out;
+        width: 100%;
+
+        &.visible {
+          opacity: 100%;
+        }
+      }
+    }
+
+    > .project__bullets {
+      column-gap: 5px;
+      display: flex;
+    }
+  }
+}
+
+@media (width <= 900px) {
+  .page-project {
+    > .project__missions,
+    > .project__name {
+      max-width: 80%;
+    }
+
+    > .project__quote {
+      font-size: 1.4rem;
+      margin-inline: 10%;
+    }
+
+    > .project__mission-shots {
+      justify-content: center;
+
+      > img {
+        max-width: 45%;
+      }
+    }
+  }
+}
+
+@media (width <= 600px) {
+  .page-project {
+    > .project__missions,
+    > .project__name {
+      max-width: 90%;
+    }
+
+    > .project__mission-shots {
+      > img {
+        max-width: 100%;
+      }
+    }
+
+    > .project__quote {
+      font-size: 1rem;
+      margin-inline: 1rem;
+    }
+
+    > .project__website,
+    > .project__website-description,
+    > .project__credits,
+    > .project__photos,
+    > .project__final-shots,
+    > .project__coffrets {
+      margin-inline: 1rem;
+    }
+
+    > .project__website {
+      > .website__title {
+        font-size: 1rem;
+      }
+
+      > .website__conception {
+        font-size: 1rem;
+      }
+    }
+
+    > .project__website-description {
+      font-size: 1rem;
+    }
+
+    > .project__photos {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    > .project__final-shots {
+      > img {
+        max-width: 100%;
+      }
+    }
+  }
+}

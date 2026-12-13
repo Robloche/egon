@@ -7,6 +7,7 @@ import Footer from './Footer';
 import Header from './Header';
 import { Localizer } from '../helpers/localizer';
 import ProjectChateauMontrose from './ProjectChateauMontrose';
+import ProjectEutopiaEstates from './ProjectEutopiaEstates';
 import ProjectMoet from './ProjectMoet';
 import ProjectRelaisChateaux from './ProjectRelaisChateaux';
 import SeoHead from './SeoHead';
@@ -16,6 +17,7 @@ import { useSelector } from 'react-redux';
 /* eslint-disable camelcase */
 const Projects = Object.freeze({
   chateau_montrose: <ProjectChateauMontrose />,
+  eutopia_estates: <ProjectEutopiaEstates />,
   moet: <ProjectMoet />,
   relais_chateaux: <ProjectRelaisChateaux />,
 });
