@@ -13,6 +13,7 @@ import projectChateauMontrose168 from '../assets/images/projects/chateau-montros
 import projectChateauMontrose384 from '../assets/images/projects/chateau-montrose/intro_384.png';
 import projectChateauMontrose600 from '../assets/images/projects/chateau-montrose/intro_600.png';
 import projectChateauMontrose848 from '../assets/images/projects/chateau-montrose/intro_848.png';
+import projectEutopiaEstates from '../assets/videos/projects/eutopia-estates/video_1920_1080.mp4';
 import projectMoet168 from '../assets/images/projects/moet/label_168.png';
 import projectMoet384 from '../assets/images/projects/moet/label_384.png';
 import projectMoet600 from '../assets/images/projects/moet/label_600.png';
@@ -66,6 +67,12 @@ const renderProject = ({ images = [], imageAltText, isReversed = false, language
 
 const renderSectionProjects = (language: string) => (
   <div className='page-references__section'>
+    {/* Egon x Eutopia Estates */}
+    {renderProject({
+      language,
+      name: 'eutopia_estates',
+      video: projectEutopiaEstates,
+    })}
     {/* Egon x Château Montrose */}
     {renderProject({
       imageAltText: '',
