@@ -126,7 +126,8 @@ def run_background_worker(submission_id):
             data=json.dumps(openai_payload).encode("utf-8"),
             headers={
                 "Authorization": f"Bearer {config['OPENAI_API_KEY']}",
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "User-Agent": "EgonBrandFlash/1.0"
             },
             method="POST"
         )
@@ -177,7 +178,10 @@ def run_background_worker(submission_id):
 
         dl_req = urllib.request.Request(
             download_url,
-            headers={"Authorization": f"Bearer {config['OPENAI_API_KEY']}"},
+            headers={
+                "Authorization": f"Bearer {config['OPENAI_API_KEY']}",
+                "User-Agent": "EgonBrandFlash/1.0"
+            },
             method="GET"
         )
 
