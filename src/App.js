@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import BrandFlash from './components/BrandFlash';
 import Contact from './components/Contact';
 import Creation from './components/Creation';
 import EgonEditions from './components/EgonEditions';
@@ -36,6 +37,8 @@ const App = (): React.Node => (
   <Provider store={store}>
     <BrowserRouter>
       <Routes>
+        <Route element={<BrandFlash />} path='/:lang/brand-flash' />
+        <Route element={<BrandFlash />} path='/brand-flash' />
         <Route element={<Contact />} path='/:lang/contact' />
         <Route element={<Contact />} path='/contact' />
         <Route element={<Creation />} path='/:lang/creation' />

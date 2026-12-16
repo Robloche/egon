@@ -1,0 +1,104 @@
+/* @flow */
+
+import './BrandFlash.scss';
+import * as React from 'react';
+import Footer from './Footer';
+import Header from './Header';
+import SeoHead from './SeoHead';
+import { useSelector } from 'react-redux';
+
+const BrandFlash = (): React.Node => {
+  const language = useSelector((state) => state.language);
+
+  const [error, setError] = React.useState<?string>(null);
+  const [hasSubmitted, setHasSubmitted] = React.useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
+
+  const handleSubmit = React.useCallback(
+    async (event: SyntheticEvent<HTMLFormElement>): Promise<void> => {
+      event.preventDefault();
+      if (isSubmitting) return;
+
+      setError(null);
+      setHasSubmitted(false);
+      setIsSubmitting(true);
+
+      const formElement = event.currentTarget;
+      const rawFormData = new FormData(formElement);
+
+      /* eslint-disable camelcase */
+      const payload = {
+        brand_name: String(rawFormData.get('brand_name') || '').trim(),
+        competitors: String(rawFormData.get('competitors') || '').trim(),
+        industry: String(rawFormData.get('industry') || '').trim(),
+        language: String(rawFormData.get('language') || language || 'fr').trim(),
+        strategic_challenge: String(rawFormData.get('strategic_challenge') || '').trim(),
+        website_url: String(rawFormData.get('website_url') || '').trim(),
+      };
+      /* eslint-enable camelcase */
+
+      try {
+        const response = await fetch('/cgi-bin/generate.py', {
+          body: JSON.stringify(payload),
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          method: 'POST',
+        });
+
+        const result = await response.json().catch(() => {
+          return {};
+        });
+
+        if (!response.ok) {
+          throw new Error(result.error || "Une erreur est survenue lors de l'envoi.");
+        }
+
+        formElement.reset();
+        setHasSubmitted(true);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Erreur inattendue.');
+      } finally {
+        setIsSubmitting(false);
+      }
+    },
+    [isSubmitting, language],
+  );
+
+  return (
+    <div className='page page-brand-flash' id='top'>
+      <SeoHead path='/brand-flash' title='Egon Brand Flash' />
+      <Header />
+      <main className='page-brand-flash__content'>
+        <h1 className='title'>Egon Brand Flash</h1>
+        <form className='page-brand-flash__form' onSubmit={handleSubmit}>
+          <input name='language' type='hidden' value={language} />
+          <label htmlFor='brand_name'>Nom de la marque</label>
+          <input id='brand_name' name='brand_name' required type='text' />
+          <label htmlFor='website_url'>URL du site web</label>
+          <input id='website_url' name='website_url' required type='url' />
+          <label htmlFor='industry'>Secteur d&apos;activité</label>
+          <input id='industry' name='industry' required type='text' />
+          <label htmlFor='competitors'>Principaux compétiteurs</label>
+          <textarea id='competitors' name='competitors' required rows='3' />
+          <label htmlFor='strategic_challenge'>Challenges stratégiques</label>
+          <textarea id='strategic_challenge' name='strategic_challenge' rows='5' />
+          <button disabled={isSubmitting} type='submit'>
+            {isSubmitting ? 'Envoi...' : 'Analyser'}
+          </button>
+        </form>
+
+        {error ? (
+          <div className='page-brand-flash__error' role='alert'>
+            <p>{error}</p>
+          </div>
+        ) : null}
+
+        {hasSubmitted ? <p className='page-brand-flash__result'>Merci pour votre confiance. Votre analyse Egon Brand Flash vous parviendra sous 24h.</p> : null}
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default BrandFlash;

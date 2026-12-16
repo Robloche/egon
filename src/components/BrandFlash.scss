@@ -1,0 +1,56 @@
+.page-brand-flash {
+  > .page-brand-flash__content {
+    background-color: var(--khaki);
+    color: var(--white);
+    flex-grow: 1;
+    padding: 5rem max(2rem, calc((100% - 48rem) / 2));
+
+    > .title {
+      margin: 0 0 3rem;
+    }
+
+    > .page-brand-flash__form {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+
+      > label {
+        font-family: var(--font-family-body-bold);
+      }
+
+      > input:not([type='hidden']),
+      > textarea {
+        background-color: var(--white);
+        border: 1px solid var(--white);
+        border-radius: 0;
+        color: var(--black);
+        font: 1rem var(--font-family-body-regular);
+        padding: 0.8rem;
+        resize: vertical;
+        width: 100%;
+
+        &:focus {
+          border-color: var(--bright-green);
+          outline: 2px solid var(--bright-green);
+        }
+      }
+
+      > button {
+        background-color: var(--bright-green);
+        border: 2px solid var(--bright-green);
+        color: var(--white);
+        cursor: pointer;
+        font: 1rem var(--font-family-body-bold);
+        justify-self: start;
+        margin-top: 1rem;
+        padding: 0.8rem 2rem;
+        text-transform: uppercase;
+
+        &:hover {
+          background-color: rgb(214 193 38 / 80%);
+          border-color: transparent;
+        }
+      }
+    }
+  }
+}
