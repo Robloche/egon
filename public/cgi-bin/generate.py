@@ -6,6 +6,9 @@ import uuid
 import subprocess
 import urllib.request
 import urllib.error
+import site
+
+sys.path.append(site.getusersitepackages())
 
 try:
     import mysql.connector as mysql_driver
