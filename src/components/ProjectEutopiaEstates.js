@@ -27,23 +27,11 @@ import carousel51200 from '../assets/images/projects/eutopia-estates/carousel-5_
 import carousel51700 from '../assets/images/projects/eutopia-estates/carousel-5_1700.png';
 import carousel5400 from '../assets/images/projects/eutopia-estates/carousel-5_400.png';
 import carousel5800 from '../assets/images/projects/eutopia-estates/carousel-5_800.png';
-import carousel61200 from '../assets/images/projects/eutopia-estates/carousel-6_1200.png';
-import carousel61700 from '../assets/images/projects/eutopia-estates/carousel-6_1700.png';
-import carousel6400 from '../assets/images/projects/eutopia-estates/carousel-6_400.png';
-import carousel6800 from '../assets/images/projects/eutopia-estates/carousel-6_800.png';
-import carousel71200 from '../assets/images/projects/eutopia-estates/carousel-7_1200.png';
-import carousel71700 from '../assets/images/projects/eutopia-estates/carousel-7_1700.png';
-import carousel7400 from '../assets/images/projects/eutopia-estates/carousel-7_400.png';
-import carousel7800 from '../assets/images/projects/eutopia-estates/carousel-7_800.png';
 import clsx from 'clsx';
 import coffret1400 from '../assets/images/projects/eutopia-estates/coffret-1_400.png';
 import coffret1600 from '../assets/images/projects/eutopia-estates/coffret-1_600.png';
 import coffret2400 from '../assets/images/projects/eutopia-estates/coffret-2_400.png';
 import coffret2600 from '../assets/images/projects/eutopia-estates/coffret-2_600.png';
-import collage1200 from '../assets/images/projects/eutopia-estates/collage_1200.png';
-import collage1672 from '../assets/images/projects/eutopia-estates/collage_1672.png';
-import collage400 from '../assets/images/projects/eutopia-estates/collage_400.png';
-import collage800 from '../assets/images/projects/eutopia-estates/collage_800.png';
 import mac1160 from '../assets/images/projects/eutopia-estates/mac_1160.png';
 import mac400 from '../assets/images/projects/eutopia-estates/mac_400.png';
 import mac800 from '../assets/images/projects/eutopia-estates/mac_800.png';
@@ -56,6 +44,14 @@ import photo3400 from '../assets/images/projects/eutopia-estates/photo-3_400.png
 import photo4400 from '../assets/images/projects/eutopia-estates/photo-4_400.png';
 import photo5400 from '../assets/images/projects/eutopia-estates/photo-5_400.png';
 import photo6400 from '../assets/images/projects/eutopia-estates/photo-6_400.png';
+import textures1200 from '../assets/images/projects/eutopia-estates/textures_1200.png';
+import textures1700 from '../assets/images/projects/eutopia-estates/textures_1700.png';
+import textures400 from '../assets/images/projects/eutopia-estates/textures_400.png';
+import textures800 from '../assets/images/projects/eutopia-estates/textures_800.png';
+import trees1200 from '../assets/images/projects/eutopia-estates/trees_1200.png';
+import trees1700 from '../assets/images/projects/eutopia-estates/trees_1700.png';
+import trees400 from '../assets/images/projects/eutopia-estates/trees_400.png';
+import trees800 from '../assets/images/projects/eutopia-estates/trees_800.png';
 import { useSelector } from 'react-redux';
 
 const CAROUSEL_IMAGES = [
@@ -64,8 +60,6 @@ const CAROUSEL_IMAGES = [
   { key: 'carousel3', width1200: carousel31200, width1700: carousel31700, width400: carousel3400, width800: carousel3800 },
   { key: 'carousel4', width1200: carousel41200, width1700: carousel41700, width400: carousel4400, width800: carousel4800 },
   { key: 'carousel5', width1200: carousel51200, width1700: carousel51700, width400: carousel5400, width800: carousel5800 },
-  { key: 'carousel6', width1200: carousel61200, width1700: carousel61700, width400: carousel6400, width800: carousel6800 },
-  { key: 'carousel7', width1200: carousel71200, width1700: carousel71700, width400: carousel7400, width800: carousel7800 },
 ];
 
 const renderHeader = () => (
@@ -162,17 +156,30 @@ const ProjectEutopiaEstates = (): React.Node => {
       {renderMissions()}
       {renderMissionShots()}
       {renderName()}
+      <img
+        alt=''
+        className='project__image-full-width'
+        sizes='(max-width: 400px) 400px, (max-width: 800px) 800px, (max-width: 1200px) 1200px, 1700px'
+        src={trees1700}
+        srcSet={`${trees400} 400w, ${trees800} 800w, ${trees1200} 1200w, ${trees1700} 1700w`}
+      />
       <div className='project__quote'>{Localizer.localize('references.projects.eutopia_estates.quote')}</div>
       {renderPhotos()}
       {renderWebsite()}
-      <img alt='' className='project__image-full-width' sizes='(max-width: 400px) 400px, (max-width: 800px) 800px, 1160px' src={mac1160} srcSet={`${mac400} 400w, ${mac800} 800w, ${mac1160} 1160w`} />
+      <img
+        alt=''
+        className='project__image-full-width image-mac'
+        sizes='(max-width: 400px) 400px, (max-width: 800px) 800px, 1160px'
+        src={mac1160}
+        srcSet={`${mac400} 400w, ${mac800} 800w, ${mac1160} 1160w`}
+      />
       <div className='project__website-description'>{Localizer.localize('references.projects.eutopia_estates.website_description')}</div>
       <img
         alt=''
         className='project__image-full-width'
-        sizes='(max-width: 400px) 400px, (max-width: 800px) 800px, (max-width: 1200px) 1200px, 1672px'
-        src={collage1672}
-        srcSet={`${collage400} 400w, ${collage800} 800w, ${collage1200} 1200w, ${collage1672} 1672w`}
+        sizes='(max-width: 400px) 400px, (max-width: 800px) 800px, (max-width: 1200px) 1200px, 1700px'
+        src={textures1700}
+        srcSet={`${textures400} 400w, ${textures800} 800w, ${textures1200} 1200w, ${textures1700} 1700w`}
       />
       {renderCredits()}
       <div className='project__final-shots'>

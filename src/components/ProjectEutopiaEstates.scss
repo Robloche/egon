@@ -24,7 +24,7 @@
   }
 
   > .project__name {
-    margin: var(--margin-block) var(--margin-inline) 0;
+    margin: var(--margin-block) var(--margin-inline);
     max-width: 60%;
 
     > .name__title {
@@ -194,6 +194,14 @@
       margin-inline: 1rem;
     }
 
+    > .project__final-shots {
+      margin-bottom: 2rem;
+
+      > img {
+        max-width: 100%;
+      }
+    }
+
     > .project__website {
       > .website__title {
         font-size: 1rem;
@@ -211,10 +219,23 @@
     > .project__photos {
       grid-template-columns: 1fr 1fr;
     }
+  }
+}
 
-    > .project__final-shots {
-      > img {
-        max-width: 100%;
+@media (width <= 600px) {
+  .page-project {
+    > .project__missions,
+    > .project__name {
+      margin: 1rem;
+    }
+  }
+}
+
+@media (width <= 400px) {
+  .page-project {
+    > img.project__image-full-width {
+      &.image-mac {
+        margin-inline: 1rem;
       }
     }
   }
