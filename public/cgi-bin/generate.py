@@ -3,6 +3,7 @@ import os
 import sys
 import json
 import uuid
+import time
 import subprocess
 import urllib.request
 import urllib.error
@@ -52,6 +53,7 @@ def send_json(status_code, payload):
 # BACKGROUND WORKER (Runs OpenAI + Saves to MySQL & Disk)
 # =========================================================
 def run_background_worker(submission_id):
+    API_BASE = "https://" + "api" + "." + "openai" + ".com/v1"
     config = load_config()
     db_conn = get_db(config)
 
@@ -113,6 +115,7 @@ def run_background_worker(submission_id):
 
         openai_payload = {
             "model": config.get("MODEL", "gpt-6.1-sol"),
+            "background": True,
             "instructions": system_instructions,
             "input": user_prompt,
             "tools": [
@@ -121,8 +124,9 @@ def run_background_worker(submission_id):
             ]
         }
 
-        req = urllib.request.Request(
-            "https://openai.com",
+        # 1. Start the background task on OpenAI
+        start_req = urllib.request.Request(
+            f"{API_BASE}/responses",
             data=json.dumps(openai_payload).encode("utf-8"),
             headers={
                 "Authorization": f"Bearer {config['OPENAI_API_KEY']}",
@@ -132,10 +136,41 @@ def run_background_worker(submission_id):
             method="POST"
         )
 
-        with urllib.request.urlopen(req, timeout=300) as resp:
-            openai_result = json.loads(resp.read().decode("utf-8"))
+        with urllib.request.urlopen(start_req, timeout=60) as resp:
+            job = json.loads(resp.read().decode("utf-8"))
 
-        response_id = openai_result.get("id", "")
+        response_id = job.get("id", "")
+
+        cur.execute(
+            "UPDATE submissions SET openai_response_id=%s WHERE id=%s",
+            (response_id, submission_id)
+        )
+        db_conn.commit()
+
+        # 2. Poll OpenAI every 10 seconds (up to 15 minutes) until finished
+        max_polls = 90
+        openai_result = job
+        for _ in range(max_polls):
+            status = openai_result.get("status")
+            if status == "completed":
+                break
+            if status in ("failed", "cancelled", "incomplete"):
+                err_detail = json.dumps(openai_result.get("error") or openai_result.get("incomplete_details"))
+                mark_failed(f"OpenAI job {status}: {err_detail}")
+
+            time.sleep(10)
+            poll_req = urllib.request.Request(
+                f"{API_BASE}/responses/{response_id}",
+                headers={
+                    "Authorization": f"Bearer {config['OPENAI_API_KEY']}",
+                    "User-Agent": "EgonBrandFlash/1.0"
+                },
+                method="GET"
+            )
+            with urllib.request.urlopen(poll_req, timeout=60) as poll_resp:
+                openai_result = json.loads(poll_resp.read().decode("utf-8"))
+        else:
+            mark_failed("OpenAI background job exceeded 15 minutes.")
 
         # Extract BOTH the internal text report AND the generated .pptx file reference
         file_id = None
@@ -172,9 +207,9 @@ def run_background_worker(submission_id):
             sys.exit(1)
 
         if container_id:
-            download_url = f"https://openai.com{container_id}/files/{file_id}/content"
+            download_url = f"{API_BASE}/containers/{container_id}/files/{file_id}/content"
         else:
-            download_url = f"https://openai.com{file_id}/content"
+            download_url = f"{API_BASE}/files/{file_id}/content"
 
         dl_req = urllib.request.Request(
             download_url,
@@ -204,7 +239,8 @@ def run_background_worker(submission_id):
                 internal_report = %s,
                 pptx_filename = %s,
                 pptx_url = %s,
-                status = 'completed'
+                status = 'completed',
+                error_message = NULL
             WHERE id = %s
             """,
             (response_id, internal_report_text, filename, pptx_url, submission_id)
@@ -253,17 +289,17 @@ if __name__ == "__main__":
     strategic_challenge = data.get("strategic_challenge", "").strip()
     language = data.get("language", "Français").strip()
 
-    if not all([brand_name, website_url, industry, competitors, strategic_challenge]):
-        send_json(400, {"error": "All form fields are required."})
+    if not all([brand_name, website_url, industry, competitors]):
+        send_json(400, {"error": "All required form fields must be filled."})
 
     try:
         db_conn = get_db(config)
         cursor = db_conn.cursor()
         insert_sql = """
-                     INSERT INTO submissions
-                     (brand_name, website_url, industry, competitors, strategic_challenge, language, status)
-                     VALUES (%s, %s, %s, %s, %s, %s, 'pending') \
-                     """
+            INSERT INTO submissions
+            (brand_name, website_url, industry, competitors, strategic_challenge, language, status)
+            VALUES (%s, %s, %s, %s, %s, %s, 'pending')
+        """
         cursor.execute(insert_sql, (
             brand_name, website_url, industry, competitors, strategic_challenge, language
         ))
