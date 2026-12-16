@@ -32,7 +32,7 @@ import coffret1400 from '../assets/images/projects/eutopia-estates/coffret-1_400
 import coffret1600 from '../assets/images/projects/eutopia-estates/coffret-1_600.png';
 import coffret2400 from '../assets/images/projects/eutopia-estates/coffret-2_400.png';
 import coffret2600 from '../assets/images/projects/eutopia-estates/coffret-2_600.png';
-import mac1160 from '../assets/images/projects/eutopia-estates/mac_1160.png';
+import mac1000 from '../assets/images/projects/eutopia-estates/mac_1000.png';
 import mac400 from '../assets/images/projects/eutopia-estates/mac_400.png';
 import mac800 from '../assets/images/projects/eutopia-estates/mac_800.png';
 import missions1400 from '../assets/images/projects/eutopia-estates/missions-1_400.png';
@@ -168,10 +168,10 @@ const ProjectEutopiaEstates = (): React.Node => {
       {renderWebsite()}
       <img
         alt=''
-        className='project__image-full-width image-mac'
-        sizes='(max-width: 400px) 400px, (max-width: 800px) 800px, 1160px'
-        src={mac1160}
-        srcSet={`${mac400} 400w, ${mac800} 800w, ${mac1160} 1160w`}
+        className='project__image-mac'
+        sizes='(max-width: 400px) 400px, (max-width: 800px) 800px, 1000px'
+        src={mac1000}
+        srcSet={`${mac400} 400w, ${mac800} 800w, ${mac1000} 1000w`}
       />
       <div className='project__website-description'>{Localizer.localize('references.projects.eutopia_estates.website_description')}</div>
       <img
