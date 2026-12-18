@@ -5,6 +5,7 @@ import json
 import uuid
 import time
 import subprocess
+import re
 import urllib.request
 import urllib.error
 import site
@@ -20,6 +21,13 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SECRETS_PATH = os.path.join(BASE_DIR, "secrets.json")
 PRESENTATIONS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "presentations"))
 
+MAX_IP_24H = 2
+MAX_DAILY_TOTAL = 10
+MIN_ELAPSED_MS = 3000
+
+def get_client_ip():
+    fwd = os.environ.get("HTTP_X_FORWARDED_FOR", "")
+    return (fwd.split(",")[0] if fwd else os.environ.get("REMOTE_ADDR", "unknown")).strip()[:45]
 
 def load_config():
     with open(SECRETS_PATH, "r", encoding="utf-8") as f:
@@ -74,7 +82,7 @@ def run_background_worker(submission_id):
         cur = db_conn.cursor()
         cur.execute(
             """
-            SELECT brand_name, website_url, industry, competitors, strategic_challenge, language
+            SELECT brand_name, website_url, industry, competitors, strategic_challenge, language, model
             FROM submissions WHERE id = %s
             """,
             (submission_id,)
@@ -83,7 +91,7 @@ def run_background_worker(submission_id):
         if not row:
             sys.exit(1)
 
-        brand_name, website_url, industry, competitors, strategic_challenge, language = row
+        brand_name, website_url, industry, competitors, strategic_challenge, language, active_model = row
 
         # Normalize short language codes from Redux ('fr' -> 'Français', 'en' -> 'English')
         lang_map = {"fr": "Français", "en": "English"}
@@ -114,7 +122,7 @@ def run_background_worker(submission_id):
             code_interpreter_tool["container"]["file_ids"] = [config["LOGO_FILE_ID"]]
 
         openai_payload = {
-            "model": config.get("MODEL", "gpt-6.1-sol"),
+            "model": active_model,
             "background": True,
             "instructions": system_instructions,
             "input": user_prompt,
@@ -201,7 +209,7 @@ def run_background_worker(submission_id):
                     error_message = %s
                 WHERE id = %s
                 """,
-                (response_id, internal_report_text, "OpenAI completed the text report but did not output a .pptx file.", submission_id)
+                (response_id, active_model, internal_report_text, "OpenAI completed the text report but did not output a .pptx file.", submission_id)
             )
             db_conn.commit()
             sys.exit(1)
@@ -283,31 +291,71 @@ if __name__ == "__main__":
         send_json(400, {"error": "Invalid JSON payload from form."})
 
     brand_name = data.get("brand_name", "").strip()
+    email = data.get("email", "").strip()
     website_url = data.get("website_url", "").strip()
     industry = data.get("industry", "").strip()
     competitors = data.get("competitors", "").strip()
     strategic_challenge = data.get("strategic_challenge", "").strip()
     language = data.get("language", "Français").strip()
 
-    if not all([brand_name, website_url, industry, competitors]):
-        send_json(400, {"error": "All required form fields must be filled."})
+    if not all([brand_name, email, website_url, industry, competitors]):
+        send_json(400, {"error": "Tous les champs obligatoires doivent être remplis."})
+
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        send_json(400, {"error": "Une adresse e-mail valide est requise."})
+
+    if str(data.get("fax", "")).strip():
+        send_json(200, {"status": "queued", "submission_id": 0})
+
+    if data.get("elapsed_ms", 99999) < MIN_ELAPSED_MS:
+        send_json(429, {"error": "Soumission trop rapide."})
 
     try:
         db_conn = get_db(config)
         cursor = db_conn.cursor()
+        client_ip = get_client_ip()
+        active_model = config.get("MODEL", "gpt-6.1-sol")
+
+        # 1. Per-IP Rate Limit (max 2 submissions per 24h)
+        cursor.execute(
+            "SELECT COUNT(*) FROM submissions WHERE ip_address = %s AND created_at >= NOW() - INTERVAL 1 DAY",
+            (client_ip,)
+        )
+        if cursor.fetchone()[0] >= MAX_IP_24H:
+            cursor.close()
+            db_conn.close()
+            send_json(429, {
+                "error": "Limite quotidienne atteinte."
+            })
+
+        # 2. Global Daily Safety Cap (max 10 submissions per 24h)
+        cursor.execute(
+            "SELECT COUNT(*) FROM submissions WHERE created_at >= NOW() - INTERVAL 1 DAY"
+        )
+        if cursor.fetchone()[0] >= MAX_DAILY_TOTAL:
+            cursor.close()
+            db_conn.close()
+            send_json(429, {
+                "error": "Capacité quotidienne atteinte. Merci de renouveler votre demande demain."
+            })
+
         insert_sql = """
             INSERT INTO submissions
-            (brand_name, website_url, industry, competitors, strategic_challenge, language, status)
-            VALUES (%s, %s, %s, %s, %s, %s, 'pending')
+            (brand_name, email, website_url, industry, competitors, strategic_challenge, language, model, status)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'pending')
         """
         cursor.execute(insert_sql, (
-            brand_name, website_url, industry, competitors, strategic_challenge, language
+            brand_name, email, website_url, industry, competitors, strategic_challenge, language, active_model
         ))
         db_conn.commit()
         submission_id = cursor.lastrowid
         cursor.close()
         db_conn.close()
     except Exception as e:
+        if "1062" in str(e) or "Duplicate entry" in str(e):
+            send_json(409, {
+                "error": "Un diagnostic Egon Brand Flash a déjà été demandé avec cette adresse e-mail."
+            })
         send_json(500, {"error": f"Database insert error: {str(e)}"})
 
     # Launch detached background worker and immediately return 200 OK to React

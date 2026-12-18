@@ -9,6 +9,7 @@ import { useSelector } from 'react-redux';
 
 const BrandFlash = (): React.Node => {
   const language = useSelector((state) => state.language);
+  const loadedAtRef = React.useRef<number>(Date.now());
 
   const [error, setError] = React.useState<?string>(null);
   const [hasSubmitted, setHasSubmitted] = React.useState<boolean>(false);
@@ -25,11 +26,20 @@ const BrandFlash = (): React.Node => {
 
       const formElement = event.currentTarget;
       const rawFormData = new FormData(formElement);
+      const email = String(rawFormData.get('email') || '').trim();
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email)) {
+        setError('Veuillez saisir une adresse e-mail valide.');
+        return;
+      }
 
       /* eslint-disable camelcase */
       const payload = {
         brand_name: String(rawFormData.get('brand_name') || '').trim(),
         competitors: String(rawFormData.get('competitors') || '').trim(),
+        elapsed_ms: Date.now() - loadedAtRef.current,
+        email,
+        fax: String(rawFormData.get('company_fax') || '').trim(),
         industry: String(rawFormData.get('industry') || '').trim(),
         language: String(rawFormData.get('language') || language || 'fr').trim(),
         strategic_challenge: String(rawFormData.get('strategic_challenge') || '').trim(),
@@ -73,8 +83,14 @@ const BrandFlash = (): React.Node => {
         <h1 className='title'>Egon Brand Flash</h1>
         <form className='page-brand-flash__form' onSubmit={handleSubmit}>
           <input name='language' type='hidden' value={language} />
+          <div aria-hidden='true' style={{ left: '-9999px', opacity: 0, pointerEvents: 'none', position: 'absolute' }}>
+            <label htmlFor='company_fax'>Fax</label>
+            <input autoComplete='off' id='company_fax' name='company_fax' tabIndex='-1' type='text' />
+          </div>
           <label htmlFor='brand_name'>Nom de la marque</label>
           <input id='brand_name' name='brand_name' required type='text' />
+          <label htmlFor='email'>Adresse e-mail</label>
+          <input id='email' name='email' required type='email' />
           <label htmlFor='website_url'>URL du site web</label>
           <input id='website_url' name='website_url' required type='url' />
           <label htmlFor='industry'>Secteur d&apos;activité</label>
