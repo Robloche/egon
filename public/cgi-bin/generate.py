@@ -239,9 +239,16 @@ def run_background_worker(submission_id, site_url=None):
                     error_message = %s
                 WHERE id = %s
                 """,
-                (response_id, active_model, internal_report_text, "OpenAI completed the text report but did not output a .pptx file.", submission_id)
+                (response_id, internal_report_text, "OpenAI completed the text report but did not output a .pptx file.", submission_id)
             )
             db_conn.commit()
+            cur.close()
+            db_conn.close()
+            send_notification_email(
+                config,
+                f"[Egon Brand Flash] Diagnostic effectué (#{submission_id})",
+                f"Le diagnostic a été réalisé mais la génération du PPTX a échoué"
+            )
             sys.exit(1)
 
         if container_id:
@@ -345,6 +352,14 @@ if __name__ == "__main__":
     except Exception:
         send_json(400, {"error": "Invalid JSON payload from form."})
 
+    # Honey pot check
+    if str(data.get("fax", "")).strip():
+        send_json(200, {"status": "queued", "submission_id": 0})
+
+    # Speed check
+    if data.get("elapsed_ms", 99999) < MIN_ELAPSED_MS:
+        send_json(429, {"error": "Soumission trop rapide."})
+
     brand_name = data.get("brand_name", "").strip()
     email = data.get("email", "").strip()
     website_url = data.get("website_url", "").strip()
@@ -358,12 +373,6 @@ if __name__ == "__main__":
 
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
         send_json(400, {"error": "Une adresse e-mail valide est requise."})
-
-    if str(data.get("fax", "")).strip():
-        send_json(200, {"status": "queued", "submission_id": 0})
-
-    if data.get("elapsed_ms", 99999) < MIN_ELAPSED_MS:
-        send_json(429, {"error": "Soumission trop rapide."})
 
     try:
         db_conn = get_db(config)
@@ -396,11 +405,11 @@ if __name__ == "__main__":
 
         insert_sql = """
             INSERT INTO submissions
-            (brand_name, email, website_url, industry, competitors, strategic_challenge, language, model, status)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'pending')
+            (brand_name, email, website_url, industry, competitors, strategic_challenge, language, ip_address, model, status)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, 'pending')
         """
         cursor.execute(insert_sql, (
-            brand_name, email, website_url, industry, competitors, strategic_challenge, language, active_model
+            brand_name, email, website_url, industry, competitors, strategic_challenge, language, client_ip, active_model
         ))
         db_conn.commit()
         submission_id = cursor.lastrowid
