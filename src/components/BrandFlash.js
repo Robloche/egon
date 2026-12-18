@@ -39,7 +39,7 @@ const BrandFlash = (): React.Node => {
         competitors: String(rawFormData.get('competitors') || '').trim(),
         elapsed_ms: Date.now() - loadedAtRef.current,
         email,
-        fax: String(rawFormData.get('company_fax') || '').trim(),
+        fax: String(rawFormData.get('confirm_code') || '').trim(),
         industry: String(rawFormData.get('industry') || '').trim(),
         language: String(rawFormData.get('language') || language || 'fr').trim(),
         strategic_challenge: String(rawFormData.get('strategic_challenge') || '').trim(),
@@ -84,8 +84,8 @@ const BrandFlash = (): React.Node => {
         <form className='page-brand-flash__form' onSubmit={handleSubmit}>
           <input name='language' type='hidden' value={language} />
           <div aria-hidden='true' style={{ left: '-9999px', opacity: 0, pointerEvents: 'none', position: 'absolute' }}>
-            <label htmlFor='company_fax'>Fax</label>
-            <input autoComplete='off' id='company_fax' name='company_fax' tabIndex='-1' type='text' />
+            <label htmlFor='confirm_code'>Code</label>
+            <input autoComplete='new-password' id='confirm_code' name='confirm_code' tabIndex='-1' type='text' />
           </div>
           <label htmlFor='brand_name'>Nom de la marque</label>
           <input id='brand_name' name='brand_name' required type='text' />
