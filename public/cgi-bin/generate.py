@@ -9,6 +9,8 @@ import re
 import urllib.request
 import urllib.error
 import site
+from email.message import EmailMessage
+import shutil
 
 sys.path.append(site.getusersitepackages())
 
@@ -57,6 +59,26 @@ def send_json(status_code, payload):
     sys.exit(0)
 
 
+def send_notification_email(config, subject, body):
+    recipients = config.get("NOTIFY_TO", [])
+    if isinstance(recipients, str):
+        recipients = [r.strip() for r in recipients.split(",") if r.strip()]
+    if not recipients:
+        return
+
+    sender = config.get("NOTIFY_FROM", "noreply@egonparis.com")
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = f"Egon Brand Flash <{sender}>"
+    msg["To"] = ", ".join(recipients)
+    msg.set_content(body)
+
+    sendmail_path = shutil.which("sendmail") or "/usr/sbin/sendmail"
+    if os.path.exists(sendmail_path):
+        proc = subprocess.Popen([sendmail_path, "-t", "-oi"], stdin=subprocess.PIPE)
+        proc.communicate(msg.as_bytes())
+
+
 # =========================================================
 # BACKGROUND WORKER (Runs OpenAI + Saves to MySQL & Disk)
 # =========================================================
@@ -74,6 +96,12 @@ def run_background_worker(submission_id):
                     (err_msg[:2000], submission_id)
                 )
                 db_conn.commit()
+
+                send_notification_email(
+                    config,
+                    f"[Egon Brand Flash] Échec génération (#{submission_id})",
+                    f"La génération a échoué pour l'entrée #{submission_id}.\n\nErreur : {err_msg}"
+                )
             except Exception:
                 pass
         sys.exit(1)
@@ -82,7 +110,7 @@ def run_background_worker(submission_id):
         cur = db_conn.cursor()
         cur.execute(
             """
-            SELECT brand_name, website_url, industry, competitors, strategic_challenge, language, model
+            SELECT brand_name, website_url, email, industry, competitors, strategic_challenge, language, model
             FROM submissions WHERE id = %s
             """,
             (submission_id,)
@@ -91,7 +119,7 @@ def run_background_worker(submission_id):
         if not row:
             sys.exit(1)
 
-        brand_name, website_url, industry, competitors, strategic_challenge, language, active_model = row
+        brand_name, website_url, email, industry, competitors, strategic_challenge, language, active_model = row
 
         # Normalize short language codes from Redux ('fr' -> 'Français', 'en' -> 'English')
         lang_map = {"fr": "Français", "en": "English"}
@@ -256,6 +284,25 @@ def run_background_worker(submission_id):
         db_conn.commit()
         cur.close()
         db_conn.close()
+
+        try:
+            send_notification_email(
+                config,
+                f"[Egon Brand Flash] Nouveau diagnostic prêt : {brand_name}",
+                (
+                    f"Un nouveau diagnostic Egon Brand Flash est prêt pour validation.\n\n"
+                    f"- Marque : {brand_name}\n"
+                    f"- Site web : {website_url}\n"
+                    f"- Secteur : {industry}\n"
+                    f"- Prospect : {email}\n"
+                    f"- Langue : {full_language}\n"
+                    f"- Modèle : {active_model}\n\n"
+                    f"Télécharger la présentation (.pptx) :\n{pptx_url}\n\n"
+                    f"La restitution interne complète (20 sections) est disponible dans la base de données (ID #{submission_id})."
+                )
+            )
+        except Exception:
+            pass
 
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="ignore")
