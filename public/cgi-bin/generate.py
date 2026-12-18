@@ -79,10 +79,10 @@ def send_notification_email(config, subject, body):
         proc.communicate(msg.as_bytes())
 
 
-# =========================================================
+# ==============================================================
 # BACKGROUND WORKER (Runs OpenAI + Saves to MySQL & Disk)
-# =========================================================
-def run_background_worker(submission_id):
+# ==============================================================
+def run_background_worker(submission_id, site_url=None):
     API_BASE = "https://" + "api" + "." + "openai" + ".com/v1"
     config = load_config()
     db_conn = get_db(config)
@@ -219,11 +219,13 @@ def run_background_worker(submission_id):
                     if content.get("type") == "output_text":
                         internal_text_parts.append(content.get("text", ""))
                     for ann in content.get("annotations", []):
-                        if ann.get("type") == "container_file_citation":
+                        ann_filename = ann.get("filename", "").lower()
+                        if ann.get("type") == "container_file_citation" and ann_filename.endswith(".pptx"):
                             file_id = ann.get("file_id")
                             container_id = ann.get("container_id")
-                        elif ann.get("type") == "file_citation" and ann.get("filename", "").endswith(".pptx"):
+                        elif ann.get("type") == "file_citation" and ann_filename.endswith(".pptx"):
                             file_id = ann.get("file_id")
+
 
         internal_report_text = "\n\n".join(internal_text_parts).strip()
 
@@ -263,10 +265,15 @@ def run_background_worker(submission_id):
         local_filepath = os.path.join(PRESENTATIONS_DIR, filename)
 
         with urllib.request.urlopen(dl_req, timeout=60) as file_resp:
+            # Verify the downloaded bytes start with b"PK" (valid .pptx ZIP archive)
+            file_bytes = file_resp.read()
+            if not file_bytes.startswith(b"PK"):
+                mark_failed("Downloaded file from OpenAI is not a valid .pptx archive.")
             with open(local_filepath, "wb") as out_file:
-                out_file.write(file_resp.read())
+                out_file.write(file_bytes)
 
-        pptx_url = f"{config['SITE_URL'].rstrip('/')}/presentations/{filename}"
+        base_url = (site_url or config["SITE_URL"]).rstrip("/")
+        pptx_url = f"{base_url}/presentations/{filename}"
 
         cur.execute(
             """
@@ -311,12 +318,13 @@ def run_background_worker(submission_id):
         mark_failed(f"Worker error: {str(e)}")
 
 
-# =========================================================
+# ==============================================================
 # CGI ENTRY POINT (Validates, Inserts 'pending', Spawns Worker)
-# =========================================================
+# ==============================================================
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--worker":
-        run_background_worker(int(sys.argv[2]))
+    if len(sys.argv) >= 3 and sys.argv[1] == "--worker":
+        arg_site_url = sys.argv[3] if len(sys.argv) >= 4 else None
+        run_background_worker(int(sys.argv[2]), arg_site_url)
         sys.exit(0)
 
     if os.environ.get("REQUEST_METHOD") == "OPTIONS":
@@ -405,9 +413,12 @@ if __name__ == "__main__":
             })
         send_json(500, {"error": f"Database insert error: {str(e)}"})
 
+    host = os.environ.get("HTTP_HOST", "").strip()
+    current_site_url = f"https://{host}" if host else config["SITE_URL"]
+
     # Launch detached background worker and immediately return 200 OK to React
     subprocess.Popen(
-        [sys.executable, os.path.abspath(__file__), "--worker", str(submission_id)],
+        [sys.executable, os.path.abspath(__file__), "--worker", str(submission_id), current_site_url],
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
