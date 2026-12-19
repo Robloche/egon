@@ -8,13 +8,18 @@ import site
 import sys
 import time
 from http.cookies import SimpleCookie
+import traceback
 
 sys.path.append(site.getusersitepackages())
 
+mysql_driver = None
 try:
     import mysql.connector as mysql_driver
 except ImportError:
-    import pymysql as mysql_driver
+    try:
+        import pymysql as mysql_driver
+    except ImportError:
+        pass
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SECRETS_PATH = os.path.join(BASE_DIR, "secrets.json")
@@ -112,19 +117,16 @@ def get_cookie_value():
 
 def session_cookie(value, max_age):
     expires = int(time.time()) + max_age
-    cookie = SimpleCookie()
-    cookie[COOKIE_NAME] = value
-    morsel = cookie[COOKIE_NAME]
-    morsel["httponly"] = True
-    morsel["secure"] = True
-    morsel["samesite"] = "Strict"
-    morsel["path"] = "/"
-    morsel["max-age"] = str(max_age)
-    morsel["expires"] = time.strftime(
+    expires_text = time.strftime(
         "%a, %d-%b-%Y %H:%M:%S GMT",
         time.gmtime(expires),
     )
-    return morsel.OutputString()
+    return (
+        f"{COOKIE_NAME}={value}; "
+        f"Max-Age={max_age}; "
+        f"Expires={expires_text}; "
+        "Path=/; HttpOnly; Secure; SameSite=Strict"
+    )
 
 
 def handle_login(config, body=None):
@@ -141,12 +143,18 @@ def handle_login(config, body=None):
         time.sleep(1)
         send_json(401, {"error": "Identifiants incorrects."})
 
-    expiration = int(time.time()) + COOKIE_MAX_AGE
-    cookie_value = sign_expiration(expiration, str(config["BO_SECRET"]))
+    try:
+        secret = str(config["BO_SECRET"])
+        expiration = int(time.time()) + COOKIE_MAX_AGE
+        cookie_value = sign_expiration(expiration, secret)
+        cookie_header = session_cookie(cookie_value, COOKIE_MAX_AGE)
+    except Exception:
+        traceback.print_exc(file=sys.stderr)
+        send_json(500, {"error": "Impossible de créer la session."})
     send_json(
         200,
         {"authenticated": True},
-        [f"Set-Cookie: {session_cookie(cookie_value, COOKIE_MAX_AGE)}"],
+        [f"Set-Cookie: {cookie_header}"],
     )
 
 
@@ -187,6 +195,9 @@ def handle_fetch(config):
 
 
 def main():
+    if mysql_driver is None:
+        send_json(500, {"error": "Pilote de base de données indisponible."})
+
     try:
         config = load_config()
     except Exception:
