@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+
+import hashlib
+import hmac
+import json
+import os
+import sys
+import time
+from http.cookies import SimpleCookie
+
+try:
+    import mysql.connector as mysql_driver
+except ImportError:
+    import pymysql as mysql_driver
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SECRETS_PATH = os.path.join(BASE_DIR, "secrets.json")
+COOKIE_NAME = "egon_admin_session"
+# 24 hours in seconds
+COOKIE_MAX_AGE = 24 * 60 * 60
+
+
+def load_config():
+    with open(SECRETS_PATH, "r", encoding="utf-8") as secrets_file:
+        return json.load(secrets_file)
+
+
+def send_json(status_code, payload, extra_headers=None):
+    status_text = {
+        200: "200 OK",
+        401: "401 Unauthorized",
+        405: "405 Method Not Allowed",
+        500: "500 Internal Server Error",
+    }.get(status_code, f"{status_code} Error")
+    print(f"Status: {status_text}")
+    print("Content-Type: application/json; charset=utf-8")
+    print("Cache-Control: no-store")
+    print("X-Content-Type-Options: nosniff")
+    if extra_headers:
+        for header in extra_headers:
+            print(header)
+    print()
+    print(json.dumps(payload, ensure_ascii=False, default=json_default))
+    sys.stdout.flush()
+    sys.exit(0)
+
+
+def json_default(value):
+    if hasattr(value, "isoformat"):
+        return value.isoformat()
+    return str(value)
+
+
+def read_json_body():
+    content_length = int(os.environ.get("CONTENT_LENGTH", "0") or "0")
+    if content_length <= 0:
+        return {}
+    raw_body = sys.stdin.buffer.read(content_length)
+    try:
+        return json.loads(raw_body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return {}
+
+
+def get_db(config):
+    return mysql_driver.connect(
+        host=config["DB_HOST"],
+        user=config["DB_USER"],
+        password=config["DB_PASSWORD"],
+        database=config["DB_NAME"],
+        charset="utf8mb4",
+    )
+
+
+def sign_expiration(expiration, secret):
+    payload = str(expiration).encode("ascii")
+    signature = hmac.new(secret.encode("utf-8"), payload, hashlib.sha256).hexdigest()
+    return f"{expiration}.{signature}"
+
+
+def verify_cookie(cookie_value, secret):
+    if not cookie_value or "." not in cookie_value:
+        return False
+    expiration_text, supplied_signature = cookie_value.rsplit(".", 1)
+    try:
+        expiration = int(expiration_text)
+    except ValueError:
+        return False
+    expected_signature = hmac.new(
+        secret.encode("utf-8"),
+        expiration_text.encode("ascii"),
+        hashlib.sha256,
+    ).hexdigest()
+    if not hmac.compare_digest(supplied_signature, expected_signature):
+        return False
+    return expiration > int(time.time())
+
+
+def get_cookie_value():
+    raw_cookie = os.environ.get("HTTP_COOKIE", "")
+    cookie = SimpleCookie()
+    try:
+        cookie.load(raw_cookie)
+    except Exception:
+        return None
+    morsel = cookie.get(COOKIE_NAME)
+    return morsel.value if morsel else None
+
+
+def session_cookie(value, max_age):
+    expires = int(time.time()) + max_age
+    cookie = SimpleCookie()
+    cookie[COOKIE_NAME] = value
+    morsel = cookie[COOKIE_NAME]
+    morsel["httponly"] = True
+    morsel["secure"] = True
+    morsel["samesite"] = "Strict"
+    morsel["path"] = "/"
+    morsel["max-age"] = str(max_age)
+    morsel["expires"] = time.strftime(
+        "%a, %d-%b-%Y %H:%M:%S GMT",
+        time.gmtime(expires),
+    )
+    return morsel.OutputString()
+
+
+def handle_login(config, body=None):
+    if body is None:
+        body = read_json_body()
+    username = str(body.get("username") or "")
+    password = str(body.get("password") or "")
+    submitted_hash = hashlib.sha256(password.encode("utf-8")).hexdigest()
+
+    username_valid = hmac.compare_digest(username, str(config["BO_USER"]))
+    password_valid = hmac.compare_digest(submitted_hash, str(config["BO_PASS_HASH"]).lower())
+
+    if not (username_valid and password_valid):
+        time.sleep(1)
+        send_json(401, {"error": "Identifiants incorrects."})
+
+    expiration = int(time.time()) + COOKIE_MAX_AGE
+    cookie_value = sign_expiration(expiration, str(config["BO_SECRET"]))
+    send_json(
+        200,
+        {"authenticated": True},
+        [f"Set-Cookie: {session_cookie(cookie_value, COOKIE_MAX_AGE)}"],
+    )
+
+
+def handle_logout():
+    send_json(
+        200,
+        {"authenticated": False},
+        [f"Set-Cookie: {session_cookie('', 0)}"],
+    )
+
+
+def handle_fetch(config):
+    cookie_value = get_cookie_value()
+    if not verify_cookie(cookie_value, str(config["BO_SECRET"])):
+        send_json(401, {"error": "Authentification requise."})
+
+    db_connection = None
+    try:
+        db_connection = get_db(config)
+        cursor = db_connection.cursor()
+        cursor.execute(
+            """
+            SELECT id, created_at, brand_name, email, status,
+                   pptx_url, internal_report, error_message
+            FROM submissions
+            ORDER BY created_at DESC
+            """
+        )
+        columns = [description[0] for description in cursor.description]
+        rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
+        cursor.close()
+        send_json(200, {"submissions": rows})
+    except Exception:
+        send_json(500, {"error": "Erreur base de données."})
+    finally:
+        if db_connection:
+            db_connection.close()
+
+
+def main():
+    try:
+        config = load_config()
+    except Exception:
+        send_json(500, {"error": "Configuration indisponible."})
+
+    method = os.environ.get("REQUEST_METHOD", "GET").upper()
+    if method == "POST":
+        body = read_json_body()
+        if body.get("action") == "logout":
+            handle_logout()
+        handle_login(config, body)
+    if method == "GET":
+        handle_fetch(config)
+    send_json(405, {"error": "Méthode non autorisée."})
+
+
+if __name__ == "__main__":
+    main()
