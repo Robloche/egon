@@ -86,7 +86,7 @@
 
     .admin-dashboard__error-value {
       display: block;
-      max-width: 250px;
+      max-width: 200px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -243,6 +243,7 @@
     flex-direction: column;
     max-height: calc(100vh - 3rem);
     max-width: 800px;
+    min-width: 0;
     width: 100%;
   }
 
@@ -294,7 +295,8 @@
   .admin-dashboard__modal-report {
     line-height: 1.55;
     max-height: 60vh;
-    overflow: auto;
+    overflow: hidden auto;
+    overflow-wrap: anywhere;
     padding: 1.5rem;
     white-space: pre-wrap;
   }

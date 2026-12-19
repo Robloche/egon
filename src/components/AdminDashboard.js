@@ -16,9 +16,15 @@ type Submission = {
 };
 
 const STATUS_CONFIG = {
-  completed: { label: 'Terminé' },
-  failed: { label: 'Échec' },
-  pending: { label: 'En cours' },
+  completed: true,
+  failed: true,
+  pending: true,
+};
+
+const getStatusLabel = (status: 'pending' | 'completed' | 'failed'): string => {
+  if (status === 'completed') return 'Terminé';
+  if (status === 'failed') return 'Échec';
+  return 'En cours';
 };
 
 const UNAUTHORIZED = 401;
@@ -361,7 +367,7 @@ const AdminDashboard = (): React.Node => {
             </thead>
             <tbody>
               {submissions.map((submission) => {
-                const status = STATUS_CONFIG[submission.status] || STATUS_CONFIG.failed;
+                const statusLabel = getStatusLabel(submission.status);
                 return (
                   <tr key={submission.id}>
                     <td>{submission.id}</td>
@@ -401,11 +407,15 @@ const AdminDashboard = (): React.Node => {
                       )}
                     </td>
                     <td>
-                      <span className={`admin-dashboard__status status-${submission.status in STATUS_CONFIG ? submission.status : 'failed'}`}>
+                      <span
+                        aria-label={statusLabel}
+                        className={`admin-dashboard__status status-${submission.status in STATUS_CONFIG ? submission.status : 'failed'}`}
+                        data-tooltip={statusLabel}
+                        role='img'
+                      >
                         <span aria-hidden='true' className='admin-dashboard__status-icon'>
                           {renderStatusIcon(submission.status in STATUS_CONFIG ? submission.status : 'failed')}
                         </span>
-                        {status.label}
                       </span>
                     </td>
                     <td>
