@@ -4,9 +4,12 @@ import hashlib
 import hmac
 import json
 import os
+import site
 import sys
 import time
 from http.cookies import SimpleCookie
+
+sys.path.append(site.getusersitepackages())
 
 try:
     import mysql.connector as mysql_driver
