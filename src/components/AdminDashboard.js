@@ -252,8 +252,8 @@ const AdminDashboard = (): React.Node => {
                           aria-label={`Copier l'adresse e-mail ${submission.email}`}
                           className='admin-dashboard__copy-button'
                           data-email={submission.email}
+                          data-tooltip={copiedEmail === submission.email ? 'Adresse copiée' : 'Copier l’adresse e-mail'}
                           onClick={handleCopyEmail}
-                          title={copiedEmail === submission.email ? 'Adresse copiée' : 'Copier l’adresse e-mail'}
                           type='button'
                         >
                           {copiedEmail === submission.email ? (
@@ -289,7 +289,11 @@ const AdminDashboard = (): React.Node => {
                     </td>
                     <td>
                       {submission.error_message ? (
-                        <span className='admin-dashboard__error-value' tabIndex='0' title={submission.error_message}>
+                        <span
+                          className='admin-dashboard__error-value'
+                          data-tooltip={submission.error_message}
+                          tabIndex='0'
+                        >
                           {submission.error_message}
                         </span>
                       ) : (
