@@ -23,6 +23,7 @@ const STATUS_CONFIG = {
 
 const UNAUTHORIZED = 401;
 const COPIED_FEEDBACK_MS = 1500;
+const NO_VALUE = '—';
 
 const renderStatusIcon = (status: 'pending' | 'completed' | 'failed'): React.Node => {
   if (status === 'pending') {
@@ -67,6 +68,14 @@ const AdminDashboard = (): React.Node => {
   const [error, setError] = React.useState<?string>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [copiedEmail, setCopiedEmail] = React.useState<?string>(null);
+  const [reportSubmission, setReportSubmission] = React.useState<?Submission>(null);
+  const [reportCopied, setReportCopied] = React.useState(false);
+  const [actionBusyId, setActionBusyId] = React.useState<?number>(null);
+  const [pendingAction, setPendingAction] = React.useState<?{
+    action: 'delete' | 'retry',
+    id: number,
+    brandName: string,
+  }>(null);
 
   const fetchSubmissions = React.useCallback(async (): Promise<void> => {
     setError(null);
@@ -176,6 +185,117 @@ const AdminDashboard = (): React.Node => {
     }
   }, []);
 
+  const handleCopyReport = React.useCallback(async (): Promise<void> => {
+    if (!reportSubmission?.internal_report) return;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(reportSubmission.internal_report);
+      } else {
+        const reportText = reportSubmission.internal_report || '';
+        const input = document.createElement('textarea');
+        const { body } = document;
+        input.value = reportText;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        if (body) {
+          body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          body.removeChild(input);
+        }
+      }
+      setReportCopied(true);
+      window.setTimeout(() => setReportCopied(false), COPIED_FEEDBACK_MS);
+    } catch (err) {
+      setError('Impossible de copier le rapport interne.');
+    }
+  }, [reportSubmission]);
+
+  const handleRequestAction = React.useCallback(
+    (event: SyntheticMouseEvent<HTMLButtonElement>): void => {
+      const { action, id } = event.currentTarget.dataset;
+      const submissionId = Number(id);
+      if ((action !== 'delete' && action !== 'retry') || !Number.isFinite(submissionId)) return;
+      const submission = submissions.find((item) => item.id === submissionId);
+      setPendingAction({
+        action,
+        brandName: submission?.brand_name || `entrée #${submissionId}`,
+        id: submissionId,
+      });
+    },
+    [submissions],
+  );
+
+  const handleConfirmAction = React.useCallback(async (): Promise<void> => {
+    if (!pendingAction) return;
+    const { action, id } = pendingAction;
+    setActionBusyId(id);
+    setPendingAction(null);
+    setError(null);
+    try {
+      const response = await fetch('/cgi-bin/admin.py', {
+        body: JSON.stringify({ action, id }),
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      const result = await response.json().catch(() => {
+        return {};
+      });
+      if (!response.ok) throw new Error(result.error || 'Impossible d’effectuer cette action.');
+      await fetchSubmissions();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erreur inattendue.');
+    } finally {
+      setActionBusyId(null);
+    }
+  }, [fetchSubmissions, pendingAction]);
+
+  const handleCancelAction = React.useCallback(() => {
+    setPendingAction(null);
+  }, []);
+
+  const handleActionOverlayMouseDown = React.useCallback(
+    (event: SyntheticMouseEvent<HTMLDivElement>): void => {
+      if (event.target === event.currentTarget) handleCancelAction();
+    },
+    [handleCancelAction],
+  );
+
+  const handleCloseReport = React.useCallback(() => {
+    setReportSubmission(null);
+  }, []);
+
+  React.useEffect(() => {
+    if (!reportSubmission && !pendingAction) {
+      return undefined;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setReportSubmission(null);
+        setPendingAction(null);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [pendingAction, reportSubmission]);
+
+  const handleOpenReport = React.useCallback(
+    (event: SyntheticMouseEvent<HTMLButtonElement>): void => {
+      const submissionId = Number(event.currentTarget.dataset.id);
+      const submission = submissions.find((item) => item.id === submissionId);
+      if (submission) setReportSubmission(submission);
+    },
+    [submissions],
+  );
+
+  const handleOverlayMouseDown = React.useCallback(
+    (event: SyntheticMouseEvent<HTMLDivElement>): void => {
+      if (event.target === event.currentTarget) handleCloseReport();
+    },
+    [handleCloseReport],
+  );
+
   if (authenticated === null) {
     return (
       <div className='page page-admin-dashboard'>
@@ -236,6 +356,7 @@ const AdminDashboard = (): React.Node => {
                 <th>PPTX</th>
                 <th>Statut</th>
                 <th>Erreur</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -297,8 +418,55 @@ const AdminDashboard = (): React.Node => {
                           {submission.error_message}
                         </span>
                       ) : (
-                        '—'
+                        NO_VALUE
                       )}
+                    </td>
+                    <td>
+                      <div className='admin-dashboard__actions'>
+                        <button
+                          aria-label={`Voir le rapport interne de ${submission.brand_name}`}
+                          className='admin-dashboard__action-button'
+                          data-id={String(submission.id)}
+                          data-tooltip='Voir le rapport interne'
+                          disabled={!submission.internal_report}
+                          onClick={handleOpenReport}
+                          type='button'
+                        >
+                          <svg aria-hidden='true' viewBox='0 0 16 16'>
+                            <path d='M2.5 3.5h11v9h-11zM5 6h6M5 8h6M5 10h4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
+                          </svg>
+                        </button>
+                        {submission.status === 'failed' ? (
+                          <button
+                            aria-label={`Relancer ${submission.brand_name}`}
+                            className='admin-dashboard__action-button'
+                            data-action='retry'
+                            data-id={String(submission.id)}
+                            data-tooltip='Relancer'
+                            disabled={actionBusyId === submission.id}
+                            onClick={handleRequestAction}
+                            type='button'
+                          >
+                            <svg aria-hidden='true' viewBox='0 0 16 16'>
+                              <path d='M12.8 5.5A5.5 5.5 0 105.5 12M12.8 2.5v3h-3' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.5' />
+                            </svg>
+                          </button>
+                        ) : null}
+                        <button
+                          aria-label={`Supprimer ${submission.brand_name}`}
+                          className='admin-dashboard__action-button admin-dashboard__action-button-danger'
+                          data-action='delete'
+                          data-id={String(submission.id)}
+                          data-tooltip='Supprimer'
+                          disabled={actionBusyId === submission.id}
+                          onClick={handleRequestAction}
+                          type='button'
+                        >
+                          <svg aria-hidden='true' viewBox='0 0 16 16'>
+                            <path d='M3 4.5h10M6 4.5V3h4v1.5M5 6.5v6M8 6.5v6M11 6.5v6M4 4.5l.7 9h6.6l.7-9' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
+                          </svg>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -307,6 +475,81 @@ const AdminDashboard = (): React.Node => {
           </table>
         </div>
       </main>
+      {reportSubmission ? (
+        <div
+          aria-labelledby='admin-report-title'
+          aria-modal='true'
+          className='admin-dashboard__modal-overlay'
+          onMouseDown={handleOverlayMouseDown}
+          role='dialog'
+        >
+          <div className='admin-dashboard__modal'>
+            <header className='admin-dashboard__modal-header'>
+              <div>
+                <p>Rapport interne</p>
+                <h2 id='admin-report-title'>{reportSubmission.brand_name}</h2>
+              </div>
+              <button
+                aria-label='Fermer'
+                className='admin-dashboard__modal-close'
+                onClick={handleCloseReport}
+                type='button'
+              >
+                ×
+              </button>
+            </header>
+            <div className='admin-dashboard__modal-report'>
+              {reportSubmission.internal_report || NO_VALUE}
+            </div>
+            <footer className='admin-dashboard__modal-footer'>
+              <button className='outlined-button' onClick={handleCopyReport} type='button'>
+                {reportCopied ? 'Copié ✓' : 'Copier'}
+              </button>
+              <button className='outlined-button' onClick={handleCloseReport} type='button'>
+                Fermer
+              </button>
+            </footer>
+          </div>
+        </div>
+      ) : null}
+      {pendingAction ? (
+        <div
+          aria-labelledby='admin-action-title'
+          aria-modal='true'
+          className='admin-dashboard__modal-overlay'
+          onMouseDown={handleActionOverlayMouseDown}
+          role='dialog'
+        >
+          <div className='admin-dashboard__modal admin-dashboard__confirmation-modal'>
+            <header className='admin-dashboard__modal-header'>
+              <div>
+                <p>Confirmation</p>
+                <h2 id='admin-action-title'>
+                  {pendingAction.action === 'delete' ? 'Supprimer cette entrée ?' : 'Relancer cette entrée ?'}
+                </h2>
+              </div>
+            </header>
+            <div className='admin-dashboard__confirmation-copy'>
+              {pendingAction.action === 'delete'
+                ? `L’entrée « ${pendingAction.brandName} » sera définitivement supprimée.`
+                : `Le diagnostic « ${pendingAction.brandName} » sera relancé.`}
+            </div>
+            <footer className='admin-dashboard__modal-footer'>
+              <button className='outlined-button' onClick={handleCancelAction} type='button'>
+                Annuler
+              </button>
+              <button
+                className={pendingAction.action === 'delete' ? 'outlined-button admin-dashboard__confirm-danger' : 'outlined-button'}
+                disabled={actionBusyId !== null}
+                onClick={handleConfirmAction}
+                type='button'
+              >
+                {pendingAction.action === 'delete' ? 'Supprimer' : 'Relancer'}
+              </button>
+            </footer>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 };

@@ -5,6 +5,7 @@ import hmac
 import json
 import os
 import site
+import subprocess
 import sys
 import time
 from http.cookies import SimpleCookie
@@ -194,6 +195,66 @@ def handle_fetch(config):
             db_connection.close()
 
 
+def handle_action(config, body):
+    cookie_value = get_cookie_value()
+    if not verify_cookie(cookie_value, str(config["BO_SECRET"])):
+        send_json(401, {"error": "Authentification requise."})
+
+    action = str(body.get("action") or "")
+    submission_id = body.get("id")
+    try:
+        submission_id = int(submission_id)
+    except (TypeError, ValueError):
+        send_json(400, {"error": "Identifiant invalide."})
+
+    db_connection = None
+    try:
+        db_connection = get_db(config)
+        cursor = db_connection.cursor()
+
+        if action == "delete":
+            cursor.execute("DELETE FROM submissions WHERE id=%s", (submission_id,))
+            db_connection.commit()
+            deleted = cursor.rowcount > 0
+            cursor.close()
+            if not deleted:
+                send_json(404, {"error": "Entrée introuvable."})
+            send_json(200, {"deleted": True, "id": submission_id})
+
+        if action == "retry":
+            cursor.execute(
+                "UPDATE submissions SET status='pending', error_message=NULL, pptx_url=NULL "
+                "WHERE id=%s AND status='failed'",
+                (submission_id,),
+            )
+            db_connection.commit()
+            retried = cursor.rowcount > 0
+            cursor.close()
+            if not retried:
+                send_json(409, {"error": "Cette entrée ne peut pas être relancée."})
+
+            host = os.environ.get("HTTP_HOST", "").strip()
+            site_url = f"https://{host}" if host else str(config.get("SITE_URL", ""))
+            generate_script = os.path.abspath(os.path.join(BASE_DIR, "cgi-bin", "generate.py"))
+            subprocess.Popen(
+                [sys.executable, generate_script, "--worker", str(submission_id), site_url],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+                close_fds=True,
+            )
+            send_json(200, {"retried": True, "id": submission_id})
+
+        cursor.close()
+        send_json(400, {"error": "Action invalide."})
+    except Exception:
+        send_json(500, {"error": "Erreur base de données."})
+    finally:
+        if db_connection:
+            db_connection.close()
+
+
 def main():
     if mysql_driver is None:
         send_json(500, {"error": "Pilote de base de données indisponible."})
@@ -208,6 +269,8 @@ def main():
         body = read_json_body()
         if body.get("action") == "logout":
             handle_logout()
+        if body.get("action") in ("delete", "retry"):
+            handle_action(config, body)
         handle_login(config, body)
     if method == "GET":
         handle_fetch(config)
