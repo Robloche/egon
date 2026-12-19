@@ -67,12 +67,12 @@
   .admin-dashboard__table-wrapper {
     background: var(--white);
     border: 1px solid var(--black-transparent-10);
-    overflow: auto;
+    overflow: hidden visible;
   }
 
   table {
     border-collapse: collapse;
-    min-width: 1250px;
+    table-layout: fixed;
     width: 100%;
 
     th,
@@ -84,18 +84,66 @@
       white-space: nowrap;
     }
 
+    th {
+      background: var(--green);
+      color: var(--white);
+      font-family: var(--font-family-body-bold);
+    }
+
+    th:nth-child(1),
+    td:nth-child(1) {
+      width: 5%;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+      width: 14%;
+    }
+
+    th:nth-child(3),
+    td:nth-child(3) {
+      width: 15%;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4) {
+      width: 25%;
+    }
+
+    th:nth-child(5),
+    td:nth-child(5) {
+      width: 11%;
+    }
+
+    th:nth-child(6),
+    td:nth-child(6) {
+      width: 7%;
+    }
+
+    th:nth-child(7),
+    td:nth-child(7) {
+      width: 16%;
+    }
+
+    th:nth-child(8),
+    td:nth-child(8) {
+      width: 7%;
+    }
+
+    td:nth-child(3),
+    td:nth-child(4),
+    td:nth-child(5),
+    td:nth-child(7) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .admin-dashboard__error-value {
       display: block;
       max-width: 200px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-
-    th {
-      background: var(--green);
-      color: var(--white);
-      font-family: var(--font-family-body-bold);
     }
 
     tbody tr:hover {
@@ -116,6 +164,12 @@
     align-items: center;
     display: flex;
     gap: 0.5rem;
+    min-width: 0;
+
+    > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 
   .admin-dashboard__copy-button {
