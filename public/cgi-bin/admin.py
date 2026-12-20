@@ -4,10 +4,12 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import site
 import subprocess
 import sys
 import time
+import urllib.request
 from http.cookies import SimpleCookie
 import traceback
 
@@ -28,6 +30,8 @@ COOKIE_NAME = "egon_admin_session"
 # 24 hours in seconds
 COOKIE_MAX_AGE = 24 * 60 * 60
 PRESENTATIONS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "presentations"))
+MODELS_CACHE_PATH = os.path.join("/tmp", "egon_models_cache.json")
+MODELS_CACHE_TTL = 24 * 60 * 60
 
 
 def load_config():
@@ -35,11 +39,22 @@ def load_config():
         return json.load(secrets_file)
 
 
+def save_config(config):
+    tmp_path = f"{SECRETS_PATH}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as tmp_file:
+        json.dump(config, tmp_file, indent=2, ensure_ascii=False)
+    os.chmod(tmp_path, 0o600)
+    os.replace(tmp_path, SECRETS_PATH)
+
+
 def send_json(status_code, payload, extra_headers=None):
     status_text = {
         200: "200 OK",
+        400: "400 Bad Request",
         401: "401 Unauthorized",
+        404: "404 Not Found",
         405: "405 Method Not Allowed",
+        409: "409 Conflict",
         500: "500 Internal Server Error",
     }.get(status_code, f"{status_code} Error")
     print(f"Status: {status_text}")
@@ -80,6 +95,70 @@ def get_db(config):
         database=config["DB_NAME"],
         charset="utf8mb4",
     )
+
+
+def get_available_models(api_key, current_model):
+    # 1. Return cached list if fresh (< 24h old)
+    if os.path.exists(MODELS_CACHE_PATH):
+        try:
+            with open(MODELS_CACHE_PATH, "r", encoding="utf-8") as cache_file:
+                cached = json.load(cache_file)
+            if time.time() - cached.get("timestamp", 0) < MODELS_CACHE_TTL and cached.get("models"):
+                models = cached["models"]
+                if current_model and current_model not in models:
+                    models = [current_model] + models
+                return models
+        except Exception:
+            pass
+
+    # 2. Fetch live models from OpenAI
+    api_base = "https://" + "api" + "." + "openai" + ".com/v1"
+    blocked_keywords = (
+        "audio", "realtime", "transcribe", "tts", "whisper",
+        "dall-e", "image", "embedding", "moderation", "search",
+        "codex", "health", "med", "live", "ft:", "instruct", "nano"
+    )
+    date_suffix_re = re.compile(r"-\d{4}(-\d{2}-\d{2}|\d{4})$")
+
+    try:
+        req = urllib.request.Request(
+            f"{api_base}/models",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "EgonBrandFlash/1.0",
+            },
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+
+        filtered = []
+        for item in data.get("data", []):
+            mid = item.get("id", "")
+            if not mid.startswith(("gpt-", "o3", "o4")):
+                continue
+            if mid.startswith(("gpt-3", "gpt-4")):
+                continue
+            if any(kw in mid.lower() for kw in blocked_keywords):
+                continue
+            if date_suffix_re.search(mid):
+                continue
+            filtered.append(mid)
+
+        models = sorted(set(filtered), reverse=True)
+        if current_model and current_model not in models:
+            models.insert(0, current_model)
+
+        try:
+            with open(MODELS_CACHE_PATH, "w", encoding="utf-8") as cache_file:
+                json.dump({"timestamp": time.time(), "models": models}, cache_file)
+        except Exception:
+            pass
+
+        return models
+    except Exception:
+        # Fallback if OpenAI /models is temporarily unreachable
+        return [current_model] if current_model else ["gpt-6.1-sol"]
 
 
 def delete_presentation(presentation_filename, presentation_url=None):
@@ -194,13 +273,16 @@ def handle_fetch(config):
     if not verify_cookie(cookie_value, str(config["BO_SECRET"])):
         send_json(401, {"error": "Authentification requise."})
 
+    current_model = str(config.get("MODEL", "gpt-6.1-sol"))
+    available_models = get_available_models(str(config.get("OPENAI_API_KEY", "")), current_model)
+
     db_connection = None
     try:
         db_connection = get_db(config)
         cursor = db_connection.cursor()
         cursor.execute(
             """
-            SELECT id, created_at, brand_name, email, status,
+            SELECT id, created_at, brand_name, email, model, status,
                    pptx_url, internal_report, error_message
             FROM submissions
             ORDER BY created_at DESC
@@ -209,7 +291,14 @@ def handle_fetch(config):
         columns = [description[0] for description in cursor.description]
         rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
         cursor.close()
-        send_json(200, {"submissions": rows})
+        send_json(
+            200,
+            {
+                "submissions": rows,
+                "current_model": current_model,
+                "available_models": available_models,
+            },
+        )
     except Exception:
         send_json(500, {"error": "Erreur base de données."})
     finally:
@@ -223,6 +312,19 @@ def handle_action(config, body):
         send_json(401, {"error": "Authentification requise."})
 
     action = str(body.get("action") or "")
+
+    # Action 1: Update default active model in secrets.json
+    if action == "set_model":
+        new_model = str(body.get("model") or "").strip()
+        if not new_model or not re.fullmatch(r"[a-zA-Z0-9._-]+", new_model):
+            send_json(400, {"error": "Nom de modèle invalide."})
+        try:
+            config["MODEL"] = new_model
+            save_config(config)
+            send_json(200, {"updated": True, "current_model": new_model})
+        except Exception:
+            send_json(500, {"error": "Impossible de sauvegarder le modèle."})
+
     submission_id = body.get("id")
     try:
         submission_id = int(submission_id)
@@ -252,18 +354,26 @@ def handle_action(config, body):
             send_json(200, {"deleted": True, "id": submission_id})
 
         if action == "retry":
+            chosen_model = str(body.get("model") or config.get("MODEL", "gpt-6.1-sol")).strip()
+            if not re.fullmatch(r"[a-zA-Z0-9._-]+", chosen_model):
+                send_json(400, {"error": "Nom de modèle invalide."})
+
             cursor.execute(
                 "SELECT pptx_filename FROM submissions "
-                "WHERE id=%s AND status='failed'",
+                "WHERE id=%s AND status IN ('failed', 'completed')",
                 (submission_id,),
             )
             presentation_row = cursor.fetchone()
-            presentation_filename = presentation_row[0] if presentation_row else None
+            if not presentation_row:
+                cursor.close()
+                send_json(409, {"error": "Cette entrée ne peut pas être relancée."})
+
+            presentation_filename = presentation_row[0]
             cursor.execute(
-                "UPDATE submissions SET status='pending', error_message=NULL, "
+                "UPDATE submissions SET status='pending', model=%s, error_message=NULL, "
                 "pptx_url=NULL, pptx_filename=NULL, internal_report=NULL "
-                "WHERE id=%s AND status='failed'",
-                (submission_id,),
+                "WHERE id=%s AND status IN ('failed', 'completed')",
+                (chosen_model, submission_id),
             )
             db_connection.commit()
             retried = cursor.rowcount > 0
@@ -274,7 +384,7 @@ def handle_action(config, body):
 
             host = os.environ.get("HTTP_HOST", "").strip()
             site_url = f"https://{host}" if host else str(config.get("SITE_URL", ""))
-            generate_script = os.path.abspath(os.path.join(BASE_DIR, "cgi-bin", "generate.py"))
+            generate_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "generate.py")
             subprocess.Popen(
                 [sys.executable, generate_script, "--worker", str(submission_id), site_url],
                 stdin=subprocess.DEVNULL,
@@ -283,7 +393,7 @@ def handle_action(config, body):
                 start_new_session=True,
                 close_fds=True,
             )
-            send_json(200, {"retried": True, "id": submission_id})
+            send_json(200, {"retried": True, "id": submission_id, "model": chosen_model})
 
         cursor.close()
         send_json(400, {"error": "Action invalide."})
@@ -308,7 +418,7 @@ def main():
         body = read_json_body()
         if body.get("action") == "logout":
             handle_logout()
-        if body.get("action") in ("delete", "retry"):
+        if body.get("action") in ("delete", "retry", "set_model"):
             handle_action(config, body)
         handle_login(config, body)
     if method == "GET":

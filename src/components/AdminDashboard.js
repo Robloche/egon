@@ -9,6 +9,7 @@ type Submission = {
   created_at: string,
   brand_name: string,
   email: string,
+  model?: string,
   pptx_url: ?string,
   status: 'pending' | 'completed' | 'failed',
   internal_report: ?string,
@@ -25,6 +26,15 @@ const getStatusLabel = (status: 'pending' | 'completed' | 'failed'): string => {
   if (status === 'completed') return 'Terminé';
   if (status === 'failed') return 'Échec';
   return 'En cours';
+};
+
+const getGlobalModelButtonLabel = (
+  isSavingModel: boolean,
+  modelSavedFeedback: boolean,
+): string => {
+  if (isSavingModel) return 'Enregistrement...';
+  if (modelSavedFeedback) return 'Enregistré ✓';
+  return 'Appliquer';
 };
 
 const UNAUTHORIZED = 401;
@@ -72,6 +82,12 @@ const formatDate = (value: string): string => {
 const AdminDashboard = (): React.Node => {
   const [authenticated, setAuthenticated] = React.useState<?boolean>(null);
   const [submissions, setSubmissions] = React.useState<Array<Submission>>([]);
+  const [availableModels, setAvailableModels] = React.useState<Array<string>>([]);
+  const [currentModel, setCurrentModel] = React.useState<string>('');
+  const [selectedGlobalModel, setSelectedGlobalModel] = React.useState<string>('');
+  const [isSavingModel, setIsSavingModel] = React.useState<boolean>(false);
+  const [modelSavedFeedback, setModelSavedFeedback] = React.useState<boolean>(false);
+
   const [error, setError] = React.useState<?string>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [copiedEmail, setCopiedEmail] = React.useState<?string>(null);
@@ -82,6 +98,7 @@ const AdminDashboard = (): React.Node => {
     action: 'delete' | 'retry',
     id: number,
     brandName: string,
+    model: string,
   }>(null);
 
   const fetchSubmissions = React.useCallback(async (): Promise<void> => {
@@ -103,6 +120,14 @@ const AdminDashboard = (): React.Node => {
         throw new Error('Dashboard indisponible.');
       }
       setSubmissions(result.submissions);
+      if (Array.isArray(result.available_models)) {
+        setAvailableModels(result.available_models);
+      }
+      if (typeof result.current_model === 'string') {
+        const currentModelId = result.current_model;
+        setCurrentModel(currentModelId);
+        setSelectedGlobalModel((prev) => prev || currentModelId);
+      }
       setAuthenticated(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erreur inattendue.');
@@ -178,6 +203,37 @@ const AdminDashboard = (): React.Node => {
     }
   }, []);
 
+  const handleGlobalModelChange = React.useCallback((event: SyntheticEvent<HTMLSelectElement>): void => {
+    setSelectedGlobalModel(event.currentTarget.value);
+    setModelSavedFeedback(false);
+  }, []);
+
+  const handleSaveGlobalModel = React.useCallback(async (): Promise<void> => {
+    if (!selectedGlobalModel || isSavingModel || selectedGlobalModel === currentModel) return;
+    setIsSavingModel(true);
+    setError(null);
+    setModelSavedFeedback(false);
+    try {
+      const response = await fetch('/cgi-bin/admin.py', {
+        body: JSON.stringify({ action: 'set_model', model: selectedGlobalModel }),
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      const result = await response.json().catch(() => {
+        return {};
+      });
+      if (!response.ok) throw new Error(result.error || 'Impossible de mettre à jour le modèle.');
+      setCurrentModel(selectedGlobalModel);
+      setModelSavedFeedback(true);
+      window.setTimeout(() => setModelSavedFeedback(false), COPIED_FEEDBACK_MS);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erreur inattendue.');
+    } finally {
+      setIsSavingModel(false);
+    }
+  }, [currentModel, isSavingModel, selectedGlobalModel]);
+
   const handleCopyEmail = React.useCallback(async (event: SyntheticMouseEvent<HTMLButtonElement>): Promise<void> => {
     const email = event.currentTarget.dataset.email || '';
     try {
@@ -239,20 +295,27 @@ const AdminDashboard = (): React.Node => {
         action,
         brandName: submission?.brand_name || `entrée #${submissionId}`,
         id: submissionId,
+        model: submission?.model || currentModel || availableModels[0] || '',
       });
     },
-    [submissions],
+    [availableModels, currentModel, submissions],
   );
+
+  const handlePendingActionModelChange = React.useCallback((event: SyntheticEvent<HTMLSelectElement>): void => {
+    const nextModel = event.currentTarget.value;
+    setPendingAction((prev) => (prev ? { ...prev, model: nextModel } : null));
+  }, []);
 
   const handleConfirmAction = React.useCallback(async (): Promise<void> => {
     if (!pendingAction) return;
-    const { action, id } = pendingAction;
+    const { action, id, model } = pendingAction;
     setActionBusyId(id);
     setPendingAction(null);
     setError(null);
     try {
+      const payload = action === 'retry' ? { action, id, model } : { action, id };
       const response = await fetch('/cgi-bin/admin.py', {
-        body: JSON.stringify({ action, id }),
+        body: JSON.stringify(payload),
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         method: 'POST',
@@ -314,6 +377,13 @@ const AdminDashboard = (): React.Node => {
     [handleCloseReport],
   );
 
+  const modelOptions = React.useMemo(() => {
+    const set = new Set(availableModels);
+    if (currentModel) set.add(currentModel);
+    if (pendingAction?.model) set.add(pendingAction.model);
+    return Array.from(set);
+  }, [availableModels, currentModel, pendingAction]);
+
   if (authenticated === null) {
     return (
       <div className='page page-admin-dashboard'>
@@ -354,9 +424,26 @@ const AdminDashboard = (): React.Node => {
       <main className='admin-dashboard__content'>
         <header className='admin-dashboard__header'>
           <h1>Brand Flash Dashboard</h1>
-          <button className='outlined-button' onClick={handleLogout} type='button'>
-            Déconnexion
-          </button>
+          <div className='admin-dashboard__header-controls'>
+            {modelOptions.length > 0 ? (
+              <div className='admin-dashboard__model-control'>
+                <label htmlFor='admin-active-model'>Modèle par défaut</label>
+                <select id='admin-active-model' onChange={handleGlobalModelChange} value={selectedGlobalModel}>
+                  {modelOptions.map((modelId) => (
+                    <option key={modelId} value={modelId}>
+                      {modelId}
+                    </option>
+                  ))}
+                </select>
+                <button className='outlined-button' disabled={isSavingModel || selectedGlobalModel === currentModel} onClick={handleSaveGlobalModel} type='button'>
+                  {getGlobalModelButtonLabel(isSavingModel, modelSavedFeedback)}
+                </button>
+              </div>
+            ) : null}
+            <button className='outlined-button' onClick={handleLogout} type='button'>
+              Déconnexion
+            </button>
+          </div>
         </header>
         {error ? (
           <p className='admin-dashboard__error' role='alert'>
@@ -463,7 +550,7 @@ const AdminDashboard = (): React.Node => {
                             <path d='M2.5 3.5h11v9h-11zM5 6h6M5 8h6M5 10h4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
                           </svg>
                         </button>
-                        {submission.status === 'failed' ? (
+                        {submission.status === 'failed' || submission.status === 'completed' ? (
                           <button
                             aria-label={`Relancer ${submission.brand_name}`}
                             className='admin-dashboard__action-button'
@@ -543,7 +630,19 @@ const AdminDashboard = (): React.Node => {
               </div>
             </header>
             <div className='admin-dashboard__confirmation-copy'>
-              {pendingAction.action === 'delete' ? `L’entrée « ${pendingAction.brandName} » sera définitivement supprimée.` : `Le diagnostic « ${pendingAction.brandName} » sera relancé.`}
+              <p>{pendingAction.action === 'delete' ? `L’entrée « ${pendingAction.brandName} » sera définitivement supprimée.` : `Le diagnostic « ${pendingAction.brandName} » sera relancé.`}</p>
+              {pendingAction.action === 'retry' && modelOptions.length > 0 ? (
+                <div className='admin-dashboard__modal-field'>
+                  <label htmlFor='admin-retry-model'>Modèle à utiliser</label>
+                  <select id='admin-retry-model' onChange={handlePendingActionModelChange} value={pendingAction.model}>
+                    {modelOptions.map((modelId) => (
+                      <option key={modelId} value={modelId}>
+                        {modelId}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : null}
             </div>
             <footer className='admin-dashboard__modal-footer'>
               <button className='outlined-button' onClick={handleCancelAction} type='button'>
