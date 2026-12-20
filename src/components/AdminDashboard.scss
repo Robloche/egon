@@ -115,7 +115,7 @@
   .admin-dashboard__table-wrapper {
     background: var(--white);
     border: 1px solid var(--black-transparent-10);
-    overflow: hidden visible;
+    overflow: visible;
   }
 
   table {
@@ -172,6 +172,11 @@
     td:nth-child(5) {
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    td:nth-child(2) {
+      overflow: visible;
+      text-overflow: clip;
     }
 
     .admin-dashboard__error-value {
@@ -278,6 +283,7 @@
       outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
+
   }
 
   [data-tooltip] {
