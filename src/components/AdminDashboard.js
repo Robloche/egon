@@ -43,6 +43,25 @@ const getGlobalModelButtonLabel = (isSavingModel: boolean, modelSavedFeedback: b
   return 'Appliquer';
 };
 
+const getInstagramUrl = (value: ?string): ?string => {
+  const trimmedValue = (value || '').trim();
+  if (!trimmedValue) return null;
+
+  // Full URL
+  if (/^https?:\/\//iu.test(trimmedValue)) return trimmedValue;
+  if (/^www\.instagram\.com\/?/iu.test(trimmedValue)) {
+    return `https://${trimmedValue}`;
+  }
+  if (/^instagram\.com\/?/iu.test(trimmedValue)) {
+    return `https://www.${trimmedValue}`;
+  }
+
+  // Handle
+  const handle = trimmedValue.replace(/^@/u, '').replace(/^\/+/u, '').replace(/\/+$/u, '');
+  if (!/^[a-zA-Z0-9._]+$/u.test(handle)) return trimmedValue;
+  return `https://www.instagram.com/${handle}/`;
+};
+
 const UNAUTHORIZED = 401;
 const COPIED_FEEDBACK_MS = 1_500;
 const PENDING_POLL_MS = 30_000;
@@ -299,10 +318,7 @@ const AdminDashboard = (): React.Node => {
     setError(null);
     try {
       /* eslint-disable camelcase */
-      const payload =
-        action === 'retry'
-          ? { action, id, model, secondary_prompt: secondaryPrompt.trim() }
-          : { action, id };
+      const payload = action === 'retry' ? { action, id, model, secondary_prompt: secondaryPrompt.trim() } : { action, id };
       /* eslint-enable camelcase */
       const response = await fetch('/cgi-bin/admin.py', {
         body: JSON.stringify(payload),
@@ -434,6 +450,7 @@ const AdminDashboard = (): React.Node => {
               {/* eslint-disable-next-line max-lines-per-function */}
               {submissions.map((submission) => {
                 const statusLabel = getStatusLabel(submission.status);
+                const instagramUrl = getInstagramUrl(submission.instagram_url);
                 return (
                   <tr key={submission.id}>
                     <td>{formatDate(submission.created_at)}</td>
@@ -457,12 +474,12 @@ const AdminDashboard = (): React.Node => {
                                 </svg>
                               </a>
                             ) : null}
-                            {submission.instagram_url ? (
+                            {instagramUrl ? (
                               <a
                                 aria-label='Ouvrir le compte Instagram'
                                 className='admin-dashboard__prospect-link'
                                 data-tooltip='Instagram'
-                                href={submission.instagram_url}
+                                href={instagramUrl}
                                 rel='noopener noreferrer'
                                 target='_blank'
                               >
