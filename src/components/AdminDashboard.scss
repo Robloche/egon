@@ -92,48 +92,37 @@
 
     th:nth-child(1),
     td:nth-child(1) {
-      width: 5%;
+      width: 14%;
     }
 
     th:nth-child(2),
     td:nth-child(2) {
-      width: 14%;
+      width: 32%;
     }
 
     th:nth-child(3),
     td:nth-child(3) {
-      width: 15%;
+      width: 10%;
     }
 
     th:nth-child(4),
     td:nth-child(4) {
-      width: 25%;
+      width: 8%;
     }
 
     th:nth-child(5),
     td:nth-child(5) {
-      width: 11%;
+      width: 22%;
     }
 
     th:nth-child(6),
     td:nth-child(6) {
-      width: 7%;
+      width: 14%;
     }
 
-    th:nth-child(7),
-    td:nth-child(7) {
-      width: 16%;
-    }
-
-    th:nth-child(8),
-    td:nth-child(8) {
-      width: 7%;
-    }
-
+    td:nth-child(2),
     td:nth-child(3),
-    td:nth-child(4),
-    td:nth-child(5),
-    td:nth-child(7) {
+    td:nth-child(5) {
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -169,6 +158,44 @@
     > span {
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+  }
+
+  .admin-dashboard__prospect {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .admin-dashboard__brand-name {
+    font-family: var(--font-family-body-bold);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-dashboard__download-button {
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--black-transparent-30);
+    border-radius: var(--border-radius-small);
+    display: inline-flex;
+    height: 2rem;
+    justify-content: center;
+    width: 2rem;
+
+    svg {
+      height: 1.1rem;
+      width: 1.1rem;
+    }
+
+    &:hover {
+      background: var(--light-button-hovered-background);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
     }
   }
 

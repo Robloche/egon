@@ -355,10 +355,8 @@ const AdminDashboard = (): React.Node => {
           <table>
             <thead>
               <tr>
-                <th>ID</th>
                 <th>Créé le</th>
-                <th>Marque</th>
-                <th>E-mail</th>
+                <th>Prospect</th>
                 <th>PPTX</th>
                 <th>Statut</th>
                 <th>Erreur</th>
@@ -366,41 +364,52 @@ const AdminDashboard = (): React.Node => {
               </tr>
             </thead>
             <tbody>
+              {/* eslint-disable-next-line max-lines-per-function */}
               {submissions.map((submission) => {
                 const statusLabel = getStatusLabel(submission.status);
                 return (
                   <tr key={submission.id}>
-                    <td>{submission.id}</td>
                     <td>{formatDate(submission.created_at)}</td>
-                    <td>{submission.brand_name}</td>
                     <td>
-                      <div className='admin-dashboard__email'>
-                        <button
-                          aria-label={`Copier l'adresse e-mail ${submission.email}`}
-                          className='admin-dashboard__copy-button'
-                          data-email={submission.email}
-                          data-tooltip={copiedEmail === submission.email ? 'Adresse copiée' : 'Copier l’adresse e-mail'}
-                          onClick={handleCopyEmail}
-                          type='button'
-                        >
-                          {copiedEmail === submission.email ? (
-                            <svg aria-hidden='true' className='admin-dashboard__copy-icon' viewBox='0 0 16 16'>
-                              <path d='M3 8l3 3 7-7' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.8' />
-                            </svg>
-                          ) : (
-                            <svg aria-hidden='true' className='admin-dashboard__copy-icon' viewBox='0 0 16 16'>
-                              <rect fill='none' height='8' rx='1' stroke='currentColor' strokeWidth='1.3' width='8' x='5' y='5' />
-                              <path d='M11 3H4a1 1 0 00-1 1v7' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.3' />
-                            </svg>
-                          )}
-                        </button>
-                        <span>{submission.email}</span>
+                      <div className='admin-dashboard__prospect'>
+                        <div className='admin-dashboard__brand-name'>{submission.brand_name}</div>
+                        <div className='admin-dashboard__email'>
+                          <button
+                            aria-label={`Copier l'adresse e-mail ${submission.email}`}
+                            className='admin-dashboard__copy-button'
+                            data-email={submission.email}
+                            data-tooltip={copiedEmail === submission.email ? 'Adresse copiée' : 'Copier l’adresse e-mail'}
+                            onClick={handleCopyEmail}
+                            type='button'
+                          >
+                            {copiedEmail === submission.email ? (
+                              <svg aria-hidden='true' className='admin-dashboard__copy-icon' viewBox='0 0 16 16'>
+                                <path d='M3 8l3 3 7-7' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.8' />
+                              </svg>
+                            ) : (
+                              <svg aria-hidden='true' className='admin-dashboard__copy-icon' viewBox='0 0 16 16'>
+                                <rect fill='none' height='8' rx='1' stroke='currentColor' strokeWidth='1.3' width='8' x='5' y='5' />
+                                <path d='M11 3H4a1 1 0 00-1 1v7' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.3' />
+                              </svg>
+                            )}
+                          </button>
+                          <span>{submission.email}</span>
+                        </div>
                       </div>
                     </td>
                     <td>
                       {submission.pptx_url ? (
-                        <a href={submission.pptx_url} rel='noopener noreferrer' target='_blank'>
-                          Télécharger
+                        <a
+                          aria-label={`Télécharger le PPTX de ${submission.brand_name}`}
+                          className='admin-dashboard__download-button'
+                          data-tooltip='Télécharger le PPTX'
+                          href={submission.pptx_url}
+                          rel='noopener noreferrer'
+                          target='_blank'
+                        >
+                          <svg aria-hidden='true' viewBox='0 0 16 16'>
+                            <path d='M8 2v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.5' />
+                          </svg>
                         </a>
                       ) : (
                         '—'
