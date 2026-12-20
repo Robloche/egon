@@ -62,6 +62,13 @@ const getInstagramUrl = (value: ?string): ?string => {
   return `https://www.instagram.com/${handle}/`;
 };
 
+const getWebsiteUrl = (value: ?string): ?string => {
+  const trimmedValue = (value || '').trim();
+  if (!trimmedValue) return null;
+  if (/^https?:\/\//iu.test(trimmedValue)) return trimmedValue;
+  return `https://${trimmedValue.replace(/^\/+/u, '')}`;
+};
+
 const UNAUTHORIZED = 401;
 const COPIED_FEEDBACK_MS = 1_500;
 const PENDING_POLL_MS = 30_000;
@@ -451,6 +458,7 @@ const AdminDashboard = (): React.Node => {
               {submissions.map((submission) => {
                 const statusLabel = getStatusLabel(submission.status);
                 const instagramUrl = getInstagramUrl(submission.instagram_url);
+                const websiteUrl = getWebsiteUrl(submission.website_url);
                 return (
                   <tr key={submission.id}>
                     <td>{formatDate(submission.created_at)}</td>
@@ -459,12 +467,12 @@ const AdminDashboard = (): React.Node => {
                         <div className='admin-dashboard__brand-row'>
                           <div className='admin-dashboard__brand-name'>{submission.brand_name}</div>
                           <div className='admin-dashboard__prospect-links'>
-                            {submission.website_url ? (
+                            {websiteUrl ? (
                               <a
                                 aria-label='Ouvrir le site web'
                                 className='admin-dashboard__prospect-link'
                                 data-tooltip='Site web'
-                                href={submission.website_url}
+                                href={websiteUrl}
                                 rel='noopener noreferrer'
                                 target='_blank'
                               >
