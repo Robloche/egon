@@ -298,6 +298,7 @@ def handle_fetch(config):
                 "submissions": rows,
                 "current_model": current_model,
                 "available_models": available_models,
+                "quota_exceeded": bool(config.get("QUOTA_EXCEEDED", False)),
             },
         )
     except Exception:
@@ -314,7 +315,16 @@ def handle_action(config, body):
 
     action = str(body.get("action") or "")
 
-    # Action 1: Update default active model in secrets.json
+    # Action 1: Reset quota exceeded flag in secrets.json
+    if action == "reset_quota":
+        try:
+            config["QUOTA_EXCEEDED"] = False
+            save_config(config)
+            send_json(200, {"quota_exceeded": False})
+        except Exception:
+            send_json(500, {"error": "Impossible de réactiver le service."})
+
+    # Action 2: Update default active model in secrets.json
     if action == "set_model":
         new_model = str(body.get("model") or "").strip()
         if not new_model or not re.fullmatch(r"[a-zA-Z0-9._-]+", new_model):
@@ -337,6 +347,7 @@ def handle_action(config, body):
         db_connection = get_db(config)
         cursor = db_connection.cursor()
 
+        # Action 3: Delete a submission entry from the database and remove its presentation file
         if action == "delete":
             cursor.execute(
                 "SELECT pptx_filename, pptx_url FROM submissions WHERE id=%s",
@@ -354,6 +365,7 @@ def handle_action(config, body):
             delete_presentation(presentation_filename, presentation_url)
             send_json(200, {"deleted": True, "id": submission_id})
 
+        # Action 4: Retry a failed or completed submission by resetting its status and re-queuing it for processing
         if action == "retry":
             chosen_model = str(body.get("model") or config.get("MODEL", "gpt-6.1-sol")).strip()
             if not re.fullmatch(r"[a-zA-Z0-9._-]+", chosen_model):
@@ -422,7 +434,7 @@ def main():
         body = read_json_body()
         if body.get("action") == "logout":
             handle_logout()
-        if body.get("action") in ("delete", "retry", "set_model"):
+        if body.get("action") in ("delete", "retry", "set_model", "reset_quota"):
             handle_action(config, body)
         handle_login(config, body)
     if method == "GET":

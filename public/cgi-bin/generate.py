@@ -322,6 +322,21 @@ def run_background_worker(submission_id, site_url=None, secondary_prompt=None):
 
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="ignore")
+        if e.code == 429 and "insufficient_quota" in err_body:
+            # Flag quota exhaustion in secrets.json so new visitors get a polite maintenance message
+            try:
+                config["QUOTA_EXCEEDED"] = True
+                tmp_path = f"{SECRETS_PATH}.tmp"
+                with open(tmp_path, "w", encoding="utf-8") as tf:
+                    json.dump(config, tf, indent=2, ensure_ascii=False)
+                os.chmod(tmp_path, 0o600)
+                os.replace(tmp_path, SECRETS_PATH)
+            except Exception:
+                pass
+            mark_failed(
+                "BUDGET OPENAI ATTEINT (HTTP 429 insufficient_quota) — "
+                "Rechargez les crédits OpenAI puis cliquez sur « Réactiver le service » dans le dashboard admin."
+            )
         mark_failed(f"OpenAI HTTP {e.code}: {err_body}")
     except Exception as e:
         mark_failed(f"Worker error: {str(e)}")
@@ -347,6 +362,11 @@ if __name__ == "__main__":
         config = load_config()
     except Exception as e:
         send_json(500, {"error": f"Failed to load server config: {str(e)}"})
+
+    if config.get("QUOTA_EXCEEDED"):
+        send_json(503, {
+            "error": "Le service Egon Brand Flash connaît actuellement une forte affluence. Merci de renouveler votre demande ultérieurement."
+        })
 
     try:
         content_length = int(os.environ.get("CONTENT_LENGTH", 0))
@@ -375,7 +395,7 @@ if __name__ == "__main__":
     strategic_challenge = data.get("strategic_challenge", "").strip()
     language = data.get("language", "Français").strip()
 
-    if not all([brand_name, email, website_url, industry, competitors]):
+    if not all([brand_name, email, first_name, last_name, website_url, industry, competitors]):
         send_json(400, {"error": "Tous les champs obligatoires doivent être remplis."})
 
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):

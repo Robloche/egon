@@ -119,6 +119,8 @@ const AdminDashboard = (): React.Node => {
   const [selectedGlobalModel, setSelectedGlobalModel] = React.useState<string>('');
   const [isSavingModel, setIsSavingModel] = React.useState<boolean>(false);
   const [modelSavedFeedback, setModelSavedFeedback] = React.useState<boolean>(false);
+  const [quotaExceeded, setQuotaExceeded] = React.useState<boolean>(false);
+  const [isResettingQuota, setIsResettingQuota] = React.useState<boolean>(false);
 
   const [error, setError] = React.useState<?string>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -150,6 +152,9 @@ const AdminDashboard = (): React.Node => {
       if (!Array.isArray(result.submissions)) {
         throw new Error('Dashboard indisponible.');
       }
+
+      // Update state with the fetched data
+      setQuotaExceeded(Boolean(result.quota_exceeded));
       setSubmissions(result.submissions);
       if (Array.isArray(result.available_models)) {
         setAvailableModels(result.available_models);
@@ -264,6 +269,29 @@ const AdminDashboard = (): React.Node => {
       setIsSavingModel(false);
     }
   }, [currentModel, isSavingModel, selectedGlobalModel]);
+
+  const handleResetQuota = React.useCallback(async (): Promise<void> => {
+    if (isResettingQuota) return;
+    setIsResettingQuota(true);
+    setError(null);
+    try {
+      const response = await fetch('/cgi-bin/admin.py', {
+        body: JSON.stringify({ action: 'reset_quota' }),
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      const result = await response.json().catch(() => {
+        return {};
+      });
+      if (!response.ok) throw new Error(result.error || 'Impossible de réactiver le service.');
+      setQuotaExceeded(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erreur inattendue.');
+    } finally {
+      setIsResettingQuota(false);
+    }
+  }, [isResettingQuota]);
 
   const handleCopyEmail = React.useCallback(async (event: SyntheticMouseEvent<HTMLButtonElement>): Promise<void> => {
     const email = event.currentTarget.dataset.email || '';
@@ -442,6 +470,14 @@ const AdminDashboard = (): React.Node => {
             {error}
           </p>
         ) : null}
+        {quotaExceeded ? (
+          <div className='admin-dashboard__quota-banner' role='alert'>
+            <span>Budget OpenAI atteint — le formulaire public est temporairement en pause. Rechargez vos crédits OpenAI puis réactivez le service.</span>
+            <button className='outlined-button' disabled={isResettingQuota} onClick={handleResetQuota} type='button'>
+              {isResettingQuota ? 'Réactivation...' : 'Réactiver le service'}
+            </button>
+          </div>
+        ) : null}
         <div className='admin-dashboard__table-wrapper'>
           <table>
             <thead>
@@ -497,14 +533,7 @@ const AdminDashboard = (): React.Node => {
                     <td>
                       <div className='admin-dashboard__prospect-links'>
                         {websiteUrl ? (
-                          <a
-                            aria-label='Ouvrir le site web'
-                            className='admin-dashboard__prospect-link'
-                            data-tooltip='Site web'
-                            href={websiteUrl}
-                            rel='noopener noreferrer'
-                            target='_blank'
-                          >
+                          <a aria-label='Ouvrir le site web' className='admin-dashboard__prospect-link' data-tooltip='Site web' href={websiteUrl} rel='noopener noreferrer' target='_blank'>
                             <svg aria-hidden='true' viewBox='0 0 16 16'>
                               <circle cx='8' cy='8' fill='none' r='5.5' stroke='currentColor' strokeWidth='1.3' />
                               <path d='M2.7 8h10.6M8 2.5c1.6 1.7 2.4 3.5 2.4 5.5S9.6 12 8 13.5C6.4 12 5.6 10.2 5.6 8S6.4 4.2 8 2.5z' fill='none' stroke='currentColor' strokeWidth='1.3' />
@@ -512,14 +541,7 @@ const AdminDashboard = (): React.Node => {
                           </a>
                         ) : null}
                         {instagramUrl ? (
-                          <a
-                            aria-label='Ouvrir le compte Instagram'
-                            className='admin-dashboard__prospect-link'
-                            data-tooltip='Instagram'
-                            href={instagramUrl}
-                            rel='noopener noreferrer'
-                            target='_blank'
-                          >
+                          <a aria-label='Ouvrir le compte Instagram' className='admin-dashboard__prospect-link' data-tooltip='Instagram' href={instagramUrl} rel='noopener noreferrer' target='_blank'>
                             <svg aria-hidden='true' viewBox='0 0 16 16'>
                               <rect fill='none' height='10' rx='3' stroke='currentColor' strokeWidth='1.3' width='10' x='3' y='3' />
                               <circle cx='8' cy='8' fill='none' r='2.4' stroke='currentColor' strokeWidth='1.3' />

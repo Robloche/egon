@@ -3,6 +3,20 @@
   min-height: 100vh;
   overflow: hidden auto;
 
+  .admin-dashboard__quota-banner {
+    align-items: center;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+    color: #b42318;
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--font-family-body-bold);
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding: 0.9rem 1.25rem;
+  }
+
   .admin-dashboard__loading,
   .admin-dashboard__login {
     align-items: center;
@@ -291,7 +305,6 @@
       outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
-
   }
 
   .admin-dashboard__copy-button {
@@ -315,7 +328,6 @@
       outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
-
   }
 
   [data-tooltip] {
@@ -468,7 +480,6 @@
     line-height: 1;
     width: 2.25rem;
   }
-
 
   .admin-dashboard__modal-footer {
     border-top: 1px solid var(--black-transparent-10);
