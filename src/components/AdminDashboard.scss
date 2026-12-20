@@ -169,7 +169,6 @@
     }
 
     td:nth-child(2),
-    td:nth-child(3),
     td:nth-child(5) {
       overflow: hidden;
       text-overflow: ellipsis;
@@ -245,6 +244,7 @@
       outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
+
   }
 
   .admin-dashboard__copy-button {
