@@ -160,31 +160,12 @@
 
     th:nth-child(5),
     td:nth-child(5) {
-      width: 22%;
-    }
-
-    th:nth-child(6),
-    td:nth-child(6) {
-      width: 14%;
-    }
-
-    td:nth-child(2),
-    td:nth-child(5) {
-      overflow: hidden;
-      text-overflow: ellipsis;
+      width: 36%;
     }
 
     td:nth-child(2) {
       overflow: visible;
       text-overflow: clip;
-    }
-
-    .admin-dashboard__error-value {
-      display: block;
-      max-width: 200px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     tbody tr:hover {
@@ -234,6 +215,37 @@
 
   .admin-dashboard__instagram {
     color: var(--blue);
+  }
+
+  .admin-dashboard__prospect-links {
+    align-items: center;
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .admin-dashboard__prospect-link {
+    align-items: center;
+    border: 1px solid var(--black-transparent-30);
+    border-radius: var(--border-radius-small);
+    color: var(--blue);
+    display: inline-flex;
+    height: 1.8rem;
+    justify-content: center;
+    width: 1.8rem;
+
+    svg {
+      height: 1.1rem;
+      width: 1.1rem;
+    }
+
+    &:hover {
+      background: var(--light-button-hovered-background);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
   }
 
   .admin-dashboard__download-button {

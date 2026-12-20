@@ -17,6 +17,7 @@ type Submission = {
   pptx_url: ?string,
   status: 'pending' | 'completed' | 'failed',
   error_message: ?string,
+  website_url: ?string,
 };
 
 const STATUS_CONFIG = {
@@ -29,6 +30,11 @@ const getStatusLabel = (status: 'pending' | 'completed' | 'failed'): string => {
   if (status === 'completed') return 'Terminé';
   if (status === 'failed') return 'Échec';
   return 'En cours';
+};
+
+const getStatusTooltip = (status: 'pending' | 'completed' | 'failed', errorMessage: ?string): string => {
+  if (status !== 'failed') return getStatusLabel(status);
+  return `Échec\n\n${errorMessage || 'Erreur inconnue'}`;
 };
 
 const getGlobalModelButtonLabel = (isSavingModel: boolean, modelSavedFeedback: boolean): string => {
@@ -409,7 +415,6 @@ const AdminDashboard = (): React.Node => {
                 <th>Prospect</th>
                 <th>PPTX</th>
                 <th>Statut</th>
-                <th>Erreur</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -449,16 +454,39 @@ const AdminDashboard = (): React.Node => {
                           </button>
                           <span>{submission.email}</span>
                         </div>
-                        {submission.instagram_url ? (
-                          <a
-                            className='admin-dashboard__instagram'
-                            href={submission.instagram_url}
-                            rel='noopener noreferrer'
-                            target='_blank'
-                          >
-                            {submission.instagram_url}
-                          </a>
-                        ) : null}
+                        <div className='admin-dashboard__prospect-links'>
+                          {submission.instagram_url ? (
+                            <a
+                              aria-label='Ouvrir le compte Instagram'
+                              className='admin-dashboard__prospect-link'
+                              data-tooltip='Instagram'
+                              href={submission.instagram_url}
+                              rel='noopener noreferrer'
+                              target='_blank'
+                            >
+                              <svg aria-hidden='true' viewBox='0 0 16 16'>
+                                <rect fill='none' height='10' rx='3' stroke='currentColor' strokeWidth='1.3' width='10' x='3' y='3' />
+                                <circle cx='8' cy='8' fill='none' r='2.4' stroke='currentColor' strokeWidth='1.3' />
+                                <circle cx='11.5' cy='4.8' fill='currentColor' r='0.7' />
+                              </svg>
+                            </a>
+                          ) : null}
+                          {submission.website_url ? (
+                            <a
+                              aria-label='Ouvrir le site web'
+                              className='admin-dashboard__prospect-link'
+                              data-tooltip='Site web'
+                              href={submission.website_url}
+                              rel='noopener noreferrer'
+                              target='_blank'
+                            >
+                              <svg aria-hidden='true' viewBox='0 0 16 16'>
+                                <circle cx='8' cy='8' fill='none' r='5.5' stroke='currentColor' strokeWidth='1.3' />
+                                <path d='M2.7 8h10.6M8 2.5c1.6 1.7 2.4 3.5 2.4 5.5S9.6 12 8 13.5C6.4 12 5.6 10.2 5.6 8S6.4 4.2 8 2.5z' fill='none' stroke='currentColor' strokeWidth='1.3' />
+                              </svg>
+                            </a>
+                          ) : null}
+                        </div>
                       </div>
                     </td>
                     <td>
@@ -483,22 +511,13 @@ const AdminDashboard = (): React.Node => {
                       <span
                         aria-label={statusLabel}
                         className={`admin-dashboard__status status-${submission.status in STATUS_CONFIG ? submission.status : 'failed'}`}
-                        data-tooltip={statusLabel}
+                        data-tooltip={getStatusTooltip(submission.status, submission.error_message)}
                         role='img'
                       >
                         <span aria-hidden='true' className='admin-dashboard__status-icon'>
                           {renderStatusIcon(submission.status in STATUS_CONFIG ? submission.status : 'failed')}
                         </span>
                       </span>
-                    </td>
-                    <td>
-                      {submission.error_message ? (
-                        <span className='admin-dashboard__error-value' data-tooltip={submission.error_message} tabIndex='0'>
-                          {submission.error_message}
-                        </span>
-                      ) : (
-                        NO_VALUE
-                      )}
                     </td>
                     <td>
                       <div className='admin-dashboard__actions'>
