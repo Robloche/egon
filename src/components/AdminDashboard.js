@@ -28,7 +28,8 @@ const getStatusLabel = (status: 'pending' | 'completed' | 'failed'): string => {
 };
 
 const UNAUTHORIZED = 401;
-const COPIED_FEEDBACK_MS = 1500;
+const COPIED_FEEDBACK_MS = 1_500;
+const PENDING_POLL_MS = 30_000;
 const NO_VALUE = '—';
 
 const renderStatusIcon = (status: 'pending' | 'completed' | 'failed'): React.Node => {
@@ -112,6 +113,17 @@ const AdminDashboard = (): React.Node => {
   React.useEffect(() => {
     fetchSubmissions();
   }, [fetchSubmissions]);
+
+  React.useEffect(() => {
+    if (authenticated !== true) return undefined;
+    const hasPendingEntry = submissions.some((submission) => submission.status === 'pending');
+    if (!hasPendingEntry) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      fetchSubmissions();
+    }, PENDING_POLL_MS);
+    return () => window.clearInterval(intervalId);
+  }, [authenticated, fetchSubmissions, submissions]);
 
   const handleLogin = React.useCallback(
     async (event: SyntheticEvent<HTMLFormElement>): Promise<void> => {
@@ -429,11 +441,7 @@ const AdminDashboard = (): React.Node => {
                     </td>
                     <td>
                       {submission.error_message ? (
-                        <span
-                          className='admin-dashboard__error-value'
-                          data-tooltip={submission.error_message}
-                          tabIndex='0'
-                        >
+                        <span className='admin-dashboard__error-value' data-tooltip={submission.error_message} tabIndex='0'>
                           {submission.error_message}
                         </span>
                       ) : (
@@ -482,7 +490,14 @@ const AdminDashboard = (): React.Node => {
                           type='button'
                         >
                           <svg aria-hidden='true' viewBox='0 0 16 16'>
-                            <path d='M3 4.5h10M6 4.5V3h4v1.5M5 6.5v6M8 6.5v6M11 6.5v6M4 4.5l.7 9h6.6l.7-9' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
+                            <path
+                              d='M3 4.5h10M6 4.5V3h4v1.5M5 6.5v6M8 6.5v6M11 6.5v6M4 4.5l.7 9h6.6l.7-9'
+                              fill='none'
+                              stroke='currentColor'
+                              strokeLinecap='round'
+                              strokeLinejoin='round'
+                              strokeWidth='1.3'
+                            />
                           </svg>
                         </button>
                       </div>
@@ -495,31 +510,18 @@ const AdminDashboard = (): React.Node => {
         </div>
       </main>
       {reportSubmission ? (
-        <div
-          aria-labelledby='admin-report-title'
-          aria-modal='true'
-          className='admin-dashboard__modal-overlay'
-          onMouseDown={handleOverlayMouseDown}
-          role='dialog'
-        >
+        <div aria-labelledby='admin-report-title' aria-modal='true' className='admin-dashboard__modal-overlay' onMouseDown={handleOverlayMouseDown} role='dialog'>
           <div className='admin-dashboard__modal'>
             <header className='admin-dashboard__modal-header'>
               <div>
                 <p>Rapport interne</p>
                 <h2 id='admin-report-title'>{reportSubmission.brand_name}</h2>
               </div>
-              <button
-                aria-label='Fermer'
-                className='admin-dashboard__modal-close'
-                onClick={handleCloseReport}
-                type='button'
-              >
+              <button aria-label='Fermer' className='admin-dashboard__modal-close' onClick={handleCloseReport} type='button'>
                 ×
               </button>
             </header>
-            <div className='admin-dashboard__modal-report'>
-              {reportSubmission.internal_report || NO_VALUE}
-            </div>
+            <div className='admin-dashboard__modal-report'>{reportSubmission.internal_report || NO_VALUE}</div>
             <footer className='admin-dashboard__modal-footer'>
               <button className='outlined-button' onClick={handleCopyReport} type='button'>
                 {reportCopied ? 'Copié ✓' : 'Copier'}
@@ -532,26 +534,16 @@ const AdminDashboard = (): React.Node => {
         </div>
       ) : null}
       {pendingAction ? (
-        <div
-          aria-labelledby='admin-action-title'
-          aria-modal='true'
-          className='admin-dashboard__modal-overlay'
-          onMouseDown={handleActionOverlayMouseDown}
-          role='dialog'
-        >
+        <div aria-labelledby='admin-action-title' aria-modal='true' className='admin-dashboard__modal-overlay' onMouseDown={handleActionOverlayMouseDown} role='dialog'>
           <div className='admin-dashboard__modal admin-dashboard__confirmation-modal'>
             <header className='admin-dashboard__modal-header'>
               <div>
                 <p>Confirmation</p>
-                <h2 id='admin-action-title'>
-                  {pendingAction.action === 'delete' ? 'Supprimer cette entrée ?' : 'Relancer cette entrée ?'}
-                </h2>
+                <h2 id='admin-action-title'>{pendingAction.action === 'delete' ? 'Supprimer cette entrée ?' : 'Relancer cette entrée ?'}</h2>
               </div>
             </header>
             <div className='admin-dashboard__confirmation-copy'>
-              {pendingAction.action === 'delete'
-                ? `L’entrée « ${pendingAction.brandName} » sera définitivement supprimée.`
-                : `Le diagnostic « ${pendingAction.brandName} » sera relancé.`}
+              {pendingAction.action === 'delete' ? `L’entrée « ${pendingAction.brandName} » sera définitivement supprimée.` : `Le diagnostic « ${pendingAction.brandName} » sera relancé.`}
             </div>
             <footer className='admin-dashboard__modal-footer'>
               <button className='outlined-button' onClick={handleCancelAction} type='button'>
