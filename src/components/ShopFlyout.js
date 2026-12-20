@@ -21,7 +21,7 @@ const ShopFlyout = (): React.Node => {
   const language = useSelector((state) => state.language);
   const { pathname } = useLocation();
 
-  if (pathname.endsWith('/shop-confirmation') || pathname.endsWith('/brand-flash')) {
+  if (pathname.endsWith('/shop-confirmation') || pathname.endsWith('/brand-flash') || pathname.endsWith('/bo-admin-dashboard')) {
     return null;
   }
 
