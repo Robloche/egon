@@ -27,6 +27,7 @@ SECRETS_PATH = os.path.join(BASE_DIR, "secrets.json")
 COOKIE_NAME = "egon_admin_session"
 # 24 hours in seconds
 COOKIE_MAX_AGE = 24 * 60 * 60
+PRESENTATIONS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "presentations"))
 
 
 def load_config():
@@ -79,6 +80,27 @@ def get_db(config):
         database=config["DB_NAME"],
         charset="utf8mb4",
     )
+
+
+def delete_presentation(presentation_filename, presentation_url=None):
+    if presentation_filename:
+        filename = os.path.basename(str(presentation_filename))
+        if filename != str(presentation_filename):
+            return
+    elif presentation_url:
+        filename = os.path.basename(str(presentation_url).split("?", 1)[0])
+    else:
+        return
+    if not filename:
+        return
+    presentation_path = os.path.abspath(os.path.join(PRESENTATIONS_DIR, filename))
+    if os.path.dirname(presentation_path) != PRESENTATIONS_DIR:
+        return
+    try:
+        if os.path.isfile(presentation_path):
+            os.remove(presentation_path)
+    except OSError:
+        pass
 
 
 def sign_expiration(expiration, secret):
@@ -213,17 +235,33 @@ def handle_action(config, body):
         cursor = db_connection.cursor()
 
         if action == "delete":
+            cursor.execute(
+                "SELECT pptx_filename, pptx_url FROM submissions WHERE id=%s",
+                (submission_id,),
+            )
+            presentation_row = cursor.fetchone()
+            presentation_filename = presentation_row[0] if presentation_row else None
+            presentation_url = presentation_row[1] if presentation_row else None
             cursor.execute("DELETE FROM submissions WHERE id=%s", (submission_id,))
             db_connection.commit()
             deleted = cursor.rowcount > 0
             cursor.close()
             if not deleted:
                 send_json(404, {"error": "Entrée introuvable."})
+            delete_presentation(presentation_filename, presentation_url)
             send_json(200, {"deleted": True, "id": submission_id})
 
         if action == "retry":
             cursor.execute(
-                "UPDATE submissions SET status='pending', error_message=NULL, pptx_url=NULL "
+                "SELECT pptx_filename FROM submissions "
+                "WHERE id=%s AND status='failed'",
+                (submission_id,),
+            )
+            presentation_row = cursor.fetchone()
+            presentation_filename = presentation_row[0] if presentation_row else None
+            cursor.execute(
+                "UPDATE submissions SET status='pending', error_message=NULL, "
+                "pptx_url=NULL, pptx_filename=NULL, internal_report=NULL "
                 "WHERE id=%s AND status='failed'",
                 (submission_id,),
             )
@@ -232,6 +270,7 @@ def handle_action(config, body):
             cursor.close()
             if not retried:
                 send_json(409, {"error": "Cette entrée ne peut pas être relancée."})
+            delete_presentation(presentation_filename)
 
             host = os.environ.get("HTTP_HOST", "").strip()
             site_url = f"https://{host}" if host else str(config.get("SITE_URL", ""))
