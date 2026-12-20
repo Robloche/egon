@@ -14,12 +14,28 @@
       gap: 1rem;
       grid-template-columns: 1fr;
 
-      > label {
+      .page-brand-flash__row {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: 1fr 1fr;
+
+        @media (width <= 600px) {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .page-brand-flash__field {
+        display: grid;
+        gap: 0.5rem;
+        grid-template-columns: 1fr;
+      }
+
+      label {
         font-family: var(--font-family-body-bold);
       }
 
-      > input:not([type='hidden']),
-      > textarea {
+      input:not([type='hidden']),
+      textarea {
         background-color: var(--white);
         border: 1px solid var(--white);
         border-radius: 0;

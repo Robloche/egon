@@ -221,6 +221,16 @@
     text-overflow: ellipsis;
   }
 
+  .admin-dashboard__contact-name,
+  .admin-dashboard__instagram {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-dashboard__instagram {
+    color: var(--blue);
+  }
+
   .admin-dashboard__download-button {
     align-items: center;
     background: var(--white);
@@ -421,14 +431,6 @@
     width: 2.25rem;
   }
 
-  .admin-dashboard__modal-report {
-    line-height: 1.55;
-    max-height: 60vh;
-    overflow: hidden auto;
-    overflow-wrap: anywhere;
-    padding: 1.5rem;
-    white-space: pre-wrap;
-  }
 
   .admin-dashboard__modal-footer {
     border-top: 1px solid var(--black-transparent-10);

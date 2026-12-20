@@ -7,6 +7,7 @@ import Header from './Header';
 import SeoHead from './SeoHead';
 import { useSelector } from 'react-redux';
 
+// eslint-disable-next-line max-lines-per-function
 const BrandFlash = (): React.Node => {
   const language = useSelector((state) => state.language);
   const loadedAtRef = React.useRef<number>(Date.now());
@@ -22,7 +23,6 @@ const BrandFlash = (): React.Node => {
 
       setError(null);
       setHasSubmitted(false);
-      setIsSubmitting(true);
 
       const formElement = event.currentTarget;
       const rawFormData = new FormData(formElement);
@@ -33,15 +33,24 @@ const BrandFlash = (): React.Node => {
         return;
       }
 
+      setIsSubmitting(true);
+
+      const elapsedMs = Date.now() - loadedAtRef.current;
+      loadedAtRef.current = Date.now();
+
       /* eslint-disable camelcase */
       const payload = {
         brand_name: String(rawFormData.get('brand_name') || '').trim(),
         competitors: String(rawFormData.get('competitors') || '').trim(),
-        elapsed_ms: Date.now() - loadedAtRef.current,
+        elapsed_ms: elapsedMs,
         email,
         fax: String(rawFormData.get('confirm_code') || '').trim(),
+        first_name: String(rawFormData.get('first_name') || '').trim(),
         industry: String(rawFormData.get('industry') || '').trim(),
+        instagram_url: String(rawFormData.get('instagram_url') || '').trim(),
+        job_title: String(rawFormData.get('job_title') || '').trim(),
         language: String(rawFormData.get('language') || language || 'fr').trim(),
+        last_name: String(rawFormData.get('last_name') || '').trim(),
         strategic_challenge: String(rawFormData.get('strategic_challenge') || '').trim(),
         website_url: String(rawFormData.get('website_url') || '').trim(),
       };
@@ -87,17 +96,48 @@ const BrandFlash = (): React.Node => {
             <label htmlFor='confirm_code'>Code</label>
             <input autoComplete='new-password' id='confirm_code' name='confirm_code' tabIndex='-1' type='text' />
           </div>
+
+          <div className='page-brand-flash__row'>
+            <div className='page-brand-flash__field'>
+              <label htmlFor='first_name'>Prénom</label>
+              <input id='first_name' name='first_name' required type='text' />
+            </div>
+            <div className='page-brand-flash__field'>
+              <label htmlFor='last_name'>Nom</label>
+              <input id='last_name' name='last_name' required type='text' />
+            </div>
+          </div>
+
+          <div className='page-brand-flash__row'>
+            <div className='page-brand-flash__field'>
+              <label htmlFor='job_title'>Fonction (optionnel)</label>
+              <input id='job_title' name='job_title' type='text' />
+            </div>
+            <div className='page-brand-flash__field'>
+              <label htmlFor='email'>Adresse e-mail</label>
+              <input id='email' name='email' required type='email' />
+            </div>
+          </div>
+
           <label htmlFor='brand_name'>Nom de la marque</label>
           <input id='brand_name' name='brand_name' required type='text' />
-          <label htmlFor='email'>Adresse e-mail</label>
-          <input id='email' name='email' required type='email' />
-          <label htmlFor='website_url'>URL du site web</label>
-          <input id='website_url' name='website_url' required type='url' />
+
+          <div className='page-brand-flash__row'>
+            <div className='page-brand-flash__field'>
+              <label htmlFor='website_url'>URL du site web</label>
+              <input id='website_url' name='website_url' required type='url' />
+            </div>
+            <div className='page-brand-flash__field'>
+              <label htmlFor='instagram_url'>Compte Instagram (optionnel)</label>
+              <input id='instagram_url' name='instagram_url' placeholder='@marque ou URL' type='text' />
+            </div>
+          </div>
+
           <label htmlFor='industry'>Secteur d&apos;activité</label>
           <input id='industry' name='industry' required type='text' />
           <label htmlFor='competitors'>Principaux compétiteurs</label>
           <textarea id='competitors' name='competitors' required rows='3' />
-          <label htmlFor='strategic_challenge'>Challenges stratégiques</label>
+          <label htmlFor='strategic_challenge'>Challenges stratégiques (optionnel)</label>
           <textarea id='strategic_challenge' name='strategic_challenge' rows='5' />
           <button disabled={isSubmitting} type='submit'>
             {isSubmitting ? 'Envoi...' : 'Analyser'}
@@ -110,7 +150,7 @@ const BrandFlash = (): React.Node => {
           </div>
         ) : null}
 
-        {hasSubmitted ? <p className='page-brand-flash__result'>Merci pour votre confiance. Votre analyse Egon Brand Flash vous parviendra sous 24h.</p> : null}
+        {hasSubmitted ? <p className='page-brand-flash__result'>Merci pour votre confiance. Votre analyse Egon Brand Flash vous parviendra sous 48h.</p> : null}
       </main>
       <Footer />
     </div>

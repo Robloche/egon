@@ -9,10 +9,13 @@ type Submission = {
   created_at: string,
   brand_name: string,
   email: string,
+  first_name: ?string,
+  instagram_url: ?string,
+  job_title: ?string,
+  last_name: ?string,
   model?: string,
   pptx_url: ?string,
   status: 'pending' | 'completed' | 'failed',
-  internal_report: ?string,
   error_message: ?string,
 };
 
@@ -28,10 +31,7 @@ const getStatusLabel = (status: 'pending' | 'completed' | 'failed'): string => {
   return 'En cours';
 };
 
-const getGlobalModelButtonLabel = (
-  isSavingModel: boolean,
-  modelSavedFeedback: boolean,
-): string => {
+const getGlobalModelButtonLabel = (isSavingModel: boolean, modelSavedFeedback: boolean): string => {
   if (isSavingModel) return 'Enregistrement...';
   if (modelSavedFeedback) return 'Enregistré ✓';
   return 'Appliquer';
@@ -91,8 +91,6 @@ const AdminDashboard = (): React.Node => {
   const [error, setError] = React.useState<?string>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [copiedEmail, setCopiedEmail] = React.useState<?string>(null);
-  const [reportSubmission, setReportSubmission] = React.useState<?Submission>(null);
-  const [reportCopied, setReportCopied] = React.useState(false);
   const [actionBusyId, setActionBusyId] = React.useState<?number>(null);
   const [pendingAction, setPendingAction] = React.useState<?{
     action: 'delete' | 'retry',
@@ -259,32 +257,6 @@ const AdminDashboard = (): React.Node => {
     }
   }, []);
 
-  const handleCopyReport = React.useCallback(async (): Promise<void> => {
-    if (!reportSubmission?.internal_report) return;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(reportSubmission.internal_report);
-      } else {
-        const reportText = reportSubmission.internal_report || '';
-        const input = document.createElement('textarea');
-        const { body } = document;
-        input.value = reportText;
-        input.style.position = 'fixed';
-        input.style.opacity = '0';
-        if (body) {
-          body.appendChild(input);
-          input.select();
-          document.execCommand('copy');
-          body.removeChild(input);
-        }
-      }
-      setReportCopied(true);
-      window.setTimeout(() => setReportCopied(false), COPIED_FEEDBACK_MS);
-    } catch (err) {
-      setError('Impossible de copier le rapport interne.');
-    }
-  }, [reportSubmission]);
-
   const handleRequestAction = React.useCallback(
     (event: SyntheticMouseEvent<HTMLButtonElement>): void => {
       const { action, id } = event.currentTarget.dataset;
@@ -343,39 +315,18 @@ const AdminDashboard = (): React.Node => {
     [handleCancelAction],
   );
 
-  const handleCloseReport = React.useCallback(() => {
-    setReportSubmission(null);
-  }, []);
-
   React.useEffect(() => {
-    if (!reportSubmission && !pendingAction) {
+    if (!pendingAction) {
       return undefined;
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setReportSubmission(null);
         setPendingAction(null);
       }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [pendingAction, reportSubmission]);
-
-  const handleOpenReport = React.useCallback(
-    (event: SyntheticMouseEvent<HTMLButtonElement>): void => {
-      const submissionId = Number(event.currentTarget.dataset.id);
-      const submission = submissions.find((item) => item.id === submissionId);
-      if (submission) setReportSubmission(submission);
-    },
-    [submissions],
-  );
-
-  const handleOverlayMouseDown = React.useCallback(
-    (event: SyntheticMouseEvent<HTMLDivElement>): void => {
-      if (event.target === event.currentTarget) handleCloseReport();
-    },
-    [handleCloseReport],
-  );
+  }, [pendingAction]);
 
   const modelOptions = React.useMemo(() => {
     const set = new Set(availableModels);
@@ -423,7 +374,7 @@ const AdminDashboard = (): React.Node => {
       <SeoHead path='/bo-admin-dashboard' title='Brand Flash Dashboard' />
       <main className='admin-dashboard__content'>
         <header className='admin-dashboard__header'>
-          <h1>Brand Flash Dashboard</h1>
+          <h1>Egon Brand Flash Dashboard</h1>
           <div className='admin-dashboard__header-controls'>
             {modelOptions.length > 0 ? (
               <div className='admin-dashboard__model-control'>
@@ -472,6 +423,10 @@ const AdminDashboard = (): React.Node => {
                     <td>
                       <div className='admin-dashboard__prospect'>
                         <div className='admin-dashboard__brand-name'>{submission.brand_name}</div>
+                        <div className='admin-dashboard__contact-name'>
+                          {[submission.first_name, submission.last_name].filter(Boolean).join(' ') || NO_VALUE}
+                          {submission.job_title ? ` — ${submission.job_title}` : ''}
+                        </div>
                         <div className='admin-dashboard__email'>
                           <button
                             aria-label={`Copier l'adresse e-mail ${submission.email}`}
@@ -494,6 +449,16 @@ const AdminDashboard = (): React.Node => {
                           </button>
                           <span>{submission.email}</span>
                         </div>
+                        {submission.instagram_url ? (
+                          <a
+                            className='admin-dashboard__instagram'
+                            href={submission.instagram_url}
+                            rel='noopener noreferrer'
+                            target='_blank'
+                          >
+                            {submission.instagram_url}
+                          </a>
+                        ) : null}
                       </div>
                     </td>
                     <td>
@@ -537,19 +502,6 @@ const AdminDashboard = (): React.Node => {
                     </td>
                     <td>
                       <div className='admin-dashboard__actions'>
-                        <button
-                          aria-label={`Voir le rapport interne de ${submission.brand_name}`}
-                          className='admin-dashboard__action-button'
-                          data-id={String(submission.id)}
-                          data-tooltip='Voir le rapport interne'
-                          disabled={!submission.internal_report}
-                          onClick={handleOpenReport}
-                          type='button'
-                        >
-                          <svg aria-hidden='true' viewBox='0 0 16 16'>
-                            <path d='M2.5 3.5h11v9h-11zM5 6h6M5 8h6M5 10h4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
-                          </svg>
-                        </button>
                         {submission.status === 'failed' || submission.status === 'completed' ? (
                           <button
                             aria-label={`Relancer ${submission.brand_name}`}
@@ -596,30 +548,6 @@ const AdminDashboard = (): React.Node => {
           </table>
         </div>
       </main>
-      {reportSubmission ? (
-        <div aria-labelledby='admin-report-title' aria-modal='true' className='admin-dashboard__modal-overlay' onMouseDown={handleOverlayMouseDown} role='dialog'>
-          <div className='admin-dashboard__modal'>
-            <header className='admin-dashboard__modal-header'>
-              <div>
-                <p>Rapport interne</p>
-                <h2 id='admin-report-title'>{reportSubmission.brand_name}</h2>
-              </div>
-              <button aria-label='Fermer' className='admin-dashboard__modal-close' onClick={handleCloseReport} type='button'>
-                ×
-              </button>
-            </header>
-            <div className='admin-dashboard__modal-report'>{reportSubmission.internal_report || NO_VALUE}</div>
-            <footer className='admin-dashboard__modal-footer'>
-              <button className='outlined-button' onClick={handleCopyReport} type='button'>
-                {reportCopied ? 'Copié ✓' : 'Copier'}
-              </button>
-              <button className='outlined-button' onClick={handleCloseReport} type='button'>
-                Fermer
-              </button>
-            </footer>
-          </div>
-        </div>
-      ) : null}
       {pendingAction ? (
         <div aria-labelledby='admin-action-title' aria-modal='true' className='admin-dashboard__modal-overlay' onMouseDown={handleActionOverlayMouseDown} role='dialog'>
           <div className='admin-dashboard__modal admin-dashboard__confirmation-modal'>

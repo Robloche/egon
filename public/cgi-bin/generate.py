@@ -110,7 +110,7 @@ def run_background_worker(submission_id, site_url=None):
         cur = db_conn.cursor()
         cur.execute(
             """
-            SELECT brand_name, website_url, email, industry, competitors, strategic_challenge, language, model
+            SELECT brand_name, website_url, instagram_url, email, first_name, last_name, job_title, industry, competitors, strategic_challenge, language, model
             FROM submissions WHERE id = %s
             """,
             (submission_id,)
@@ -119,7 +119,7 @@ def run_background_worker(submission_id, site_url=None):
         if not row:
             sys.exit(1)
 
-        brand_name, website_url, email, industry, competitors, strategic_challenge, language, active_model = row
+        brand_name, website_url, instagram_url, email, first_name, last_name, job_title, industry, competitors, strategic_challenge, language, active_model = row
 
         # Normalize short language codes from Redux ('fr' -> 'Français', 'en' -> 'English')
         lang_map = {"fr": "Français", "en": "English"}
@@ -211,13 +211,10 @@ def run_background_worker(submission_id, site_url=None):
         # Extract BOTH the internal text report AND the generated .pptx file reference
         file_id = None
         container_id = None
-        internal_text_parts = []
 
         for item in openai_result.get("output", []):
             if item.get("type") == "message":
                 for content in item.get("content", []):
-                    if content.get("type") == "output_text":
-                        internal_text_parts.append(content.get("text", ""))
                     for ann in content.get("annotations", []):
                         ann_filename = ann.get("filename", "").lower()
                         if ann.get("type") == "container_file_citation" and ann_filename.endswith(".pptx"):
@@ -226,20 +223,16 @@ def run_background_worker(submission_id, site_url=None):
                         elif ann.get("type") == "file_citation" and ann_filename.endswith(".pptx"):
                             file_id = ann.get("file_id")
 
-
-        internal_report_text = "\n\n".join(internal_text_parts).strip()
-
         if not file_id:
             cur.execute(
                 """
                 UPDATE submissions
                 SET openai_response_id = %s,
-                    internal_report = %s,
                     status = 'failed',
                     error_message = %s
                 WHERE id = %s
                 """,
-                (response_id, internal_report_text, "OpenAI completed the text report but did not output a .pptx file.", submission_id)
+                (response_id, "OpenAI completed the text report but did not output a .pptx file.", submission_id)
             )
             db_conn.commit()
             cur.close()
@@ -286,14 +279,13 @@ def run_background_worker(submission_id, site_url=None):
             """
             UPDATE submissions
             SET openai_response_id = %s,
-                internal_report = %s,
                 pptx_filename = %s,
                 pptx_url = %s,
                 status = 'completed',
                 error_message = NULL
             WHERE id = %s
             """,
-            (response_id, internal_report_text, filename, pptx_url, submission_id)
+            (response_id, filename, pptx_url, submission_id)
         )
         db_conn.commit()
         cur.close()
@@ -306,13 +298,15 @@ def run_background_worker(submission_id, site_url=None):
                 (
                     f"Un nouveau diagnostic Egon Brand Flash est prêt pour validation.\n\n"
                     f"- Marque : {brand_name}\n"
+                    f"- Nom : {first_name} {last_name}\n"
+                    f"- Fonction : {job_title}\n"
                     f"- Site web : {website_url}\n"
+                    f"- Compte Instagram : {instagram_url}\n"
                     f"- Secteur : {industry}\n"
                     f"- Prospect : {email}\n"
                     f"- Langue : {full_language}\n"
                     f"- Modèle : {active_model}\n\n"
-                    f"Télécharger la présentation (.pptx) :\n{pptx_url}\n\n"
-                    f"La restitution interne complète (20 sections) est disponible dans la base de données (ID #{submission_id})."
+                    f"Télécharger la présentation (.pptx) :\n{pptx_url}"
                 )
             )
         except Exception:
@@ -362,6 +356,10 @@ if __name__ == "__main__":
 
     brand_name = data.get("brand_name", "").strip()
     email = data.get("email", "").strip()
+    first_name = data.get("first_name", "").strip()
+    last_name = data.get("last_name", "").strip()
+    job_title = data.get("job_title", "").strip()
+    instagram_url = data.get("instagram_url", "").strip()
     website_url = data.get("website_url", "").strip()
     industry = data.get("industry", "").strip()
     competitors = data.get("competitors", "").strip()
@@ -405,11 +403,12 @@ if __name__ == "__main__":
 
         insert_sql = """
             INSERT INTO submissions
-            (brand_name, email, website_url, industry, competitors, strategic_challenge, language, ip_address, model, status)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, 'pending')
+            (brand_name, email, first_name, last_name, job_title, website_url, instagram_url,
+            industry, competitors, strategic_challenge, language, ip_address, model, status)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'pending')
         """
         cursor.execute(insert_sql, (
-            brand_name, email, website_url, industry, competitors, strategic_challenge, language, client_ip, active_model
+            brand_name, email, first_name, last_name, job_title, website_url, instagram_url, industry, competitors, strategic_challenge, language, client_ip, active_model
         ))
         db_conn.commit()
         submission_id = cursor.lastrowid

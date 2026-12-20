@@ -283,7 +283,8 @@ def handle_fetch(config):
         cursor.execute(
             """
             SELECT id, created_at, brand_name, email, model, status,
-                   pptx_url, internal_report, error_message
+                   pptx_url, error_message, first_name, last_name,
+                   job_title, instagram_url
             FROM submissions
             ORDER BY created_at DESC
             """
@@ -371,7 +372,7 @@ def handle_action(config, body):
             presentation_filename = presentation_row[0]
             cursor.execute(
                 "UPDATE submissions SET status='pending', model=%s, error_message=NULL, "
-                "pptx_url=NULL, pptx_filename=NULL, internal_report=NULL "
+                "pptx_url=NULL, pptx_filename=NULL "
                 "WHERE id=%s AND status IN ('failed', 'completed')",
                 (chosen_model, submission_id),
             )
