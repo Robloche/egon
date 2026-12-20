@@ -152,10 +152,11 @@ const AdminDashboard = (): React.Node => {
       if (!Array.isArray(result.submissions)) {
         throw new Error('Dashboard indisponible.');
       }
+      const fetchedSubmissions: Array<Submission> = result.submissions;
 
       // Update state with the fetched data
       setQuotaExceeded(Boolean(result.quota_exceeded));
-      setSubmissions(result.submissions);
+      setSubmissions(fetchedSubmissions);
       if (Array.isArray(result.available_models)) {
         setAvailableModels(result.available_models);
       }
