@@ -358,6 +358,9 @@ def handle_action(config, body):
             chosen_model = str(body.get("model") or config.get("MODEL", "gpt-6.1-sol")).strip()
             if not re.fullmatch(r"[a-zA-Z0-9._-]+", chosen_model):
                 send_json(400, {"error": "Nom de modèle invalide."})
+            secondary_prompt = str(body.get("secondary_prompt") or "").strip()
+            if len(secondary_prompt) > 4000:
+                send_json(400, {"error": "Le prompt secondaire est trop long."})
 
             cursor.execute(
                 "SELECT pptx_filename FROM submissions "
@@ -387,7 +390,7 @@ def handle_action(config, body):
             site_url = f"https://{host}" if host else str(config.get("SITE_URL", ""))
             generate_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "generate.py")
             subprocess.Popen(
-                [sys.executable, generate_script, "--worker", str(submission_id), site_url],
+                [sys.executable, generate_script, "--worker", str(submission_id), site_url, secondary_prompt],
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,

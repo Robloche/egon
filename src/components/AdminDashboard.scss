@@ -91,12 +91,18 @@
       font-family: var(--font-family-body-bold);
     }
 
-    select {
+    select,
+    textarea {
       background: var(--white);
       border: 1px solid var(--black-transparent-30);
       font-family: inherit;
       padding: 0.65rem 0.75rem;
       width: 100%;
+    }
+
+    textarea {
+      line-height: 1.45;
+      resize: vertical;
     }
   }
 

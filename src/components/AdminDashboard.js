@@ -103,6 +103,7 @@ const AdminDashboard = (): React.Node => {
     id: number,
     brandName: string,
     model: string,
+    secondaryPrompt: string,
   }>(null);
 
   const fetchSubmissions = React.useCallback(async (): Promise<void> => {
@@ -274,6 +275,7 @@ const AdminDashboard = (): React.Node => {
         brandName: submission?.brand_name || `entrée #${submissionId}`,
         id: submissionId,
         model: submission?.model || currentModel || availableModels[0] || '',
+        secondaryPrompt: '',
       });
     },
     [availableModels, currentModel, submissions],
@@ -284,14 +286,24 @@ const AdminDashboard = (): React.Node => {
     setPendingAction((prev) => (prev ? { ...prev, model: nextModel } : null));
   }, []);
 
+  const handleSecondaryPromptChange = React.useCallback((event: SyntheticEvent<HTMLTextAreaElement>): void => {
+    const secondaryPrompt = event.currentTarget.value;
+    setPendingAction((prev) => (prev ? { ...prev, secondaryPrompt } : null));
+  }, []);
+
   const handleConfirmAction = React.useCallback(async (): Promise<void> => {
     if (!pendingAction) return;
-    const { action, id, model } = pendingAction;
+    const { action, id, model, secondaryPrompt } = pendingAction;
     setActionBusyId(id);
     setPendingAction(null);
     setError(null);
     try {
-      const payload = action === 'retry' ? { action, id, model } : { action, id };
+      /* eslint-disable camelcase */
+      const payload =
+        action === 'retry'
+          ? { action, id, model, secondary_prompt: secondaryPrompt.trim() }
+          : { action, id };
+      /* eslint-enable camelcase */
       const response = await fetch('/cgi-bin/admin.py', {
         body: JSON.stringify(payload),
         credentials: 'same-origin',
@@ -590,6 +602,19 @@ const AdminDashboard = (): React.Node => {
                       </option>
                     ))}
                   </select>
+                </div>
+              ) : null}
+              {pendingAction.action === 'retry' ? (
+                <div className='admin-dashboard__modal-field'>
+                  <label htmlFor='admin-secondary-prompt'>Prompt secondaire (optionnel)</label>
+                  <textarea
+                    id='admin-secondary-prompt'
+                    maxLength='4000'
+                    onChange={handleSecondaryPromptChange}
+                    placeholder='Ajoutez des instructions complémentaires...'
+                    rows='5'
+                    value={pendingAction.secondaryPrompt}
+                  />
                 </div>
               ) : null}
             </div>

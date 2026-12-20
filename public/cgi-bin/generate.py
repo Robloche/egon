@@ -82,7 +82,7 @@ def send_notification_email(config, subject, body):
 # ==============================================================
 # BACKGROUND WORKER (Runs OpenAI + Saves to MySQL & Disk)
 # ==============================================================
-def run_background_worker(submission_id, site_url=None):
+def run_background_worker(submission_id, site_url=None, secondary_prompt=None):
     API_BASE = "https://" + "api" + "." + "openai" + ".com/v1"
     config = load_config()
     db_conn = get_db(config)
@@ -137,6 +137,14 @@ def run_background_worker(submission_id, site_url=None):
         }
         for placeholder, val in replacements.items():
             system_instructions = system_instructions.replace(placeholder, val)
+        secondary_prompt = str(secondary_prompt or "").strip()
+        if secondary_prompt:
+            system_instructions = (
+                f"{system_instructions}\n\n"
+                "PROMPT SECONDAIRE FOURNI PAR L'ADMINISTRATEUR "
+                "(instructions complémentaires à respecter en plus du prompt maître ci-dessus) :\n"
+                f"{secondary_prompt}"
+            )
 
         user_prompt = (
             f"Lance le diagnostic EGON BRAND FLASH pour la marque '{brand_name}' ({website_url}). "
@@ -325,7 +333,8 @@ def run_background_worker(submission_id, site_url=None):
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[1] == "--worker":
         arg_site_url = sys.argv[3] if len(sys.argv) >= 4 else None
-        run_background_worker(int(sys.argv[2]), arg_site_url)
+        arg_secondary_prompt = sys.argv[4] if len(sys.argv) >= 5 else None
+        run_background_worker(int(sys.argv[2]), arg_site_url, arg_secondary_prompt)
         sys.exit(0)
 
     if os.environ.get("REQUEST_METHOD") == "OPTIONS":
