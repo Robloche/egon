@@ -427,7 +427,42 @@ const AdminDashboard = (): React.Node => {
                     <td>{formatDate(submission.created_at)}</td>
                     <td>
                       <div className='admin-dashboard__prospect'>
-                        <div className='admin-dashboard__brand-name'>{submission.brand_name}</div>
+                        <div className='admin-dashboard__brand-row'>
+                          <div className='admin-dashboard__brand-name'>{submission.brand_name}</div>
+                          <div className='admin-dashboard__prospect-links'>
+                            {submission.website_url ? (
+                              <a
+                                aria-label='Ouvrir le site web'
+                                className='admin-dashboard__prospect-link'
+                                data-tooltip='Site web'
+                                href={submission.website_url}
+                                rel='noopener noreferrer'
+                                target='_blank'
+                              >
+                                <svg aria-hidden='true' viewBox='0 0 16 16'>
+                                  <circle cx='8' cy='8' fill='none' r='5.5' stroke='currentColor' strokeWidth='1.3' />
+                                  <path d='M2.7 8h10.6M8 2.5c1.6 1.7 2.4 3.5 2.4 5.5S9.6 12 8 13.5C6.4 12 5.6 10.2 5.6 8S6.4 4.2 8 2.5z' fill='none' stroke='currentColor' strokeWidth='1.3' />
+                                </svg>
+                              </a>
+                            ) : null}
+                            {submission.instagram_url ? (
+                              <a
+                                aria-label='Ouvrir le compte Instagram'
+                                className='admin-dashboard__prospect-link'
+                                data-tooltip='Instagram'
+                                href={submission.instagram_url}
+                                rel='noopener noreferrer'
+                                target='_blank'
+                              >
+                                <svg aria-hidden='true' viewBox='0 0 16 16'>
+                                  <rect fill='none' height='10' rx='3' stroke='currentColor' strokeWidth='1.3' width='10' x='3' y='3' />
+                                  <circle cx='8' cy='8' fill='none' r='2.4' stroke='currentColor' strokeWidth='1.3' />
+                                  <circle cx='11.5' cy='4.8' fill='currentColor' r='0.7' />
+                                </svg>
+                              </a>
+                            ) : null}
+                          </div>
+                        </div>
                         <div className='admin-dashboard__contact-name'>
                           {[submission.first_name, submission.last_name].filter(Boolean).join(' ') || NO_VALUE}
                           {submission.job_title ? ` — ${submission.job_title}` : ''}
@@ -453,39 +488,6 @@ const AdminDashboard = (): React.Node => {
                             )}
                           </button>
                           <span>{submission.email}</span>
-                        </div>
-                        <div className='admin-dashboard__prospect-links'>
-                          {submission.instagram_url ? (
-                            <a
-                              aria-label='Ouvrir le compte Instagram'
-                              className='admin-dashboard__prospect-link'
-                              data-tooltip='Instagram'
-                              href={submission.instagram_url}
-                              rel='noopener noreferrer'
-                              target='_blank'
-                            >
-                              <svg aria-hidden='true' viewBox='0 0 16 16'>
-                                <rect fill='none' height='10' rx='3' stroke='currentColor' strokeWidth='1.3' width='10' x='3' y='3' />
-                                <circle cx='8' cy='8' fill='none' r='2.4' stroke='currentColor' strokeWidth='1.3' />
-                                <circle cx='11.5' cy='4.8' fill='currentColor' r='0.7' />
-                              </svg>
-                            </a>
-                          ) : null}
-                          {submission.website_url ? (
-                            <a
-                              aria-label='Ouvrir le site web'
-                              className='admin-dashboard__prospect-link'
-                              data-tooltip='Site web'
-                              href={submission.website_url}
-                              rel='noopener noreferrer'
-                              target='_blank'
-                            >
-                              <svg aria-hidden='true' viewBox='0 0 16 16'>
-                                <circle cx='8' cy='8' fill='none' r='5.5' stroke='currentColor' strokeWidth='1.3' />
-                                <path d='M2.7 8h10.6M8 2.5c1.6 1.7 2.4 3.5 2.4 5.5S9.6 12 8 13.5C6.4 12 5.6 10.2 5.6 8S6.4 4.2 8 2.5z' fill='none' stroke='currentColor' strokeWidth='1.3' />
-                              </svg>
-                            </a>
-                          ) : null}
                         </div>
                       </div>
                     </td>

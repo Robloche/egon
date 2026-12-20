@@ -201,6 +201,14 @@
     min-width: 0;
   }
 
+  .admin-dashboard__brand-row {
+    align-items: center;
+    display: flex;
+    gap: 0.45rem;
+    justify-content: space-between;
+    min-width: 0;
+  }
+
   .admin-dashboard__brand-name {
     font-family: var(--font-family-body-bold);
     overflow: hidden;
@@ -320,7 +328,7 @@
         opacity var(--short-transition),
         transform var(--short-transition);
       visibility: hidden;
-      white-space: normal;
+      white-space: pre-line;
       width: max-content;
       z-index: 20;
     }
