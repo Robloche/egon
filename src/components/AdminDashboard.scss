@@ -243,9 +243,10 @@
     border-radius: var(--border-radius-small);
     color: var(--blue);
     display: inline-flex;
-    height: 1.8rem;
+    flex: 0 0 2rem;
+    height: 2rem;
     justify-content: center;
-    width: 1.8rem;
+    width: 2rem;
 
     svg {
       height: 1.1rem;
