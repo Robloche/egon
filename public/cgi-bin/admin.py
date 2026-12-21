@@ -280,23 +280,6 @@ def handle_fetch(config):
     try:
         db_connection = get_db(config)
         cursor = db_connection.cursor()
-
-        # Toggle a completed submission as sent, or move a sent submission back to completed
-        if action == "toggle_sent":
-            cursor.execute(
-                "UPDATE submissions SET status=CASE "
-                "WHEN status='completed' THEN 'sent' "
-                "WHEN status='sent' THEN 'completed' "
-                "ELSE status END "
-                "WHERE id=%s AND status IN ('completed', 'sent')",
-                (submission_id,),
-            )
-            db_connection.commit()
-            toggled = cursor.rowcount > 0
-            cursor.close()
-            if not toggled:
-                send_json(409, {"error": "Cette entrée ne peut pas être marquée comme envoyée."})
-            send_json(200, {"toggled": True, "id": submission_id})
         cursor.execute(
             """
             SELECT id, created_at, brand_name, email, model, status,
@@ -318,8 +301,14 @@ def handle_fetch(config):
                 "quota_exceeded": bool(config.get("QUOTA_EXCEEDED", False)),
             },
         )
-    except Exception:
-        send_json(500, {"error": "Erreur base de données."})
+    except Exception as error:
+        send_json(
+            500,
+            {
+                "error": "Erreur base de données.",
+                "details": f"{type(error).__name__}: {error}",
+            },
+        )
     finally:
         if db_connection:
             db_connection.close()
@@ -364,7 +353,24 @@ def handle_action(config, body):
         db_connection = get_db(config)
         cursor = db_connection.cursor()
 
-        # Action 3: Delete a submission entry from the database and remove its presentation file
+        # Action 3: Toggle between completed and sent statuses
+        if action == "toggle_sent":
+            cursor.execute(
+                "UPDATE submissions SET status=CASE "
+                "WHEN status='completed' THEN 'sent' "
+                "WHEN status='sent' THEN 'completed' "
+                "ELSE status END "
+                "WHERE id=%s AND status IN ('completed', 'sent')",
+                (submission_id,),
+            )
+            db_connection.commit()
+            toggled = cursor.rowcount > 0
+            cursor.close()
+            if not toggled:
+                send_json(409, {"error": "Cette entrée ne peut pas être marquée comme envoyée."})
+            send_json(200, {"toggled": True, "id": submission_id})
+
+        # Action 4: Delete a submission entry from the database and remove its presentation file
         if action == "delete":
             cursor.execute(
                 "SELECT pptx_filename, pptx_url FROM submissions WHERE id=%s",
@@ -382,7 +388,7 @@ def handle_action(config, body):
             delete_presentation(presentation_filename, presentation_url)
             send_json(200, {"deleted": True, "id": submission_id})
 
-        # Action 4: Retry a failed or completed submission by resetting its status and re-queuing it for processing
+        # Action 5: Retry a failed or completed submission by resetting its status and re-queuing it for processing
         if action == "retry":
             chosen_model = str(body.get("model") or config.get("MODEL", "gpt-6.1-sol")).strip()
             if not re.fullmatch(r"[a-zA-Z0-9._-]+", chosen_model):
