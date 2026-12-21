@@ -50,6 +50,12 @@ const BrandFlash = (): React.Node => {
   const [step, setStep] = React.useState(0);
 
   React.useEffect(() => {
+    const dialog = document.querySelector('#brand-flash-method-dialog');
+    if (!(dialog instanceof HTMLDialogElement)) return;
+    if (isMethodOpen && !dialog.open) dialog.showModal();
+  }, [isMethodOpen]);
+
+  React.useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const context = canvas.getContext('2d');
@@ -197,8 +203,25 @@ const BrandFlash = (): React.Node => {
   }, []);
 
   const closeMethod = React.useCallback(() => {
+    const dialog = document.querySelector('#brand-flash-method-dialog');
+    if (dialog instanceof HTMLDialogElement && dialog.open) dialog.close();
     setIsMethodOpen(false);
   }, []);
+
+  const handleMethodBackdropClick = React.useCallback(
+    (event: SyntheticMouseEvent<HTMLDialogElement>): void => {
+      if (event.target === event.currentTarget) closeMethod();
+    },
+    [closeMethod],
+  );
+
+  const handleMethodCancel = React.useCallback(
+    (event: SyntheticEvent<HTMLDialogElement>): void => {
+      event.preventDefault();
+      closeMethod();
+    },
+    [closeMethod],
+  );
 
   const resetForm = React.useCallback(() => {
     formRef.current?.reset();
@@ -247,7 +270,7 @@ const BrandFlash = (): React.Node => {
         ) : (
           <form className='brand-flash__form' noValidate onSubmit={handleSubmit} ref={formRef}>
             <input name='language' type='hidden' value={language} />
-            <div aria-hidden='true' className='brand-flash__honeypot'>
+            <div aria-hidden='true' className='brand-flash__hp'>
               <label htmlFor='confirm_code'>Code</label>
               <input autoComplete='new-password' id='confirm_code' name='confirm_code' tabIndex='-1' type='text' />
             </div>
@@ -335,7 +358,7 @@ const BrandFlash = (): React.Node => {
       </footer>
 
       {isMethodOpen ? (
-        <dialog className='brand-flash__dialog' open>
+        <dialog className='brand-flash__dialog' id='brand-flash-method-dialog' onCancel={handleMethodCancel} onMouseDown={handleMethodBackdropClick}>
           <h2>La méthode EGON</h2>
           <p>À partir de vos contenus publics et de ceux de vos concurrents, EGON distingue les codes partagés par votre secteur des signes qui vous sont propres.</p>
           <p>
