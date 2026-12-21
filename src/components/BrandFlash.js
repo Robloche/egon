@@ -229,7 +229,7 @@ const BrandFlash = (): React.Node => {
             </div>
           </div>
         ) : (
-          <form className='brand-flash__form' onSubmit={handleSubmit} ref={formRef}>
+          <form className='brand-flash__form' noValidate onSubmit={handleSubmit} ref={formRef}>
             <input name='language' type='hidden' value={language} />
             <div aria-hidden='true' className='brand-flash__honeypot'>
               <label htmlFor='confirm_code'>Code</label>
@@ -247,11 +247,11 @@ const BrandFlash = (): React.Node => {
             <section data-step='0' hidden={step !== 0}>
               <h2>{STEP_TITLES[0]}</h2>
               <label htmlFor='brand_name'>Nom de la marque</label>
-              <input autoComplete='organization' disabled={step !== 0} id='brand_name' name='brand_name' placeholder='Maison Exemple' required type='text' />
+              <input autoComplete='organization' id='brand_name' name='brand_name' placeholder='Maison Exemple' required={step === 0} type='text' />
               <label htmlFor='website_url'>Site web</label>
-              <input disabled={step !== 0} id='website_url' inputMode='url' name='website_url' pattern='(https?:\/\/)?[^\/\s]+\.[^\s\/]+' placeholder='www.maison-exemple.fr' required type='text' />
+              <input id='website_url' inputMode='url' name='website_url' pattern='(https?:\/\/)?[^\/\s]+\.[^\s\/]+' placeholder='www.maison-exemple.fr' required={step === 0} type='text' />
               <label htmlFor='industry'>Secteur d&apos;activité</label>
-              <input disabled={step !== 0} id='industry' list='brand-flash-sectors' name='industry' placeholder='Ex. Vins et spiritueux' required type='text' />
+              <input id='industry' list='brand-flash-sectors' name='industry' placeholder='Ex. Vins et spiritueux' required={step === 0} type='text' />
               <datalist id='brand-flash-sectors'>
                 <option>Vins et spiritueux</option>
                 <option>Hôtellerie et voyages</option>
@@ -264,31 +264,31 @@ const BrandFlash = (): React.Node => {
               <label htmlFor='instagram_url'>
                 Instagram <span>(facultatif)</span>
               </label>
-              <input disabled={step !== 0} id='instagram_url' name='instagram_url' placeholder='@votremarque ou URL' type='text' />
+              <input id='instagram_url' name='instagram_url' placeholder='@votremarque ou URL' type='text' />
             </section>
 
             <section data-step='1' hidden={step !== 1}>
               <h2>{STEP_TITLES[1]}</h2>
               <label htmlFor='competitors'>Principaux concurrents</label>
-              <textarea disabled={step !== 1} id='competitors' name='competitors' placeholder='Indiquez les marques auxquelles vous souhaitez vous comparer.' required rows='4' />
+              <textarea id='competitors' name='competitors' placeholder='Indiquez les marques auxquelles vous souhaitez vous comparer.' required={step === 1} rows='4' />
               <label htmlFor='strategic_challenge'>
                 Enjeux stratégiques <span>(facultatif)</span>
               </label>
-              <textarea disabled={step !== 1} id='strategic_challenge' name='strategic_challenge' placeholder='Que souhaitez-vous faire évoluer dans la perception de votre marque ?' rows='4' />
+              <textarea id='strategic_challenge' name='strategic_challenge' placeholder='Que souhaitez-vous faire évoluer dans la perception de votre marque ?' rows='4' />
             </section>
 
             <section data-step='2' hidden={step !== 2}>
               <h2>{STEP_TITLES[2]}</h2>
               <label htmlFor='first_name'>Prénom</label>
-              <input autoComplete='given-name' disabled={step !== 2} id='first_name' name='first_name' required type='text' />
+              <input autoComplete='given-name' id='first_name' name='first_name' required={step === 2} type='text' />
               <label htmlFor='last_name'>Nom</label>
-              <input autoComplete='family-name' disabled={step !== 2} id='last_name' name='last_name' required type='text' />
+              <input autoComplete='family-name' id='last_name' name='last_name' required={step === 2} type='text' />
               <label htmlFor='job_title'>
                 Fonction <span>(facultatif)</span>
               </label>
-              <input autoComplete='organization-title' disabled={step !== 2} id='job_title' name='job_title' type='text' />
+              <input autoComplete='organization-title' id='job_title' name='job_title' type='text' />
               <label htmlFor='email'>Adresse e-mail</label>
-              <input autoComplete='email' disabled={step !== 2} id='email' name='email' required type='email' />
+              <input autoComplete='email' id='email' name='email' required={step === 2} type='email' />
             </section>
 
             {error ? (
