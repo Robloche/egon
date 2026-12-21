@@ -72,8 +72,8 @@ const renderStatusIcon = (status: 'pending' | 'completed' | 'failed' | 'sent'): 
   if (status === 'sent') {
     return (
       <svg aria-hidden='true' className='admin-dashboard__status-svg' viewBox='0 0 16 16'>
-        <circle cx='8' cy='8' fill='none' r='5.5' stroke='currentColor' strokeWidth='1.5' />
-        <path d='M3.5 8l3 3 6-6' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.5' />
+        <rect fill='none' height='7' rx='1' stroke='currentColor' strokeWidth='1.3' width='11' x='2.5' y='4.5' />
+        <path d='M3 5l5 4 5-4M10.5 10.5l2.5-2.5M13 10.5l-2.5-2.5' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
       </svg>
     );
   }
@@ -613,9 +613,13 @@ const AdminDashboard = (): React.Node => {
                           >
                             <svg aria-hidden='true' viewBox='0 0 16 16'>
                               {submission.status === 'sent' ? (
-                                <path d='M2.5 4h11v8h-11zM3 5l5 4 5-4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
+                                <>
+                                  <rect fill='none' height='8' rx='1' stroke='currentColor' strokeWidth='1.3' width='11' x='2.5' y='4' />
+                                  <path d='M3 5l5 4 5-4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
+                                  <path d='M12.5 12.5l1.5-1.5M14 12.5l-1.5-1.5' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.3' />
+                                </>
                               ) : (
-                                <path d='M2.5 4h11v8h-11zM3 5l5 4 5-4M12.5 2.5l1 1' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
+                                <path d='M2.5 4h11v8h-11zM3 5l5 4 5-4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
                               )}
                             </svg>
                           </button>
