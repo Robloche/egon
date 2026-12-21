@@ -1,25 +1,143 @@
 /* @flow */
+/* eslint-disable no-magic-numbers */
 
 import './BrandFlash.scss';
 import * as React from 'react';
-import Footer from './Footer';
-import Header from './Header';
 import SeoHead from './SeoHead';
+import logo from '../assets/svg/logo.svg';
 import { useSelector } from 'react-redux';
+
+const LAST_STEP = 2;
+const STEP_LABELS = ['ÉTAPE 01 / 03', 'ÉTAPE 02 / 03', 'ÉTAPE 03 / 03'];
+const STEP_TITLES = ['Votre marque', 'Votre marque', 'Vous'];
+
+const getMainSiteUrl = (): string => {
+  const { hostname, origin } = window.location;
+  const normalizedHostname = hostname.toLowerCase();
+  if (normalizedHostname === 'localhost' || normalizedHostname === '127.0.0.1') return origin;
+  if (normalizedHostname.includes('test') || normalizedHostname.includes('staging') || normalizedHostname.includes('dev')) return origin;
+  if (normalizedHostname === 'egonparis.com' || normalizedHostname === 'www.egonparis.com') {
+    return `${window.location.protocol}//egonparis.com/`;
+  }
+  if (normalizedHostname.startsWith('brandflash-dev-test.')) {
+    return `${window.location.protocol}//dev-test.egonparis.com/`;
+  }
+  if (normalizedHostname.startsWith('brandflash.')) {
+    return `${window.location.protocol}//egonparis.com/`;
+  }
+  return origin;
+};
+
+const getSubmitLabel = (isSubmitting: boolean, step: number): string => {
+  if (isSubmitting) return 'Envoi...';
+  if (step === LAST_STEP) return 'Lancer mon Brand Flash';
+  return 'Continuer';
+};
 
 // eslint-disable-next-line max-lines-per-function
 const BrandFlash = (): React.Node => {
   const language = useSelector((state) => state.language);
   const loadedAtRef = React.useRef<number>(Date.now());
+  const canvasRef = React.useRef<?HTMLCanvasElement>(null);
+  const formRef = React.useRef<?HTMLFormElement>(null);
 
   const [error, setError] = React.useState<?string>(null);
   const [hasSubmitted, setHasSubmitted] = React.useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
+  const [isMethodOpen, setIsMethodOpen] = React.useState<boolean>(false);
+  const [step, setStep] = React.useState(0);
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const context = canvas.getContext('2d');
+    if (!context) return undefined;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let animationFrame = 0;
+    let lastDraw = -100;
+
+    const draw = (time: number) => {
+      if (time - lastDraw > 48) {
+        lastDraw = time;
+        const angle = time * 0.00045;
+        context.clearRect(0, 0, 1500, 750);
+        const gradient = context.createLinearGradient(80, 0, 1430, 0);
+        ['#405e66', '#8d9d78', '#d6c126', '#9e903e', '#3a1401'].forEach((color, index) => {
+          gradient.addColorStop(index / 4, color);
+        });
+        context.fillStyle = gradient;
+        context.strokeStyle = gradient;
+
+        for (let k = 0; k < 123; k++) {
+          const u = k / 122;
+          context.beginPath();
+          for (let j = 0; j <= 340; j++) {
+            const v = j / 340;
+            const envelope = Math.sin(Math.PI * v) ** 0.82;
+            const wave = 2 * Math.PI * v + u * 2.9 + angle * 0.35;
+            const x = 40 + 1410 * v + envelope * 90 * Math.sin(wave + u * 2);
+            const y =
+              371 +
+              envelope * (
+                186 * Math.sin(7.5 * v + u * 3 + angle * 0.32) +
+                124 * Math.cos(11 * v - u * 4 + angle * 0.45) +
+                44 * Math.sin(wave * 2)
+              ) +
+              65 * (u - 0.5);
+            context.globalAlpha = envelope * 0.75;
+            context.fillRect(x, y, 2.7, 2.7);
+            context.lineTo(x, y);
+          }
+          context.globalAlpha = 0.105;
+          context.lineWidth = 1.2;
+          context.stroke();
+        }
+      }
+      if (!reduceMotion) animationFrame = window.requestAnimationFrame(draw);
+    };
+
+    draw(0);
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, []);
+
+  const validateCurrentStep = React.useCallback(() => {
+    const form = formRef.current;
+    if (!form) return false;
+    const stepFields = form.querySelectorAll(`[data-step="${step}"] input, [data-step="${step}"] textarea`);
+    const fields = Array.from(stepFields);
+    return fields.every((field) => {
+      if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return true;
+      return field.checkValidity();
+    });
+  }, [step]);
+
+  const handleNext = React.useCallback(() => {
+    if (!validateCurrentStep()) {
+      formRef.current?.reportValidity();
+      return;
+    }
+    setError(null);
+    setStep((current) => Math.min(current + 1, LAST_STEP));
+  }, [validateCurrentStep]);
+
+  const handleBack = React.useCallback(() => {
+    setError(null);
+    setStep((current) => Math.max(current - 1, 0));
+  }, []);
 
   const handleSubmit = React.useCallback(
     async (event: SyntheticEvent<HTMLFormElement>): Promise<void> => {
       event.preventDefault();
+      if (step < LAST_STEP) {
+        handleNext();
+        return;
+      }
       if (isSubmitting) return;
+      if (!validateCurrentStep()) {
+        formRef.current?.reportValidity();
+        return;
+      }
 
       setError(null);
       setHasSubmitted(false);
@@ -27,14 +145,12 @@ const BrandFlash = (): React.Node => {
       const formElement = event.currentTarget;
       const rawFormData = new FormData(formElement);
       const email = String(rawFormData.get('email') || '').trim();
-
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email)) {
         setError('Veuillez saisir une adresse e-mail valide.');
         return;
       }
 
       setIsSubmitting(true);
-
       const elapsedMs = Date.now() - loadedAtRef.current;
       loadedAtRef.current = Date.now();
 
@@ -59,21 +175,16 @@ const BrandFlash = (): React.Node => {
       try {
         const response = await fetch('/cgi-bin/generate.py', {
           body: JSON.stringify(payload),
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           method: 'POST',
         });
-
         const result = await response.json().catch(() => {
           return {};
         });
-
-        if (!response.ok) {
-          throw new Error(result.error || "Une erreur est survenue lors de l'envoi.");
-        }
+        if (!response.ok) throw new Error(result.error || "Une erreur est survenue lors de l'envoi.");
 
         formElement.reset();
+        setStep(0);
         setHasSubmitted(true);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Erreur inattendue.');
@@ -81,78 +192,173 @@ const BrandFlash = (): React.Node => {
         setIsSubmitting(false);
       }
     },
-    [isSubmitting, language],
+    [handleNext, isSubmitting, language, step, validateCurrentStep],
   );
+
+  const openMethod = React.useCallback(() => {
+    setIsMethodOpen(true);
+  }, []);
+
+  const closeMethod = React.useCallback(() => {
+    setIsMethodOpen(false);
+  }, []);
+
+  const resetForm = React.useCallback(() => {
+    formRef.current?.reset();
+    setError(null);
+    setHasSubmitted(false);
+    setStep(0);
+  }, []);
 
   return (
     <div className='page page-brand-flash' id='top'>
       <SeoHead path='/brand-flash' title='Egon Brand Flash' />
-      <Header />
-      <main className='page-brand-flash__content'>
-        <h1 className='title'>Egon Brand Flash</h1>
-        <form className='page-brand-flash__form' onSubmit={handleSubmit}>
-          <input name='language' type='hidden' value={language} />
-          <div aria-hidden='true' style={{ left: '-9999px', opacity: 0, pointerEvents: 'none', position: 'absolute' }}>
-            <label htmlFor='confirm_code'>Code</label>
-            <input autoComplete='new-password' id='confirm_code' name='confirm_code' tabIndex='-1' type='text' />
-          </div>
+      <header className='brand-flash__header'>
+        <div className='brand-flash__header-brand'>
+          <a aria-label='Retour au site Egon' href={getMainSiteUrl()} rel='noopener noreferrer'>
+            <img alt='Egon Paris' draggable={false} src={logo} />
+          </a>
+          <strong>Egon Brand Flash</strong>
+        </div>
+        <button className='brand-flash__method-button' onClick={openMethod} type='button'>
+          La méthode <span>?</span>
+        </button>
+      </header>
 
-          <div className='page-brand-flash__row'>
-            <div className='page-brand-flash__field'>
+      <main className='brand-flash__main'>
+        <article className='brand-flash__intro'>
+          <h1>
+            <span>Votre marque est-elle</span>
+            <em>aussi singulière</em>
+            <span>qu&apos;elle le mérite ?</span>
+          </h1>
+          <p>
+            Avec Egon Brand Flash, découvrez gratuitement ce qui vous distingue,
+            évaluez votre indice de singularité et ouvrez de nouvelles perspectives pour votre marque.
+          </p>
+          <canvas aria-hidden='true' className='brand-flash__canvas' height='750' ref={canvasRef} width='1500' />
+        </article>
+
+        {hasSubmitted ? (
+          <div className='brand-flash__form brand-flash__success'>
+            <small>MERCI</small>
+            <h2>Votre analyse est lancée</h2>
+            <p>Votre diagnostic Egon Brand Flash vous sera envoyé sous 48 heures.</p>
+            <div className='brand-flash__action'>
+              <button className='brand-flash__next' onClick={resetForm} type='button'>
+                Nouvelle analyse <b>→</b>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <form className='brand-flash__form' onSubmit={handleSubmit} ref={formRef}>
+            <input name='language' type='hidden' value={language} />
+            <div aria-hidden='true' className='brand-flash__honeypot'>
+              <label htmlFor='confirm_code'>Code</label>
+              <input autoComplete='new-password' id='confirm_code' name='confirm_code' tabIndex='-1' type='text' />
+            </div>
+            <div className='brand-flash__progress'>
+              <small aria-live='polite'>{STEP_LABELS[step]}</small>
+              <div aria-label={`Étape ${step + 1} sur 3`} role='progressbar'>
+                {[0, 1, 2].map((index) => (
+                  <i className={index <= step ? 'active' : ''} key={index} />
+                ))}
+              </div>
+            </div>
+
+            <section data-step='0' hidden={step !== 0}>
+              <h2>{STEP_TITLES[0]}</h2>
+              <label htmlFor='brand_name'>Nom de la marque</label>
+              <input autoComplete='organization' id='brand_name' name='brand_name' placeholder='Maison Exemple' required type='text' />
+              <label htmlFor='website_url'>Site web</label>
+              <input id='website_url' inputMode='url' name='website_url' pattern='(https?://)?[^/\s]+\.[^\s]+' placeholder='www.maison-exemple.fr' required type='text' />
+              <label htmlFor='industry'>Secteur d&apos;activité</label>
+              <input id='industry' list='brand-flash-sectors' name='industry' placeholder='Ex. Vins et spiritueux' required type='text' />
+              <datalist id='brand-flash-sectors'>
+                <option>Vins et spiritueux</option>
+                <option>Hôtellerie et voyages</option>
+                <option>Gastronomie</option>
+                <option>Mode</option>
+                <option>Horlogerie et joaillerie</option>
+                <option>Parfums et beauté</option>
+                <option>Art de vivre</option>
+              </datalist>
+              <label htmlFor='instagram_url'>
+                Instagram <span>(facultatif)</span>
+              </label>
+              <input id='instagram_url' name='instagram_url' placeholder='@votremarque' type='text' />
+            </section>
+
+            <section data-step='1' hidden={step !== 1}>
+              <h2>{STEP_TITLES[1]}</h2>
+              <label htmlFor='competitors'>Principaux concurrents</label>
+              <textarea id='competitors' name='competitors' placeholder='Indiquez les marques auxquelles vous souhaitez vous comparer.' required rows='4' />
+              <label htmlFor='strategic_challenge'>
+                Enjeux stratégiques <span>(facultatif)</span>
+              </label>
+              <textarea id='strategic_challenge' name='strategic_challenge' placeholder='Que souhaitez-vous faire évoluer dans la perception de votre marque ?' rows='4' />
+            </section>
+
+            <section data-step='2' hidden={step !== 2}>
+              <h2>{STEP_TITLES[2]}</h2>
               <label htmlFor='first_name'>Prénom</label>
-              <input id='first_name' name='first_name' required type='text' />
-            </div>
-            <div className='page-brand-flash__field'>
+              <input autoComplete='given-name' id='first_name' name='first_name' required type='text' />
               <label htmlFor='last_name'>Nom</label>
-              <input id='last_name' name='last_name' required type='text' />
-            </div>
-          </div>
-
-          <div className='page-brand-flash__row'>
-            <div className='page-brand-flash__field'>
-              <label htmlFor='job_title'>Fonction (optionnel)</label>
-              <input id='job_title' name='job_title' type='text' />
-            </div>
-            <div className='page-brand-flash__field'>
+              <input autoComplete='family-name' id='last_name' name='last_name' required type='text' />
+              <label htmlFor='job_title'>
+                Fonction <span>(facultatif)</span>
+              </label>
+              <input autoComplete='organization-title' id='job_title' name='job_title' type='text' />
               <label htmlFor='email'>Adresse e-mail</label>
-              <input id='email' name='email' required type='email' />
+              <input autoComplete='email' id='email' name='email' required type='email' />
+            </section>
+
+            {error ? (
+              <div className='brand-flash__error' role='alert'>
+                <p>{error}</p>
+              </div>
+            ) : null}
+
+            <div className='brand-flash__action'>
+              {step > 0 ? (
+                <button className='brand-flash__back' onClick={handleBack} type='button'>
+                  Retour
+                </button>
+              ) : null}
+              <button className='brand-flash__next' disabled={isSubmitting} type='submit'>
+                {getSubmitLabel(isSubmitting, step)} <b>→</b>
+              </button>
             </div>
-          </div>
-
-          <label htmlFor='brand_name'>Nom de la marque</label>
-          <input id='brand_name' name='brand_name' required type='text' />
-
-          <div className='page-brand-flash__row'>
-            <div className='page-brand-flash__field'>
-              <label htmlFor='website_url'>URL du site web</label>
-              <input id='website_url' name='website_url' required type='url' />
-            </div>
-            <div className='page-brand-flash__field'>
-              <label htmlFor='instagram_url'>Compte Instagram (optionnel)</label>
-              <input id='instagram_url' name='instagram_url' placeholder='@marque ou URL' type='text' />
-            </div>
-          </div>
-
-          <label htmlFor='industry'>Secteur d&apos;activité</label>
-          <input id='industry' name='industry' required type='text' />
-          <label htmlFor='competitors'>Principaux compétiteurs</label>
-          <textarea id='competitors' name='competitors' required rows='3' />
-          <label htmlFor='strategic_challenge'>Challenges stratégiques (optionnel)</label>
-          <textarea id='strategic_challenge' name='strategic_challenge' rows='5' />
-          <button disabled={isSubmitting} type='submit'>
-            {isSubmitting ? 'Envoi...' : 'Analyser'}
-          </button>
-        </form>
-
-        {error ? (
-          <div className='page-brand-flash__error' role='alert'>
-            <p>{error}</p>
-          </div>
-        ) : null}
-
-        {hasSubmitted ? <p className='page-brand-flash__result'>Merci pour votre confiance. Votre analyse Egon Brand Flash vous parviendra sous 48h.</p> : null}
+          </form>
+        )}
       </main>
-      <Footer />
+
+      <footer className='brand-flash__footer'>
+        <a href={getMainSiteUrl()} rel='noopener noreferrer'>egonparis.com</a>
+        <span>BRAND FLASH &nbsp; / &nbsp; V.1.2</span>
+      </footer>
+
+      {isMethodOpen ? (
+        <dialog className='brand-flash__dialog' open>
+          <h2>La méthode EGON</h2>
+          <p>
+            À partir de vos contenus publics et de ceux de vos concurrents, EGON distingue les codes partagés
+            par votre secteur des signes qui vous sont propres.
+          </p>
+          <p>
+            Les neuf dimensions composent l&apos;<b>EGON Singularity Index</b>. Elles couvrent la singularité,
+            le positionnement, la désirabilité, la cohérence, la narration, l&apos;identité visuelle,
+            l&apos;émotion et l&apos;expérience digitale.
+          </p>
+          <p>
+            Ce premier diagnostic met en lumière trois forces, trois pistes à explorer et une question
+            stratégique pour votre marque.
+          </p>
+          <button className='brand-flash__next' onClick={closeMethod} type='button'>
+            Fermer
+          </button>
+        </dialog>
+      ) : null}
     </div>
   );
 };
