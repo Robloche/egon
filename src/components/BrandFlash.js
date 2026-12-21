@@ -215,7 +215,7 @@ const BrandFlash = (): React.Node => {
           <a aria-label='Retour au site Egon' href={getMainSiteUrl()} rel='noopener noreferrer'>
             <img alt='Egon Paris' draggable={false} src={logo} />
           </a>
-          <strong>Egon Brand Flash</strong>
+          <strong>Brand Flash</strong>
         </div>
         <button className='brand-flash__method-button' onClick={openMethod} type='button'>
           La méthode <span>?</span>

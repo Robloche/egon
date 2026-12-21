@@ -107,7 +107,6 @@
 
     h1 {
       font-size: clamp(36px, 4.35vw, 65px);
-      letter-spacing: -0.061em;
       line-height: 1.04;
       margin: 0;
 
@@ -121,7 +120,9 @@
         color: transparent;
         display: inline-block;
         font-style: normal;
-        padding-right: 0.08em;
+        line-height: 1.12;
+        overflow: visible;
+        padding: 0.08em 0.08em 0.04em 0;
       }
     }
 
