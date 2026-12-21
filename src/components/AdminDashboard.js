@@ -39,9 +39,12 @@ const getStatusTooltip = (status: 'pending' | 'completed' | 'failed' | 'sent', e
   return `Échec\n\n${errorMessage || 'Erreur inconnue'}`;
 };
 
-const renderPaperPlane = (className: string): React.Node => (
+const renderPaperPlane = (className: string, crossed: boolean = false): React.Node => (
   <svg aria-hidden='true' className={className} viewBox='0 0 16 16'>
     <path d='M2 2.5l12 5.5-12 5.5 2.7-4.6 7.1-1.1-7.1-1.1L2 2.5z' fill='currentColor' stroke='currentColor' strokeLinejoin='round' strokeWidth='0.5' />
+    {crossed ? (
+      <path d='M10.5 1.5l4 4M14.5 1.5l-4 4' fill='none' stroke='var(--white)' strokeLinecap='round' strokeWidth='2.8' />
+    ) : null}
   </svg>
 );
 
@@ -612,12 +615,7 @@ const AdminDashboard = (): React.Node => {
                             onClick={handleToggleSent}
                             type='button'
                           >
-                            {renderPaperPlane('')}
-                            {submission.status === 'sent' ? (
-                              <svg aria-hidden='true' className='admin-dashboard__toggle-cross' viewBox='0 0 16 16'>
-                                <path d='M9.5 1l5.5 5.5M15 1l-5.5 5.5' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='2.2' />
-                              </svg>
-                            ) : null}
+                            {renderPaperPlane('', submission.status === 'sent')}
                           </button>
                         ) : null}
                         {submission.status === 'failed' || submission.status === 'completed' ? (
