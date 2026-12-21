@@ -20,8 +20,17 @@ const scrollThreshold = 50;
 const ShopFlyout = (): React.Node => {
   const language = useSelector((state) => state.language);
   const { pathname } = useLocation();
+  const hostname = window.location.hostname.toLowerCase();
+  const isBrandFlashHost =
+    hostname.startsWith('brandflash.') ||
+    hostname.startsWith('brandflash-dev-test.');
 
-  if (pathname.endsWith('/shop-confirmation') || pathname.endsWith('/brand-flash') || pathname.endsWith('/bo-admin-dashboard')) {
+  if (
+    isBrandFlashHost ||
+    pathname.endsWith('/shop-confirmation') ||
+    pathname.endsWith('/brand-flash') ||
+    pathname.endsWith('/bo-admin-dashboard')
+  ) {
     return null;
   }
 

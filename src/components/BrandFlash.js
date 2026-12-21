@@ -15,17 +15,13 @@ const getMainSiteUrl = (): string => {
   const { hostname, origin } = window.location;
   const normalizedHostname = hostname.toLowerCase();
   if (normalizedHostname === 'localhost' || normalizedHostname === '127.0.0.1') return origin;
-  if (normalizedHostname.includes('test') || normalizedHostname.includes('staging') || normalizedHostname.includes('dev')) return origin;
-  if (normalizedHostname === 'egonparis.com' || normalizedHostname === 'www.egonparis.com') {
-    return `${window.location.protocol}//egonparis.com/`;
-  }
-  if (normalizedHostname.startsWith('brandflash-dev-test.')) {
+  if (
+    normalizedHostname.includes('dev-test') ||
+    normalizedHostname.startsWith('brandflash-dev-test.')
+  ) {
     return `${window.location.protocol}//dev-test.egonparis.com/`;
   }
-  if (normalizedHostname.startsWith('brandflash.')) {
-    return `${window.location.protocol}//egonparis.com/`;
-  }
-  return origin;
+  return `${window.location.protocol}//egonparis.com/`;
 };
 
 const getSubmitLabel = (isSubmitting: boolean, step: number): string => {
@@ -55,44 +51,39 @@ const BrandFlash = (): React.Node => {
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let animationFrame = 0;
-    let lastDraw = -100;
-
     const draw = (time: number) => {
-      if (time - lastDraw > 48) {
-        lastDraw = time;
-        const angle = time * 0.00045;
-        context.clearRect(0, 0, 1500, 750);
-        const gradient = context.createLinearGradient(80, 0, 1430, 0);
-        ['#405e66', '#8d9d78', '#d6c126', '#9e903e', '#3a1401'].forEach((color, index) => {
-          gradient.addColorStop(index / 4, color);
-        });
-        context.fillStyle = gradient;
-        context.strokeStyle = gradient;
+      const angle = time * 0.0007;
+      context.clearRect(0, 0, 1500, 750);
+      const gradient = context.createLinearGradient(80, 0, 1430, 0);
+      ['#405e66', '#8d9d78', '#d6c126', '#9e903e', '#3a1401'].forEach((color, index) => {
+        gradient.addColorStop(index / 4, color);
+      });
+      context.fillStyle = gradient;
+      context.strokeStyle = gradient;
 
-        for (let k = 0; k < 123; k++) {
-          const u = k / 122;
-          context.beginPath();
-          for (let j = 0; j <= 340; j++) {
-            const v = j / 340;
-            const envelope = Math.sin(Math.PI * v) ** 0.82;
-            const wave = 2 * Math.PI * v + u * 2.9 + angle * 0.35;
-            const x = 40 + 1410 * v + envelope * 90 * Math.sin(wave + u * 2);
-            const y =
-              371 +
-              envelope * (
-                186 * Math.sin(7.5 * v + u * 3 + angle * 0.32) +
-                124 * Math.cos(11 * v - u * 4 + angle * 0.45) +
-                44 * Math.sin(wave * 2)
-              ) +
-              65 * (u - 0.5);
-            context.globalAlpha = envelope * 0.75;
-            context.fillRect(x, y, 2.7, 2.7);
-            context.lineTo(x, y);
-          }
-          context.globalAlpha = 0.105;
-          context.lineWidth = 1.2;
-          context.stroke();
+      for (let k = 0; k < 123; k++) {
+        const u = k / 122;
+        context.beginPath();
+        for (let j = 0; j <= 340; j++) {
+          const v = j / 340;
+          const envelope = Math.sin(Math.PI * v) ** 0.82;
+          const wave = 2 * Math.PI * v + u * 2.9 + angle * 0.35;
+          const x = 40 + 1410 * v + envelope * 90 * Math.sin(wave + u * 2);
+          const y =
+            371 +
+            envelope * (
+              186 * Math.sin(7.5 * v + u * 3 + angle * 0.32) +
+              124 * Math.cos(11 * v - u * 4 + angle * 0.45) +
+              44 * Math.sin(wave * 2)
+            ) +
+            65 * (u - 0.5);
+          context.globalAlpha = envelope * 0.75;
+          context.fillRect(x, y, 2.7, 2.7);
+          context.lineTo(x, y);
         }
+        context.globalAlpha = 0.105;
+        context.lineWidth = 1.2;
+        context.stroke();
       }
       if (!reduceMotion) animationFrame = window.requestAnimationFrame(draw);
     };

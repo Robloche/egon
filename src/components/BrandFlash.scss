@@ -145,7 +145,9 @@
     background: rgb(255 255 255 / 93%);
     border: 1px solid #e8e8f2;
     border-radius: 32px;
-    box-shadow: 0 24px 70px rgb(57 62 129 / 7%), 0 3px 12px rgb(71 64 130 / 2%);
+    box-shadow:
+      0 24px 70px rgb(57 62 129 / 7%),
+      0 3px 12px rgb(71 64 130 / 2%);
     color: inherit;
     max-width: 535px;
     padding: clamp(28px, 3vw, 48px);
@@ -184,7 +186,7 @@
       border-radius: 13px;
       display: block;
       margin-top: 8px;
-      outline-color: #7450ff;
+      outline-color: var(--green);
       padding: 15px;
       resize: vertical;
       width: 100%;
@@ -257,7 +259,7 @@
     }
 
     &:hover {
-      background: #5135e9;
+      background: var(--green);
     }
 
     &:disabled {
@@ -295,19 +297,21 @@
     font-size: 12px;
     height: 66px;
     letter-spacing: 0.08em;
-
   }
 
   .brand-flash__dialog {
-    background: rgb(255 255 255 / 93%);
+    background: rgb(255 255 255 / 95%);
     border: 1px solid #e8e8f2;
     border-radius: 32px;
-    box-shadow: 0 24px 70px rgb(57 62 129 / 7%), 0 3px 12px rgb(71 64 130 / 2%);
+    box-shadow:
+      0 24px 70px rgb(57 62 129 / 7%),
+      0 3px 12px rgb(71 64 130 / 2%);
     inset: 0;
     margin: auto;
-    max-width: 490px;
+    max-width: 520px;
+    padding: 2rem;
     position: fixed;
-    width: min(90%, 490px);
+    width: min(90%, 520px);
 
     &::backdrop {
       backdrop-filter: blur(8px);
