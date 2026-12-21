@@ -137,7 +137,10 @@ const AdminDashboard = (): React.Node => {
       const result = await response.json().catch(() => {
         return {};
       });
-      if (!response.ok) throw new Error(result.error || 'Impossible de charger les données.');
+      if (!response.ok) {
+        const details = typeof result.details === 'string' ? ` ${result.details}` : '';
+        throw new Error((result.error || 'Impossible de charger les données.') + details);
+      }
       if (!Array.isArray(result.submissions)) {
         throw new Error('Dashboard indisponible.');
       }

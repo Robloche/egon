@@ -280,14 +280,31 @@ def handle_fetch(config):
     try:
         db_connection = get_db(config)
         cursor = db_connection.cursor()
+        cursor.execute("SHOW COLUMNS FROM submissions")
+        available_columns = {row[0] for row in cursor.fetchall()}
+        core_columns = [
+            "id",
+            "created_at",
+            "brand_name",
+            "email",
+            "status",
+            "pptx_url",
+            "error_message",
+        ]
+        optional_columns = [
+            "model",
+            "first_name",
+            "last_name",
+            "job_title",
+            "instagram_url",
+            "website_url",
+        ]
+        selected_columns = core_columns + [
+            column for column in optional_columns if column in available_columns
+        ]
         cursor.execute(
-            """
-            SELECT id, created_at, brand_name, email, model, status,
-                   pptx_url, error_message, first_name, last_name,
-                   job_title, instagram_url, website_url
-            FROM submissions
-            ORDER BY created_at DESC
-            """
+            f"SELECT {', '.join(selected_columns)} "
+            "FROM submissions ORDER BY created_at DESC"
         )
         columns = [description[0] for description in cursor.description]
         rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
