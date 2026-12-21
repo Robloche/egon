@@ -42,6 +42,7 @@ const App = (): React.Node => (
       {isBrandFlashHost ? (
         <Routes>
           <Route element={<BrandFlash />} path='/' />
+          <Route element={<BrandFlash />} path='/:lang' />
           <Route element={<Navigate replace to='/' />} path='*' />
         </Routes>
       ) : (
