@@ -10,6 +10,12 @@ RewriteRule ^ https://egonparis.com%{REQUEST_URI} [L,R=301,NE]
 RewriteCond %{HTTP_HOST} ^www\.egonparis\.com$ [NC]
 RewriteRule ^ https://egonparis.com%{REQUEST_URI} [L,R=301,NE]
 
+# Force HTTPS on the brandflash subdomains without redirecting to the main domain
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{HTTP_HOST} ^brandflash(-dev-test)?\.egonparis\.com$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
+
 # Serve existing files and directories directly (including sitemap.xml and robots.txt)
 RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]
 RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d

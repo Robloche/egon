@@ -1,7 +1,7 @@
 /* @flow */
 
 import * as React from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import AdminDashboard from './components/AdminDashboard';
 import BrandFlash from './components/BrandFlash';
 import Contact from './components/Contact';
@@ -34,42 +34,51 @@ Localizer.setDispatch(store.dispatch);
 // Read version in JSON file (cannot throw error)
 fetchVersion().then((v) => store.dispatch(setVersion(v)));
 
+const isBrandFlashHost = window.location.hostname.startsWith('brandflash');
+
 const App = (): React.Node => (
   <Provider store={store}>
     <BrowserRouter>
-      <Routes>
-        <Route element={<AdminDashboard />} path='/bo-admin-dashboard' />
-        <Route element={<BrandFlash />} path='/:lang/brand-flash' />
-        <Route element={<BrandFlash />} path='/brand-flash' />
-        <Route element={<Contact />} path='/:lang/contact' />
-        <Route element={<Contact />} path='/contact' />
-        <Route element={<Creation />} path='/:lang/creation' />
-        <Route element={<Creation />} path='/creation' />
-        <Route element={<Project />} path='/:lang/projects/:name' />
-        <Route element={<Project />} path='/projects/:name' />
-        <Route element={<EgonEditions />} path='/:lang/egon-editions' />
-        <Route element={<EgonEditions />} path='/egon-editions' />
-        <Route element={<Expertises />} path='/:lang/expertises' />
-        <Route element={<Expertises />} path='/expertises' />
-        <Route element={<Home />} path='/:lang/home' />
-        <Route element={<Home />} path='/home' />
-        <Route element={<JoinUs />} path='/:lang/join-us' />
-        <Route element={<JoinUs />} path='/join-us' />
-        <Route element={<LegalNotice />} path='/:lang/legal-notice' />
-        <Route element={<LegalNotice />} path='/legal-notice' />
-        <Route element={<PrivacyPolicy />} path='/:lang/privacy-policy' />
-        <Route element={<PrivacyPolicy />} path='/privacy-policy' />
-        <Route element={<References />} exact path='/:lang/references' />
-        <Route element={<References />} path='/references' />
-        <Route element={<SplashScreen />} exact path='/:lang/splash-screen' />
-        <Route element={<SplashScreen />} path='/splash-screen' />
-        <Route element={<Shop />} exact path='/:lang/shop' />
-        <Route element={<Shop />} exact path='/shop' />
-        <Route element={<ShopConfirmation />} exact path='/:lang/shop-confirmation' />
-        <Route element={<ShopConfirmation />} exact path='/shop-confirmation' />
-        <Route element={<Film />} exact path='/:lang' />
-        <Route element={<Film />} exact path='/' />
-      </Routes>
+      {isBrandFlashHost ? (
+        <Routes>
+          <Route element={<BrandFlash />} path='/' />
+          <Route element={<Navigate replace to='/' />} path='*' />
+        </Routes>
+      ) : (
+        <Routes>
+          <Route element={<AdminDashboard />} path='/bo-admin-dashboard' />
+          <Route element={<BrandFlash />} path='/:lang/brand-flash' />
+          <Route element={<BrandFlash />} path='/brand-flash' />
+          <Route element={<Contact />} path='/:lang/contact' />
+          <Route element={<Contact />} path='/contact' />
+          <Route element={<Creation />} path='/:lang/creation' />
+          <Route element={<Creation />} path='/creation' />
+          <Route element={<Project />} path='/:lang/projects/:name' />
+          <Route element={<Project />} path='/projects/:name' />
+          <Route element={<EgonEditions />} path='/:lang/egon-editions' />
+          <Route element={<EgonEditions />} path='/egon-editions' />
+          <Route element={<Expertises />} path='/:lang/expertises' />
+          <Route element={<Expertises />} path='/expertises' />
+          <Route element={<Home />} path='/:lang/home' />
+          <Route element={<Home />} path='/home' />
+          <Route element={<JoinUs />} path='/:lang/join-us' />
+          <Route element={<JoinUs />} path='/join-us' />
+          <Route element={<LegalNotice />} path='/:lang/legal-notice' />
+          <Route element={<LegalNotice />} path='/legal-notice' />
+          <Route element={<PrivacyPolicy />} path='/:lang/privacy-policy' />
+          <Route element={<PrivacyPolicy />} path='/privacy-policy' />
+          <Route element={<References />} exact path='/:lang/references' />
+          <Route element={<References />} path='/references' />
+          <Route element={<SplashScreen />} exact path='/:lang/splash-screen' />
+          <Route element={<SplashScreen />} path='/splash-screen' />
+          <Route element={<Shop />} exact path='/:lang/shop' />
+          <Route element={<Shop />} exact path='/shop' />
+          <Route element={<ShopConfirmation />} exact path='/:lang/shop-confirmation' />
+          <Route element={<ShopConfirmation />} exact path='/shop-confirmation' />
+          <Route element={<Film />} exact path='/:lang' />
+          <Route element={<Film />} exact path='/' />
+        </Routes>
+      )}
       <ShopFlyout />
     </BrowserRouter>
   </Provider>
