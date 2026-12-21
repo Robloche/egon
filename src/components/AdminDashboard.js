@@ -15,7 +15,7 @@ type Submission = {
   last_name: ?string,
   model?: string,
   pptx_url: ?string,
-  status: 'pending' | 'completed' | 'failed',
+  status: 'pending' | 'completed' | 'failed' | 'sent',
   error_message: ?string,
   website_url: ?string,
 };
@@ -24,15 +24,17 @@ const STATUS_CONFIG = {
   completed: true,
   failed: true,
   pending: true,
+  sent: true,
 };
 
-const getStatusLabel = (status: 'pending' | 'completed' | 'failed'): string => {
+const getStatusLabel = (status: 'pending' | 'completed' | 'failed' | 'sent'): string => {
   if (status === 'completed') return 'Terminé';
   if (status === 'failed') return 'Échec';
+  if (status === 'sent') return 'Envoyé';
   return 'En cours';
 };
 
-const getStatusTooltip = (status: 'pending' | 'completed' | 'failed', errorMessage: ?string): string => {
+const getStatusTooltip = (status: 'pending' | 'completed' | 'failed' | 'sent', errorMessage: ?string): string => {
   if (status !== 'failed') return getStatusLabel(status);
   return `Échec\n\n${errorMessage || 'Erreur inconnue'}`;
 };
@@ -48,7 +50,7 @@ const COPIED_FEEDBACK_MS = 1_500;
 const PENDING_POLL_MS = 30_000;
 const NO_VALUE = '—';
 
-const renderStatusIcon = (status: 'pending' | 'completed' | 'failed'): React.Node => {
+const renderStatusIcon = (status: 'pending' | 'completed' | 'failed' | 'sent'): React.Node => {
   if (status === 'pending') {
     return (
       <svg aria-hidden='true' className='admin-dashboard__status-svg' viewBox='0 0 16 16'>
@@ -63,6 +65,15 @@ const renderStatusIcon = (status: 'pending' | 'completed' | 'failed'): React.Nod
       <svg aria-hidden='true' className='admin-dashboard__status-svg' viewBox='0 0 16 16'>
         <circle cx='8' cy='8' fill='none' r='5.5' stroke='currentColor' strokeWidth='1.5' />
         <path d='M6 6l4 4M10 6l-4 4' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.5' />
+      </svg>
+    );
+  }
+
+  if (status === 'sent') {
+    return (
+      <svg aria-hidden='true' className='admin-dashboard__status-svg' viewBox='0 0 16 16'>
+        <circle cx='8' cy='8' fill='none' r='5.5' stroke='currentColor' strokeWidth='1.5' />
+        <path d='M3.5 8l3 3 6-6' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.5' />
       </svg>
     );
   }
@@ -320,6 +331,33 @@ const AdminDashboard = (): React.Node => {
     setPendingAction((prev) => (prev ? { ...prev, secondaryPrompt } : null));
   }, []);
 
+  const handleToggleSent = React.useCallback(
+    async (event: SyntheticMouseEvent<HTMLButtonElement>): Promise<void> => {
+      const submissionId = Number(event.currentTarget.dataset.id);
+      if (!Number.isFinite(submissionId)) return;
+      setActionBusyId(submissionId);
+      setError(null);
+      try {
+        const response = await fetch('/cgi-bin/admin.py', {
+          body: JSON.stringify({ action: 'toggle_sent', id: submissionId }),
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          method: 'POST',
+        });
+        const result = await response.json().catch(() => {
+          return {};
+        });
+        if (!response.ok) throw new Error(result.error || 'Impossible de modifier le statut.');
+        await fetchSubmissions();
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Erreur inattendue.');
+      } finally {
+        setActionBusyId(null);
+      }
+    },
+    [fetchSubmissions],
+  );
+
   const handleConfirmAction = React.useCallback(async (): Promise<void> => {
     if (!pendingAction) return;
     const { action, id, model, secondaryPrompt } = pendingAction;
@@ -563,6 +601,25 @@ const AdminDashboard = (): React.Node => {
                     </td>
                     <td>
                       <div className='admin-dashboard__actions'>
+                        {submission.status === 'completed' || submission.status === 'sent' ? (
+                          <button
+                            aria-label={submission.status === 'sent' ? 'Marquer comme non envoyé' : 'Marquer comme envoyé'}
+                            className='admin-dashboard__action-button'
+                            data-id={String(submission.id)}
+                            data-tooltip={submission.status === 'sent' ? 'Marquer comme non envoyé' : 'Marquer comme envoyé'}
+                            disabled={actionBusyId === submission.id}
+                            onClick={handleToggleSent}
+                            type='button'
+                          >
+                            <svg aria-hidden='true' viewBox='0 0 16 16'>
+                              {submission.status === 'sent' ? (
+                                <path d='M2.5 4h11v8h-11zM3 5l5 4 5-4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
+                              ) : (
+                                <path d='M2.5 4h11v8h-11zM3 5l5 4 5-4M12.5 2.5l1 1' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
+                              )}
+                            </svg>
+                          </button>
+                        ) : null}
                         {submission.status === 'failed' || submission.status === 'completed' ? (
                           <button
                             aria-label={`Relancer ${submission.brand_name}`}

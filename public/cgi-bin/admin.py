@@ -280,6 +280,23 @@ def handle_fetch(config):
     try:
         db_connection = get_db(config)
         cursor = db_connection.cursor()
+
+        # Toggle a completed submission as sent, or move a sent submission back to completed
+        if action == "toggle_sent":
+            cursor.execute(
+                "UPDATE submissions SET status=CASE "
+                "WHEN status='completed' THEN 'sent' "
+                "WHEN status='sent' THEN 'completed' "
+                "ELSE status END "
+                "WHERE id=%s AND status IN ('completed', 'sent')",
+                (submission_id,),
+            )
+            db_connection.commit()
+            toggled = cursor.rowcount > 0
+            cursor.close()
+            if not toggled:
+                send_json(409, {"error": "Cette entrée ne peut pas être marquée comme envoyée."})
+            send_json(200, {"toggled": True, "id": submission_id})
         cursor.execute(
             """
             SELECT id, created_at, brand_name, email, model, status,
@@ -434,7 +451,7 @@ def main():
         body = read_json_body()
         if body.get("action") == "logout":
             handle_logout()
-        if body.get("action") in ("delete", "retry", "set_model", "reset_quota"):
+        if body.get("action") in ("delete", "retry", "toggle_sent", "set_model", "reset_quota"):
             handle_action(config, body)
         handle_login(config, body)
     if method == "GET":

@@ -511,6 +511,11 @@
       background: #b42318;
       color: var(--white);
     }
+
+    &.status-sent {
+      background: var(--blue);
+      color: var(--white);
+    }
   }
 
   .admin-dashboard__status-icon {
