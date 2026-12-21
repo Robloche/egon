@@ -43,7 +43,7 @@ const renderPaperPlane = (className: string, crossed: boolean = false): React.No
   <svg aria-hidden='true' className={className} viewBox='0 0 16 16'>
     <path d='M2 2.5l12 5.5-12 5.5 2.7-4.6 7.1-1.1-7.1-1.1L2 2.5z' fill='currentColor' stroke='currentColor' strokeLinejoin='round' strokeWidth='0.5' />
     {crossed ? (
-      <path d='M10.5 1.5l4 4M14.5 1.5l-4 4' fill='none' stroke='var(--white)' strokeLinecap='round' strokeWidth='2.8' />
+      <path d='M11.5 0.5l4 4M15.5 0.5l-4 4' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.8' />
     ) : null}
   </svg>
 );
