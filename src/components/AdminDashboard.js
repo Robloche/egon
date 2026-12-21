@@ -39,6 +39,12 @@ const getStatusTooltip = (status: 'pending' | 'completed' | 'failed' | 'sent', e
   return `Échec\n\n${errorMessage || 'Erreur inconnue'}`;
 };
 
+const renderPaperPlane = (className: string): React.Node => (
+  <svg aria-hidden='true' className={className} viewBox='0 0 16 16'>
+    <path d='M2 2.5l12 5.5-12 5.5 2.7-4.6 7.1-1.1-7.1-1.1L2 2.5z' fill='currentColor' stroke='currentColor' strokeLinejoin='round' strokeWidth='0.5' />
+  </svg>
+);
+
 const getGlobalModelButtonLabel = (isSavingModel: boolean, modelSavedFeedback: boolean): string => {
   if (isSavingModel) return 'Enregistrement...';
   if (modelSavedFeedback) return 'Enregistré ✓';
@@ -70,12 +76,7 @@ const renderStatusIcon = (status: 'pending' | 'completed' | 'failed' | 'sent'): 
   }
 
   if (status === 'sent') {
-    return (
-      <svg aria-hidden='true' className='admin-dashboard__status-svg' viewBox='0 0 16 16'>
-        <rect fill='none' height='8' rx='1' stroke='currentColor' strokeWidth='1.3' width='11' x='2' y='4' />
-        <path d='M2.5 4.5l5.5 4 5.5-4M11.5 9.5l2.5-2.5M14 9.5l-2.5-2.5' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
-      </svg>
-    );
+    return renderPaperPlane('admin-dashboard__status-svg');
   }
 
   return (
@@ -611,17 +612,12 @@ const AdminDashboard = (): React.Node => {
                             onClick={handleToggleSent}
                             type='button'
                           >
-                            <svg aria-hidden='true' viewBox='0 0 16 16'>
-                              {submission.status === 'sent' ? (
-                                <>
-                                  <rect fill='none' height='8' rx='1' stroke='currentColor' strokeWidth='1.3' width='11' x='2.5' y='4' />
-                                  <path d='M3 5l5 4 5-4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
-                                  <path d='M3 4l10 8M13 4L3 12' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.5' />
-                                </>
-                              ) : (
-                                <path d='M2.5 4h11v8h-11zM3 5l5 4 5-4' fill='none' stroke='currentColor' strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.3' />
-                              )}
-                            </svg>
+                            {renderPaperPlane('')}
+                            {submission.status === 'sent' ? (
+                              <svg aria-hidden='true' className='admin-dashboard__toggle-cross' viewBox='0 0 16 16'>
+                                <path d='M10.5 1.5l4 4M14.5 1.5l-4 4' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.7' />
+                              </svg>
+                            ) : null}
                           </button>
                         ) : null}
                         {submission.status === 'failed' || submission.status === 'completed' ? (
