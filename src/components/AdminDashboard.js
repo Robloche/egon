@@ -43,32 +43,6 @@ const getGlobalModelButtonLabel = (isSavingModel: boolean, modelSavedFeedback: b
   return 'Appliquer';
 };
 
-const getInstagramUrl = (value: ?string): ?string => {
-  const trimmedValue = (value || '').trim();
-  if (!trimmedValue) return null;
-
-  // Full URL
-  if (/^https?:\/\//iu.test(trimmedValue)) return trimmedValue;
-  if (/^www\.instagram\.com\/?/iu.test(trimmedValue)) {
-    return `https://${trimmedValue}`;
-  }
-  if (/^instagram\.com\/?/iu.test(trimmedValue)) {
-    return `https://www.${trimmedValue}`;
-  }
-
-  // Handle
-  const handle = trimmedValue.replace(/^@/u, '').replace(/^\/+/u, '').replace(/\/+$/u, '');
-  if (!/^[a-zA-Z0-9._]+$/u.test(handle)) return trimmedValue;
-  return `https://www.instagram.com/${handle}/`;
-};
-
-const getWebsiteUrl = (value: ?string): ?string => {
-  const trimmedValue = (value || '').trim();
-  if (!trimmedValue) return null;
-  if (/^https?:\/\//iu.test(trimmedValue)) return trimmedValue;
-  return `https://${trimmedValue.replace(/^\/+/u, '')}`;
-};
-
 const UNAUTHORIZED = 401;
 const COPIED_FEEDBACK_MS = 1_500;
 const PENDING_POLL_MS = 30_000;
@@ -495,8 +469,6 @@ const AdminDashboard = (): React.Node => {
               {/* eslint-disable-next-line max-lines-per-function */}
               {submissions.map((submission) => {
                 const statusLabel = getStatusLabel(submission.status);
-                const instagramUrl = getInstagramUrl(submission.instagram_url);
-                const websiteUrl = getWebsiteUrl(submission.website_url);
                 return (
                   <tr key={submission.id}>
                     <td>{formatDate(submission.created_at)}</td>
@@ -533,16 +505,23 @@ const AdminDashboard = (): React.Node => {
                     </td>
                     <td>
                       <div className='admin-dashboard__prospect-links'>
-                        {websiteUrl ? (
-                          <a aria-label='Ouvrir le site web' className='admin-dashboard__prospect-link' data-tooltip='Site web' href={websiteUrl} rel='noopener noreferrer' target='_blank'>
+                        {submission.website_url ? (
+                          <a aria-label='Ouvrir le site web' className='admin-dashboard__prospect-link' data-tooltip='Site web' href={submission.website_url} rel='noopener noreferrer' target='_blank'>
                             <svg aria-hidden='true' viewBox='0 0 16 16'>
                               <circle cx='8' cy='8' fill='none' r='5.5' stroke='currentColor' strokeWidth='1.3' />
                               <path d='M2.7 8h10.6M8 2.5c1.6 1.7 2.4 3.5 2.4 5.5S9.6 12 8 13.5C6.4 12 5.6 10.2 5.6 8S6.4 4.2 8 2.5z' fill='none' stroke='currentColor' strokeWidth='1.3' />
                             </svg>
                           </a>
                         ) : null}
-                        {instagramUrl ? (
-                          <a aria-label='Ouvrir le compte Instagram' className='admin-dashboard__prospect-link' data-tooltip='Instagram' href={instagramUrl} rel='noopener noreferrer' target='_blank'>
+                        {submission.instagram_url ? (
+                          <a
+                            aria-label='Ouvrir le compte Instagram'
+                            className='admin-dashboard__prospect-link'
+                            data-tooltip='Instagram'
+                            href={submission.instagram_url}
+                            rel='noopener noreferrer'
+                            target='_blank'
+                          >
                             <svg aria-hidden='true' viewBox='0 0 16 16'>
                               <rect fill='none' height='10' rx='3' stroke='currentColor' strokeWidth='1.3' width='10' x='3' y='3' />
                               <circle cx='8' cy='8' fill='none' r='2.4' stroke='currentColor' strokeWidth='1.3' />

@@ -36,6 +36,31 @@ def load_config():
         return json.load(f)
 
 
+def normalize_website_url(value):
+    normalized = str(value or "").strip()
+    if not normalized:
+        return ""
+    if re.match(r"^https?://", normalized, re.I):
+        return normalized
+    return f"https://{normalized.lstrip('/')}"
+
+
+def normalize_instagram_url(value):
+    normalized = str(value or "").strip()
+    if not normalized:
+        return ""
+    if re.match(r"^https?://", normalized, re.I):
+        return normalized
+    if re.match(r"^www\.instagram\.com/", normalized, re.I):
+        return f"https://{normalized}"
+    if re.match(r"^instagram\.com/", normalized, re.I):
+        return f"https://www.{normalized}"
+    handle = normalized.lstrip("@/").rstrip("/")
+    if re.fullmatch(r"[a-zA-Z0-9._]+", handle):
+        return f"https://www.instagram.com/{handle}/"
+    return normalized
+
+
 def get_db(config):
     return mysql_driver.connect(
         host=config["DB_HOST"],
@@ -120,6 +145,16 @@ def run_background_worker(submission_id, site_url=None, secondary_prompt=None):
             sys.exit(1)
 
         brand_name, website_url, instagram_url, email, first_name, last_name, job_title, industry, competitors, strategic_challenge, language, active_model = row
+        normalized_website_url = normalize_website_url(website_url)
+        normalized_instagram_url = normalize_instagram_url(instagram_url)
+        if normalized_website_url != website_url or normalized_instagram_url != instagram_url:
+            cur.execute(
+                "UPDATE submissions SET website_url=%s, instagram_url=%s WHERE id=%s",
+                (normalized_website_url, normalized_instagram_url, submission_id)
+            )
+            db_conn.commit()
+            website_url = normalized_website_url
+            instagram_url = normalized_instagram_url
 
         # Normalize short language codes from Redux ('fr' -> 'Français', 'en' -> 'English')
         lang_map = {"fr": "Français", "en": "English"}
@@ -390,6 +425,8 @@ if __name__ == "__main__":
     job_title = data.get("job_title", "").strip()
     instagram_url = data.get("instagram_url", "").strip()
     website_url = data.get("website_url", "").strip()
+    instagram_url = normalize_instagram_url(instagram_url)
+    website_url = normalize_website_url(website_url)
     industry = data.get("industry", "").strip()
     competitors = data.get("competitors", "").strip()
     strategic_challenge = data.get("strategic_challenge", "").strip()
