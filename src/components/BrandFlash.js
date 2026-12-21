@@ -15,10 +15,7 @@ const getMainSiteUrl = (): string => {
   const { hostname, origin } = window.location;
   const normalizedHostname = hostname.toLowerCase();
   if (normalizedHostname === 'localhost' || normalizedHostname === '127.0.0.1') return origin;
-  if (
-    normalizedHostname.includes('dev-test') ||
-    normalizedHostname.startsWith('brandflash-dev-test.')
-  ) {
+  if (normalizedHostname.includes('dev-test') || normalizedHostname.startsWith('brandflash-dev-test.')) {
     return `${window.location.protocol}//dev-test.egonparis.com/`;
   }
   return `${window.location.protocol}//egonparis.com/`;
@@ -69,14 +66,7 @@ const BrandFlash = (): React.Node => {
           const envelope = Math.sin(Math.PI * v) ** 0.82;
           const wave = 2 * Math.PI * v + u * 2.9 + angle * 0.35;
           const x = 40 + 1410 * v + envelope * 90 * Math.sin(wave + u * 2);
-          const y =
-            371 +
-            envelope * (
-              186 * Math.sin(7.5 * v + u * 3 + angle * 0.32) +
-              124 * Math.cos(11 * v - u * 4 + angle * 0.45) +
-              44 * Math.sin(wave * 2)
-            ) +
-            65 * (u - 0.5);
+          const y = 371 + envelope * (186 * Math.sin(7.5 * v + u * 3 + angle * 0.32) + 124 * Math.cos(11 * v - u * 4 + angle * 0.45) + 44 * Math.sin(wave * 2)) + 65 * (u - 0.5);
           context.globalAlpha = envelope * 0.75;
           context.fillRect(x, y, 2.7, 2.7);
           context.lineTo(x, y);
@@ -223,10 +213,7 @@ const BrandFlash = (): React.Node => {
             <em>aussi singulière</em>
             <span>qu&apos;elle le mérite ?</span>
           </h1>
-          <p>
-            Avec Egon Brand Flash, découvrez gratuitement ce qui vous distingue,
-            évaluez votre indice de singularité et ouvrez de nouvelles perspectives pour votre marque.
-          </p>
+          <p>Avec Egon Brand Flash, découvrez gratuitement ce qui vous distingue, évaluez votre indice de singularité et ouvrez de nouvelles perspectives pour votre marque.</p>
           <canvas aria-hidden='true' className='brand-flash__canvas' height='750' ref={canvasRef} width='1500' />
         </article>
 
@@ -262,7 +249,7 @@ const BrandFlash = (): React.Node => {
               <label htmlFor='brand_name'>Nom de la marque</label>
               <input autoComplete='organization' disabled={step !== 0} id='brand_name' name='brand_name' placeholder='Maison Exemple' required type='text' />
               <label htmlFor='website_url'>Site web</label>
-              <input disabled={step !== 0} id='website_url' inputMode='url' name='website_url' pattern='(https?://)?[^/\s]+\.[^\s]+' placeholder='www.maison-exemple.fr' required type='text' />
+              <input disabled={step !== 0} id='website_url' inputMode='url' name='website_url' pattern='(https?:\/\/)?[^\/\s]+\.[^\s\/]+' placeholder='www.maison-exemple.fr' required type='text' />
               <label htmlFor='industry'>Secteur d&apos;activité</label>
               <input disabled={step !== 0} id='industry' list='brand-flash-sectors' name='industry' placeholder='Ex. Vins et spiritueux' required type='text' />
               <datalist id='brand-flash-sectors'>
@@ -277,7 +264,7 @@ const BrandFlash = (): React.Node => {
               <label htmlFor='instagram_url'>
                 Instagram <span>(facultatif)</span>
               </label>
-              <input disabled={step !== 0} id='instagram_url' name='instagram_url' placeholder='@votremarque' type='text' />
+              <input disabled={step !== 0} id='instagram_url' name='instagram_url' placeholder='@votremarque ou URL' type='text' />
             </section>
 
             <section data-step='1' hidden={step !== 1}>
@@ -325,26 +312,21 @@ const BrandFlash = (): React.Node => {
       </main>
 
       <footer className='brand-flash__footer'>
-        <a href={getMainSiteUrl()} rel='noopener noreferrer'>egonparis.com</a>
+        <a href={getMainSiteUrl()} rel='noopener noreferrer'>
+          egonparis.com
+        </a>
         <span>BRAND FLASH &nbsp; / &nbsp; V.1.2</span>
       </footer>
 
       {isMethodOpen ? (
         <dialog className='brand-flash__dialog' open>
           <h2>La méthode EGON</h2>
+          <p>À partir de vos contenus publics et de ceux de vos concurrents, EGON distingue les codes partagés par votre secteur des signes qui vous sont propres.</p>
           <p>
-            À partir de vos contenus publics et de ceux de vos concurrents, EGON distingue les codes partagés
-            par votre secteur des signes qui vous sont propres.
-          </p>
-          <p>
-            Les neuf dimensions composent l&apos;<b>EGON Singularity Index</b>. Elles couvrent la singularité,
-            le positionnement, la désirabilité, la cohérence, la narration, l&apos;identité visuelle,
+            Les neuf dimensions composent l&apos;<b>EGON Singularity Index</b>. Elles couvrent la singularité, le positionnement, la désirabilité, la cohérence, la narration, l&apos;identité visuelle,
             l&apos;émotion et l&apos;expérience digitale.
           </p>
-          <p>
-            Ce premier diagnostic met en lumière trois forces, trois pistes à explorer et une question
-            stratégique pour votre marque.
-          </p>
+          <p>Ce premier diagnostic met en lumière trois forces, trois pistes à explorer et une question stratégique pour votre marque.</p>
           <button className='brand-flash__next' onClick={closeMethod} type='button'>
             Fermer
           </button>
