@@ -21,6 +21,15 @@ const getMainSiteUrl = (): string => {
   return `${window.location.protocol}//egonparis.com/`;
 };
 
+const isValidWebsite = (value: string): boolean => {
+  const trimmedValue = value.trim();
+  if (!trimmedValue) return false;
+  if (/^https?:\/\/\S+$/iu.test(trimmedValue)) {
+    return /^https?:\/\/(?:www\.)?[^/\s]+\.[^\s/]+(?:\/.*)?$/iu.test(trimmedValue);
+  }
+  return /^(?:www\.)?[^/\s]+\.[^\s/]+(?:\/.*)?$/iu.test(trimmedValue);
+};
+
 const getSubmitLabel = (isSubmitting: boolean, step: number): string => {
   if (isSubmitting) return 'Envoi...';
   if (step === LAST_STEP) return 'Lancer mon Brand Flash';
@@ -89,6 +98,13 @@ const BrandFlash = (): React.Node => {
     const fields = Array.from(stepFields);
     return fields.every((field) => {
       if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return true;
+      if (field instanceof HTMLInputElement && field.name === 'website_url') {
+        if (isValidWebsite(field.value)) {
+          field.setCustomValidity('');
+        } else {
+          field.setCustomValidity('Veuillez respecter le format requis.');
+        }
+      }
       return field.checkValidity();
     });
   }, [step]);
@@ -249,7 +265,7 @@ const BrandFlash = (): React.Node => {
               <label htmlFor='brand_name'>Nom de la marque</label>
               <input autoComplete='organization' id='brand_name' name='brand_name' placeholder='Maison Exemple' required={step === 0} type='text' />
               <label htmlFor='website_url'>Site web</label>
-              <input id='website_url' inputMode='url' name='website_url' pattern='(https?:\/\/)?[^\/\s]+\.[^\s\/]+' placeholder='www.maison-exemple.fr' required={step === 0} type='text' />
+              <input id='website_url' inputMode='url' name='website_url' placeholder='www.maison-exemple.fr' required={step === 0} type='text' />
               <label htmlFor='industry'>Secteur d&apos;activité</label>
               <input id='industry' list='brand-flash-sectors' name='industry' placeholder='Ex. Vins et spiritueux' required={step === 0} type='text' />
               <datalist id='brand-flash-sectors'>
