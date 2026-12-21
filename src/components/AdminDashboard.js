@@ -615,7 +615,7 @@ const AdminDashboard = (): React.Node => {
                             {renderPaperPlane('')}
                             {submission.status === 'sent' ? (
                               <svg aria-hidden='true' className='admin-dashboard__toggle-cross' viewBox='0 0 16 16'>
-                                <path d='M10.5 1.5l4 4M14.5 1.5l-4 4' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.7' />
+                                <path d='M9.5 1l5.5 5.5M15 1l-5.5 5.5' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='2.2' />
                               </svg>
                             ) : null}
                           </button>

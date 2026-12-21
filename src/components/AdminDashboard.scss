@@ -396,11 +396,13 @@
     }
 
     .admin-dashboard__toggle-cross {
-      height: 0.75rem;
+      background: var(--white);
+      border-radius: 50%;
+      height: 1.1rem;
       position: absolute;
-      right: 0.15rem;
-      top: 0.15rem;
-      width: 0.75rem;
+      right: -0.15rem;
+      top: -0.15rem;
+      width: 1.1rem;
     }
 
     &:hover {
