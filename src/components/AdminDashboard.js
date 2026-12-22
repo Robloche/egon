@@ -58,18 +58,25 @@ const UNAUTHORIZED = 401;
 const COPIED_FEEDBACK_MS = 1_500;
 const PENDING_POLL_MS = 30_000;
 const REMAINING_TIME_POLL_MS = 60_000;
+const SECOND_MS = 1_000;
 const HOUR_MS = 3_600_000;
 const NO_VALUE = '—';
 
 const formatRemainingTime = (createdAt: string, answerDuration: number, now: number): ?{ label: string, overdue: boolean } => {
-  const createdDate = new Date(createdAt);
-  if (Number.isNaN(createdDate.getTime()) || !Number.isFinite(answerDuration) || answerDuration <= 0) return null;
+  const createdAtNumber = Number(createdAt);
+  const createdDate = /^\d+$/u.test(createdAt)
+    ? new Date(createdAtNumber * SECOND_MS)
+    : new Date(createdAt);
+  if (Number.isNaN(createdDate.getTime()) || !Number.isFinite(answerDuration) || answerDuration < 0) return null;
 
   const remainingMs = createdDate.getTime() + answerDuration * HOUR_MS - now;
   if (remainingMs < 0) {
-    const roundedHours = Math.round(Math.abs(remainingMs) / HOUR_MS);
+    const absoluteRemainingMs = Math.abs(remainingMs);
+    const roundedHours = absoluteRemainingMs < HOUR_MS
+      ? 1
+      : Math.round(absoluteRemainingMs / HOUR_MS);
     return {
-      label: roundedHours === 0 ? '<1h' : `${roundedHours}h`,
+      label: `${roundedHours}h`,
       overdue: true,
     };
   }
@@ -181,8 +188,9 @@ const AdminDashboard = (): React.Node => {
         setCurrentModel(currentModelId);
         setSelectedGlobalModel((prev) => prev || currentModelId);
       }
-      if (typeof result.answer_duration === 'number') {
-        setAnswerDuration(result.answer_duration);
+      const answerDurationValue = Number(result.answer_duration);
+      if (Number.isFinite(answerDurationValue) && answerDurationValue >= 0) {
+        setAnswerDuration(answerDurationValue);
       }
       setAuthenticated(true);
     } catch (err) {
