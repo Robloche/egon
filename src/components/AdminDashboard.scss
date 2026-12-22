@@ -521,16 +521,17 @@
   }
 
   .admin-dashboard__status-cell {
-    align-items: flex-start;
+    align-items: center;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.45rem;
   }
 
   .admin-dashboard__remaining-time {
     font-family: var(--font-family-body-bold);
-    font-size: 0.78rem;
+    font-size: 1rem;
     line-height: 1;
+    text-align: center;
   }
 
   .admin-dashboard__remaining-time-overdue {
