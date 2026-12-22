@@ -1,15 +1,18 @@
 /* @flow */
 
+/* eslint-disable sort-imports */
 import './BrandFlash.scss';
 import * as React from 'react';
-import SeoHead from './SeoHead';
-import logo from '../assets/svg/logo.svg';
+import { Localizer } from '../helpers/localizer';
 import { useSelector } from 'react-redux';
+import logo from '../assets/svg/logo.svg';
+import SeoHead from './SeoHead';
+/* eslint-enable sort-imports */
 
 const TWO = 2;
 const LAST_STEP = 2;
-const STEP_LABELS = ['ÉTAPE 01 / 03', 'ÉTAPE 02 / 03', 'ÉTAPE 03 / 03'];
-const STEP_TITLES = ['Votre marque', 'Votre marque', 'Vous'];
+const STEP_LABEL_KEYS = ['brandflash.step.label1', 'brandflash.step.label2', 'brandflash.step.label3'];
+const STEP_TITLE_KEYS = ['brandflash.step.title_brand', 'brandflash.step.title_brand', 'brandflash.step.title_you'];
 
 const getMainSiteUrl = (): string => {
   const { hostname, origin } = window.location;
@@ -31,9 +34,9 @@ const isValidWebsite = (value: string): boolean => {
 };
 
 const getSubmitLabel = (isSubmitting: boolean, step: number): string => {
-  if (isSubmitting) return 'Envoi...';
-  if (step === LAST_STEP) return 'Lancer mon Brand Flash';
-  return 'Continuer';
+  if (isSubmitting) return Localizer.localize('brandflash.submit.sending');
+  if (step === LAST_STEP) return Localizer.localize('brandflash.submit.launch');
+  return Localizer.localize('brandflash.submit.continue');
 };
 
 // eslint-disable-next-line max-lines-per-function
@@ -111,7 +114,7 @@ const BrandFlash = (): React.Node => {
         if (isValidWebsite(field.value)) {
           field.setCustomValidity('');
         } else {
-          field.setCustomValidity('Veuillez respecter le format requis.');
+          field.setCustomValidity(Localizer.localize('brandflash.validation.website_format'));
         }
       }
       return field.checkValidity();
@@ -152,7 +155,7 @@ const BrandFlash = (): React.Node => {
       const rawFormData = new FormData(formElement);
       const email = String(rawFormData.get('email') || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email)) {
-        setError('Veuillez saisir une adresse e-mail valide.');
+        setError(Localizer.localize('brandflash.validation.email'));
         return;
       }
 
@@ -187,13 +190,13 @@ const BrandFlash = (): React.Node => {
         const result = await response.json().catch(() => {
           return {};
         });
-        if (!response.ok) throw new Error(result.error || "Une erreur est survenue lors de l'envoi.");
+        if (!response.ok) throw new Error(result.error || Localizer.localize('brandflash.error.submit'));
 
         formElement.reset();
         setStep(0);
         setHasSubmitted(true);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Erreur inattendue.');
+        setError(err instanceof Error ? err.message : Localizer.localize('brandflash.error.unexpected'));
       } finally {
         setIsSubmitting(false);
       }
@@ -231,43 +234,43 @@ const BrandFlash = (): React.Node => {
       <SeoHead path='/brand-flash' title='Egon Brand Flash' />
       <header className='brand-flash__header'>
         <div className='brand-flash__header-brand'>
-          <a aria-label='Retour au site Egon' href={getMainSiteUrl()} rel='noopener noreferrer'>
+          <a aria-label={Localizer.localize('brandflash.header.back_to_site')} href={getMainSiteUrl()} rel='noopener noreferrer'>
             <img alt='Egon Paris' draggable={false} src={logo} />
           </a>
           <strong>Brand Flash</strong>
         </div>
         <button className='brand-flash__method-button' onClick={openMethod} type='button'>
-          La méthode <span>?</span>
+          {Localizer.localize('brandflash.header.method')} <span>?</span>
         </button>
       </header>
 
       <main className='brand-flash__main'>
         <article className='brand-flash__intro'>
           <h1>
-            <span>Votre marque est-elle</span>
-            <em>aussi singulière</em>
-            <span>qu&apos;elle le mérite ?</span>
+            <span>{Localizer.localize('brandflash.intro.title1')}</span>
+            <em>{Localizer.localize('brandflash.intro.title2')}</em>
+            <span>{Localizer.localize('brandflash.intro.title3')}</span>
           </h1>
-          <p>Avec Egon Brand Flash, découvrez gratuitement ce qui vous distingue, évaluez votre indice de singularité et ouvrez de nouvelles perspectives pour votre marque.</p>
+          <p>{Localizer.localize('brandflash.intro.description')}</p>
           <canvas aria-hidden='true' className='brand-flash__canvas' height='750' ref={canvasRef} width='1500' />
         </article>
 
         {hasSubmitted ? (
           <div className='brand-flash__form brand-flash__success'>
-            <small>MERCI</small>
-            <h2>Votre analyse est lancée</h2>
-            <p>Votre diagnostic Egon Brand Flash vous sera envoyé sous 48 heures.</p>
+            <small>{Localizer.localize('brandflash.success.label')}</small>
+            <h2>{Localizer.localize('brandflash.success.title')}</h2>
+            <p>{Localizer.localize('brandflash.success.description')}</p>
           </div>
         ) : (
           <form className='brand-flash__form' noValidate onSubmit={handleSubmit} ref={formRef}>
             <input name='language' type='hidden' value={language} />
             <div aria-hidden='true' className='brand-flash__hp'>
-              <label htmlFor='confirm_code'>Code</label>
+              <label htmlFor='confirm_code'>{Localizer.localize('brandflash.hidden_code')}</label>
               <input autoComplete='new-password' id='confirm_code' name='confirm_code' tabIndex='-1' type='text' />
             </div>
             <div className='brand-flash__progress'>
-              <small aria-live='polite'>{STEP_LABELS[step]}</small>
-              <div aria-label={`Étape ${step + 1} sur 3`} role='progressbar'>
+              <small aria-live='polite'>{Localizer.localize(STEP_LABEL_KEYS[step])}</small>
+              <div aria-label={Localizer.localize('brandflash.progress.label', { step: step + 1 })} role='progressbar'>
                 {[0, 1, TWO].map((index) => (
                   <i className={index <= step ? 'active' : ''} key={index} />
                 ))}
@@ -275,49 +278,49 @@ const BrandFlash = (): React.Node => {
             </div>
 
             <section data-step='0' hidden={step !== 0}>
-              <h2>{STEP_TITLES[0]}</h2>
-              <label htmlFor='brand_name'>Nom de la marque</label>
-              <input autoComplete='organization' id='brand_name' name='brand_name' placeholder='Maison Exemple' required={step === 0} type='text' />
-              <label htmlFor='website_url'>Site web</label>
-              <input id='website_url' inputMode='url' name='website_url' placeholder='www.maison-exemple.fr' required={step === 0} type='text' />
-              <label htmlFor='industry'>Secteur d&apos;activité</label>
-              <input id='industry' list='brand-flash-sectors' name='industry' placeholder='Ex. Vins et spiritueux' required={step === 0} type='text' />
+              <h2>{Localizer.localize(STEP_TITLE_KEYS[0])}</h2>
+              <label htmlFor='brand_name'>{Localizer.localize('brandflash.field.brand_name')}</label>
+              <input autoComplete='organization' id='brand_name' name='brand_name' placeholder={Localizer.localize('brandflash.placeholder.brand_name')} required={step === 0} type='text' />
+              <label htmlFor='website_url'>{Localizer.localize('brandflash.field.website')}</label>
+              <input id='website_url' inputMode='url' name='website_url' placeholder={Localizer.localize('brandflash.placeholder.website')} required={step === 0} type='text' />
+              <label htmlFor='industry'>{Localizer.localize('brandflash.field.industry')}</label>
+              <input id='industry' list='brand-flash-sectors' name='industry' placeholder={Localizer.localize('brandflash.placeholder.industry')} required={step === 0} type='text' />
               <datalist id='brand-flash-sectors'>
-                <option>Vins et spiritueux</option>
-                <option>Hôtellerie et voyages</option>
-                <option>Gastronomie</option>
-                <option>Mode</option>
-                <option>Horlogerie et joaillerie</option>
-                <option>Parfums et beauté</option>
-                <option>Art de vivre</option>
+                <option>{Localizer.localize('brandflash.sector.wines_spirits')}</option>
+                <option>{Localizer.localize('brandflash.sector.hospitality_travel')}</option>
+                <option>{Localizer.localize('brandflash.sector.gastronomy')}</option>
+                <option>{Localizer.localize('brandflash.sector.fashion')}</option>
+                <option>{Localizer.localize('brandflash.sector.watchmaking_jewelry')}</option>
+                <option>{Localizer.localize('brandflash.sector.fragrance_beauty')}</option>
+                <option>{Localizer.localize('brandflash.sector.arts_living')}</option>
               </datalist>
               <label htmlFor='instagram_url'>
-                Instagram <span>(facultatif)</span>
+                Instagram <span>{Localizer.localize('brandflash.optional')}</span>
               </label>
-              <input id='instagram_url' name='instagram_url' placeholder='@votremarque ou URL' type='text' />
+              <input id='instagram_url' name='instagram_url' placeholder={Localizer.localize('brandflash.placeholder.instagram')} type='text' />
             </section>
 
             <section data-step='1' hidden={step !== 1}>
-              <h2>{STEP_TITLES[1]}</h2>
-              <label htmlFor='competitors'>Principaux concurrents</label>
-              <textarea id='competitors' name='competitors' placeholder='Indiquez les marques auxquelles vous souhaitez vous comparer.' required={step === 1} rows='4' />
+              <h2>{Localizer.localize(STEP_TITLE_KEYS[1])}</h2>
+              <label htmlFor='competitors'>{Localizer.localize('brandflash.field.competitors')}</label>
+              <textarea id='competitors' name='competitors' placeholder={Localizer.localize('brandflash.placeholder.competitors')} required={step === 1} rows='4' />
               <label htmlFor='strategic_challenge'>
-                Enjeux stratégiques <span>(facultatif)</span>
+                {Localizer.localize('brandflash.field.strategic_challenge')} <span>{Localizer.localize('brandflash.optional')}</span>
               </label>
-              <textarea id='strategic_challenge' name='strategic_challenge' placeholder='Que souhaitez-vous faire évoluer dans la perception de votre marque ?' rows='4' />
+              <textarea id='strategic_challenge' name='strategic_challenge' placeholder={Localizer.localize('brandflash.placeholder.strategic_challenge')} rows='4' />
             </section>
 
             <section data-step='2' hidden={step !== TWO}>
-              <h2>{STEP_TITLES[TWO]}</h2>
-              <label htmlFor='first_name'>Prénom</label>
+              <h2>{Localizer.localize(STEP_TITLE_KEYS[TWO])}</h2>
+              <label htmlFor='first_name'>{Localizer.localize('brandflash.field.first_name')}</label>
               <input autoComplete='given-name' id='first_name' name='first_name' required={step === TWO} type='text' />
-              <label htmlFor='last_name'>Nom</label>
+              <label htmlFor='last_name'>{Localizer.localize('brandflash.field.last_name')}</label>
               <input autoComplete='family-name' id='last_name' name='last_name' required={step === TWO} type='text' />
               <label htmlFor='job_title'>
-                Fonction <span>(facultatif)</span>
+                {Localizer.localize('brandflash.field.job_title')} <span>{Localizer.localize('brandflash.optional')}</span>
               </label>
               <input autoComplete='organization-title' id='job_title' name='job_title' type='text' />
-              <label htmlFor='email'>Adresse e-mail</label>
+              <label htmlFor='email'>{Localizer.localize('brandflash.field.email')}</label>
               <input autoComplete='email' id='email' name='email' required={step === TWO} type='email' />
             </section>
 
@@ -330,7 +333,7 @@ const BrandFlash = (): React.Node => {
             <div className='brand-flash__action'>
               {step > 0 ? (
                 <button className='brand-flash__back' onClick={handleBack} type='button'> 
-                  Retour
+                  {Localizer.localize('brandflash.action.back')}
                 </button>
               ) : null}
               <button className='brand-flash__next' disabled={isSubmitting} type='submit'>
@@ -350,15 +353,12 @@ const BrandFlash = (): React.Node => {
 
       {isMethodOpen ? (
         <dialog className='brand-flash__dialog' id='brand-flash-method-dialog' onCancel={handleMethodCancel} onMouseDown={handleMethodBackdropClick}>
-          <h2>La méthode EGON</h2>
-          <p>À partir de vos contenus publics et de ceux de vos concurrents, EGON distingue les codes partagés par votre secteur des signes qui vous sont propres.</p>
-          <p>
-            Les neuf dimensions composent l&apos;<b>EGON Singularity Index</b>. Elles couvrent la singularité, le positionnement, la désirabilité, la cohérence, la narration, l&apos;identité visuelle,
-            l&apos;émotion et l&apos;expérience digitale.
-          </p>
-          <p>Ce premier diagnostic met en lumière trois forces, trois pistes à explorer et une question stratégique pour votre marque.</p>
+          <h2>{Localizer.localize('brandflash.method.title')}</h2>
+          <p>{Localizer.localize('brandflash.method.paragraph1')}</p>
+          <p>{Localizer.localize('brandflash.method.paragraph2')}</p>
+          <p>{Localizer.localize('brandflash.method.paragraph3')}</p>
           <button className='brand-flash__next' onClick={closeMethod} type='button'>
-            Fermer
+            {Localizer.localize('brandflash.action.close')}
           </button>
         </dialog>
       ) : null}

@@ -23,6 +23,58 @@ agency.manifest.paragraph3_text;Evolve in un ambiente creativo alla geometria vo
 agency.manifest.paragraph3_title;Filantropo disinibito
 agency.manifest.paragraph4_number;A sua volta,
 agency.manifest.paragraph4_text;Egon é un elettrone libero, creativo ed impegnato.
+brandflash.submit.sending;Invio...
+brandflash.submit.launch;Avvia il mio Brand Flash
+brandflash.submit.continue;Continua
+brandflash.validation.website_format;Rispettare il formato richiesto.
+brandflash.validation.email;Inserire un indirizzo e-mail valido.
+brandflash.error.submit;Si è verificato un errore durante l'invio.
+brandflash.error.unexpected;Errore imprevisto.
+brandflash.header.back_to_site;Torna al sito Egon
+brandflash.header.method;Il metodo
+brandflash.intro.title1;Il vostro marchio è
+brandflash.intro.title2;altrettanto singolare
+brandflash.intro.title3;quanto merita?
+brandflash.intro.description;Con Egon Brand Flash, scoprite gratuitamente ciò che vi distingue, valutate il vostro indice di singolarità e aprite nuove prospettive per il vostro marchio.
+brandflash.success.label;GRAZIE
+brandflash.success.title;La vostra analisi è stata avviata
+brandflash.success.description;La vostra diagnosi Egon Brand Flash sarà inviata entro 48 ore.
+brandflash.hidden_code;Codice
+brandflash.progress.label;Passaggio {{step}} di 3
+brandflash.step.label1;PASSAGGIO 01 / 03
+brandflash.step.label2;PASSAGGIO 02 / 03
+brandflash.step.label3;PASSAGGIO 03 / 03
+brandflash.step.title_brand;Il vostro marchio
+brandflash.step.title_you;Voi
+brandflash.field.brand_name;Nome del marchio
+brandflash.placeholder.brand_name;Maison Exemple
+brandflash.field.website;Sito web
+brandflash.placeholder.website;www.maison-esempio.it
+brandflash.field.industry;Settore
+brandflash.placeholder.industry;Es. Vini e spiriti
+brandflash.sector.wines_spirits;Vini e spiriti
+brandflash.sector.hospitality_travel;Ospitalità e viaggi
+brandflash.sector.gastronomy;Gastronomia
+brandflash.sector.fashion;Moda
+brandflash.sector.watchmaking_jewelry;Orologeria e gioielleria
+brandflash.sector.fragrance_beauty;Profumi e bellezza
+brandflash.sector.arts_living;Arte di vivere
+brandflash.optional;(facoltativo)
+brandflash.placeholder.instagram;@ilvostromarchio o URL
+brandflash.field.competitors;Principali concorrenti
+brandflash.placeholder.competitors;Indicate i marchi con cui desiderate confrontarvi.
+brandflash.field.strategic_challenge;Sfide strategiche
+brandflash.placeholder.strategic_challenge;Cosa desiderate far evolvere nella percezione del vostro marchio?
+brandflash.field.first_name;Nome
+brandflash.field.last_name;Cognome
+brandflash.field.job_title;Funzione
+brandflash.field.email;Indirizzo e-mail
+brandflash.action.back;Indietro
+brandflash.action.close;Chiudi
+brandflash.method.title;Il metodo EGON
+brandflash.method.paragraph1;A partire dai vostri contenuti pubblici e da quelli dei vostri concorrenti, EGON distingue i codici condivisi dal vostro settore dai segni che vi appartengono.
+brandflash.method.paragraph2;Le nove dimensioni compongono l'EGON Singularity Index. Coprono singolarità, posizionamento, desiderabilità, coerenza, narrazione, identità visiva, emozione ed esperienza digitale.
+brandflash.method.paragraph3;Questa prima diagnosi evidenzia tre punti di forza, tre piste da esplorare e una domanda strategica per il vostro marchio.
 agency.manifest.paragraph4_title;Esploratore poi guida 
 agency.philosophy.closing;Egon è un insieme di valori, un collettivo di uomini e donne realizzati, convinti e indipendenti, guidati dal desiderio di creare meglio e impegnati ad essere piuttosto che ad avere.
 agency.philosophy.contact_us;Scrivici

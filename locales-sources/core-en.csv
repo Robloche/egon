@@ -23,6 +23,58 @@ agency.manifest.paragraph3_text;It functions within the creative, shapeshifting 
 agency.manifest.paragraph3_title;An unconventional philanthropist
 agency.manifest.paragraph4_number;Both,
 agency.manifest.paragraph4_text;Egon is a creative and committed free spirit.
+brandflash.submit.sending;Sending...
+brandflash.submit.launch;Launch my Brand Flash
+brandflash.submit.continue;Continue
+brandflash.validation.website_format;Please enter a valid website format.
+brandflash.validation.email;Please enter a valid email address.
+brandflash.error.submit;An error occurred while sending.
+brandflash.error.unexpected;Unexpected error.
+brandflash.header.back_to_site;Back to the Egon website
+brandflash.header.method;The method
+brandflash.intro.title1;Is your brand
+brandflash.intro.title2;as singular
+brandflash.intro.title3;as it deserves?
+brandflash.intro.description;With Egon Brand Flash, discover for free what makes you distinctive, assess your singularity index and uncover new perspectives for your brand.
+brandflash.success.label;THANK YOU
+brandflash.success.title;Your analysis has started
+brandflash.success.description;Your Egon Brand Flash diagnosis will be sent to you within 48 hours.
+brandflash.hidden_code;Code
+brandflash.progress.label;Step {{step}} of 3
+brandflash.step.label1;STEP 01 / 03
+brandflash.step.label2;STEP 02 / 03
+brandflash.step.label3;STEP 03 / 03
+brandflash.step.title_brand;Your brand
+brandflash.step.title_you;You
+brandflash.field.brand_name;Brand name
+brandflash.placeholder.brand_name;Example Maison
+brandflash.field.website;Website
+brandflash.placeholder.website;www.example-house.com
+brandflash.field.industry;Industry
+brandflash.placeholder.industry;E.g. Wines and spirits
+brandflash.sector.wines_spirits;Wines and spirits
+brandflash.sector.hospitality_travel;Hospitality and travel
+brandflash.sector.gastronomy;Gastronomy
+brandflash.sector.fashion;Fashion
+brandflash.sector.watchmaking_jewelry;Watchmaking and jewelry
+brandflash.sector.fragrance_beauty;Fragrance and beauty
+brandflash.sector.arts_living;Art of living
+brandflash.optional;(optional)
+brandflash.placeholder.instagram;@yourbrand or URL
+brandflash.field.competitors;Main competitors
+brandflash.placeholder.competitors;Enter the brands you would like to compare yourself with.
+brandflash.field.strategic_challenge;Strategic challenges
+brandflash.placeholder.strategic_challenge;What would you like to change in the perception of your brand?
+brandflash.field.first_name;First name
+brandflash.field.last_name;Last name
+brandflash.field.job_title;Job title
+brandflash.field.email;Email address
+brandflash.action.back;Back
+brandflash.action.close;Close
+brandflash.method.title;The EGON method
+brandflash.method.paragraph1;Based on your public content and that of your competitors, EGON distinguishes the codes shared by your sector from the signs that are uniquely yours.
+brandflash.method.paragraph2;The nine dimensions make up the EGON Singularity Index. They cover singularity, positioning, desirability, coherence, storytelling, visual identity, emotion and digital experience.
+brandflash.method.paragraph3;This initial diagnosis highlights three strengths, three areas to explore and one strategic question for your brand.
 agency.manifest.paragraph4_title;Enlightener and enlightened,
 agency.philosophy.closing;Egon brings you a set of values and a community of joyful, passionate and independent people obsessed with honing their creativity and committed to being rather than having.
 agency.philosophy.contact_us;Contact us
