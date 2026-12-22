@@ -63,15 +63,10 @@ const SECOND_MS = 1_000;
 const HOUR_MS = 3_600_000;
 const NO_VALUE = '—';
 
-const formatRemainingTime = (createdAt: string, answerDuration: number, answerDeadline: ?string, now: number): ?{ label: string, overdue: boolean } => {
-  const createdAtNumber = Number(createdAt);
-  const createdDate = /^\d+$/u.test(createdAt)
-    ? new Date(createdAtNumber * SECOND_MS)
-    : new Date(createdAt);
-  const deadlineDate = answerDeadline
-    ? new Date(answerDeadline)
-    : new Date(createdDate.getTime() + answerDuration * HOUR_MS);
-  if (Number.isNaN(createdDate.getTime()) || Number.isNaN(deadlineDate.getTime()) || !Number.isFinite(answerDuration) || answerDuration < 0) return null;
+const formatRemainingTime = (answerDeadline: ?string, now: number): ?{ label: string, overdue: boolean } => {
+  if (!answerDeadline) return null;
+  const deadlineDate = new Date(answerDeadline);
+  if (Number.isNaN(deadlineDate.getTime())) return null;
 
   const remainingMs = deadlineDate.getTime() - now;
   if (remainingMs < 0) {
@@ -124,7 +119,9 @@ const renderStatusIcon = (status: 'pending' | 'completed' | 'failed' | 'sent'): 
 };
 
 const formatDate = (value: string): string => {
-  const date = new Date(value);
+  const date = /^\d+$/u.test(value)
+    ? new Date(Number(value) * SECOND_MS)
+    : new Date(value);
   if (Number.isNaN(date.getTime())) return value;
   return new Intl.DateTimeFormat('fr-FR', {
     dateStyle: 'short',
@@ -143,7 +140,6 @@ const AdminDashboard = (): React.Node => {
   const [modelSavedFeedback, setModelSavedFeedback] = React.useState<boolean>(false);
   const [quotaExceeded, setQuotaExceeded] = React.useState<boolean>(false);
   const [isResettingQuota, setIsResettingQuota] = React.useState<boolean>(false);
-  const [answerDuration, setAnswerDuration] = React.useState<number>(0);
   const [currentTime, setCurrentTime] = React.useState<number>(() => Date.now());
 
   const [error, setError] = React.useState<?string>(null);
@@ -192,10 +188,6 @@ const AdminDashboard = (): React.Node => {
         setCurrentModel(currentModelId);
         setSelectedGlobalModel((prev) => prev || currentModelId);
       }
-      const answerDurationValue = Number(result.answer_duration);
-      if (Number.isFinite(answerDurationValue) && answerDurationValue >= 0) {
-        setAnswerDuration(answerDurationValue);
-      }
       setAuthenticated(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erreur inattendue.');
@@ -220,11 +212,14 @@ const AdminDashboard = (): React.Node => {
 
   React.useEffect(() => {
     if (authenticated !== true) return undefined;
+    const hasCompletedEntry = submissions.some((submission) => submission.status === 'completed');
+    if (!hasCompletedEntry) return undefined;
+
     const intervalId = window.setInterval(() => {
       setCurrentTime(Date.now());
     }, REMAINING_TIME_POLL_MS);
     return () => window.clearInterval(intervalId);
-  }, [authenticated]);
+  }, [authenticated, submissions]);
 
   const handleLogin = React.useCallback(
     async (event: SyntheticEvent<HTMLFormElement>): Promise<void> => {
@@ -562,7 +557,7 @@ const AdminDashboard = (): React.Node => {
               {submissions.map((submission) => {
                 const statusLabel = getStatusLabel(submission.status);
                 const remainingTime = submission.status === 'completed'
-                  ? formatRemainingTime(submission.created_at, answerDuration, submission.answer_deadline, currentTime)
+                  ? formatRemainingTime(submission.answer_deadline, currentTime)
                   : null;
                 return (
                   <tr key={submission.id}>
