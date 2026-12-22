@@ -520,6 +520,23 @@
     }
   }
 
+  .admin-dashboard__status-cell {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .admin-dashboard__remaining-time {
+    font-family: var(--font-family-body-bold);
+    font-size: 0.78rem;
+    line-height: 1;
+  }
+
+  .admin-dashboard__remaining-time-overdue {
+    color: #b42318;
+  }
+
   .admin-dashboard__status-icon {
     align-items: center;
     display: inline-flex;

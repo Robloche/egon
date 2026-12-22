@@ -57,7 +57,29 @@ const getGlobalModelButtonLabel = (isSavingModel: boolean, modelSavedFeedback: b
 const UNAUTHORIZED = 401;
 const COPIED_FEEDBACK_MS = 1_500;
 const PENDING_POLL_MS = 30_000;
+const REMAINING_TIME_POLL_MS = 60_000;
+const HOUR_MS = 3_600_000;
 const NO_VALUE = '—';
+
+const formatRemainingTime = (createdAt: string, answerDuration: number, now: number): ?{ label: string, overdue: boolean } => {
+  const createdDate = new Date(createdAt);
+  if (Number.isNaN(createdDate.getTime()) || !Number.isFinite(answerDuration)) return null;
+
+  const remainingMs = createdDate.getTime() + answerDuration * HOUR_MS - now;
+  if (remainingMs < 0) {
+    const roundedHours = Math.round(Math.abs(remainingMs) / HOUR_MS);
+    return {
+      label: roundedHours === 0 ? '<1h' : `${roundedHours}h`,
+      overdue: true,
+    };
+  }
+
+  const roundedHours = Math.round(remainingMs / HOUR_MS);
+  return {
+    label: roundedHours === 0 ? '<1h' : `${roundedHours}h`,
+    overdue: false,
+  };
+};
 
 const renderStatusIcon = (status: 'pending' | 'completed' | 'failed' | 'sent'): React.Node => {
   if (status === 'pending') {
@@ -110,6 +132,8 @@ const AdminDashboard = (): React.Node => {
   const [modelSavedFeedback, setModelSavedFeedback] = React.useState<boolean>(false);
   const [quotaExceeded, setQuotaExceeded] = React.useState<boolean>(false);
   const [isResettingQuota, setIsResettingQuota] = React.useState<boolean>(false);
+  const [answerDuration, setAnswerDuration] = React.useState<number>(0);
+  const [currentTime, setCurrentTime] = React.useState<number>(() => Date.now());
 
   const [error, setError] = React.useState<?string>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -157,6 +181,9 @@ const AdminDashboard = (): React.Node => {
         setCurrentModel(currentModelId);
         setSelectedGlobalModel((prev) => prev || currentModelId);
       }
+      if (typeof result.answer_duration === 'number') {
+        setAnswerDuration(result.answer_duration);
+      }
       setAuthenticated(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erreur inattendue.');
@@ -178,6 +205,14 @@ const AdminDashboard = (): React.Node => {
     }, PENDING_POLL_MS);
     return () => window.clearInterval(intervalId);
   }, [authenticated, fetchSubmissions, submissions]);
+
+  React.useEffect(() => {
+    if (authenticated !== true) return undefined;
+    const intervalId = window.setInterval(() => {
+      setCurrentTime(Date.now());
+    }, REMAINING_TIME_POLL_MS);
+    return () => window.clearInterval(intervalId);
+  }, [authenticated]);
 
   const handleLogin = React.useCallback(
     async (event: SyntheticEvent<HTMLFormElement>): Promise<void> => {
@@ -514,6 +549,9 @@ const AdminDashboard = (): React.Node => {
               {/* eslint-disable-next-line max-lines-per-function */}
               {submissions.map((submission) => {
                 const statusLabel = getStatusLabel(submission.status);
+                const remainingTime = submission.status === 'completed'
+                  ? formatRemainingTime(submission.created_at, answerDuration, currentTime)
+                  : null;
                 return (
                   <tr key={submission.id}>
                     <td>{formatDate(submission.created_at)}</td>
@@ -595,16 +633,26 @@ const AdminDashboard = (): React.Node => {
                       )}
                     </td>
                     <td>
-                      <span
-                        aria-label={statusLabel}
-                        className={`admin-dashboard__status status-${submission.status in STATUS_CONFIG ? submission.status : 'failed'}`}
-                        data-tooltip={getStatusTooltip(submission.status, submission.error_message)}
-                        role='img'
-                      >
-                        <span aria-hidden='true' className='admin-dashboard__status-icon'>
-                          {renderStatusIcon(submission.status in STATUS_CONFIG ? submission.status : 'failed')}
+                      <div className='admin-dashboard__status-cell'>
+                        <span
+                          aria-label={statusLabel}
+                          className={`admin-dashboard__status status-${submission.status in STATUS_CONFIG ? submission.status : 'failed'}`}
+                          data-tooltip={getStatusTooltip(submission.status, submission.error_message)}
+                          role='img'
+                        >
+                          <span aria-hidden='true' className='admin-dashboard__status-icon'>
+                            {renderStatusIcon(submission.status in STATUS_CONFIG ? submission.status : 'failed')}
+                          </span>
                         </span>
-                      </span>
+                        {remainingTime ? (
+                          <span
+                            aria-label={remainingTime.overdue ? `Dépassé de ${remainingTime.label}` : `Temps restant ${remainingTime.label}`}
+                            className={`admin-dashboard__remaining-time${remainingTime.overdue ? ' admin-dashboard__remaining-time-overdue' : ''}`}
+                          >
+                            {remainingTime.label}
+                          </span>
+                        ) : null}
+                      </div>
                     </td>
                     <td>
                       <div className='admin-dashboard__actions'>
