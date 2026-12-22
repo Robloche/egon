@@ -334,7 +334,7 @@ def handle_fetch(config):
                 "current_model": current_model,
                 "available_models": available_models,
                 "quota_exceeded": bool(config.get("QUOTA_EXCEEDED", False)),
-                "answer_duration": float(config.get("ANSWER_DURATION", 0)),
+                "answer_duration": answer_duration,
             },
         )
     except Exception as error:
