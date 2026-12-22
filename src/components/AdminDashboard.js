@@ -7,6 +7,7 @@ import SeoHead from './SeoHead';
 type Submission = {
   id: number,
   created_at: string,
+  answer_deadline?: string,
   brand_name: string,
   email: string,
   first_name: ?string,
@@ -62,14 +63,17 @@ const SECOND_MS = 1_000;
 const HOUR_MS = 3_600_000;
 const NO_VALUE = '—';
 
-const formatRemainingTime = (createdAt: string, answerDuration: number, now: number): ?{ label: string, overdue: boolean } => {
+const formatRemainingTime = (createdAt: string, answerDuration: number, answerDeadline: ?string, now: number): ?{ label: string, overdue: boolean } => {
   const createdAtNumber = Number(createdAt);
   const createdDate = /^\d+$/u.test(createdAt)
     ? new Date(createdAtNumber * SECOND_MS)
     : new Date(createdAt);
-  if (Number.isNaN(createdDate.getTime()) || !Number.isFinite(answerDuration) || answerDuration < 0) return null;
+  const deadlineDate = answerDeadline
+    ? new Date(answerDeadline)
+    : new Date(createdDate.getTime() + answerDuration * HOUR_MS);
+  if (Number.isNaN(createdDate.getTime()) || Number.isNaN(deadlineDate.getTime()) || !Number.isFinite(answerDuration) || answerDuration < 0) return null;
 
-  const remainingMs = createdDate.getTime() + answerDuration * HOUR_MS - now;
+  const remainingMs = deadlineDate.getTime() - now;
   if (remainingMs < 0) {
     const absoluteRemainingMs = Math.abs(remainingMs);
     const roundedHours = absoluteRemainingMs < HOUR_MS
@@ -558,7 +562,7 @@ const AdminDashboard = (): React.Node => {
               {submissions.map((submission) => {
                 const statusLabel = getStatusLabel(submission.status);
                 const remainingTime = submission.status === 'completed'
-                  ? formatRemainingTime(submission.created_at, answerDuration, currentTime)
+                  ? formatRemainingTime(submission.created_at, answerDuration, submission.answer_deadline, currentTime)
                   : null;
                 return (
                   <tr key={submission.id}>

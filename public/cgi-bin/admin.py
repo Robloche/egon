@@ -309,13 +309,19 @@ def handle_fetch(config):
         )
         columns = [description[0] for description in cursor.description]
         rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
+        answer_duration = float(config.get("ANSWER_DURATION", 0))
         for row in rows:
             created_at_epoch = row.get("created_at")
             try:
                 if created_at_epoch is None:
                     continue
+                created_at_epoch = float(created_at_epoch)
                 row["created_at"] = datetime.datetime.fromtimestamp(
-                    float(created_at_epoch),
+                    created_at_epoch,
+                    tz=datetime.timezone.utc,
+                ).isoformat(timespec="seconds").replace("+00:00", "Z")
+                row["answer_deadline"] = datetime.datetime.fromtimestamp(
+                    created_at_epoch + answer_duration * 60 * 60,
                     tz=datetime.timezone.utc,
                 ).isoformat(timespec="seconds").replace("+00:00", "Z")
             except (OverflowError, TypeError, ValueError):
