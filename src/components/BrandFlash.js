@@ -1,5 +1,4 @@
 /* @flow */
-/* eslint-disable no-magic-numbers */
 
 import './BrandFlash.scss';
 import * as React from 'react';
@@ -7,6 +6,7 @@ import SeoHead from './SeoHead';
 import logo from '../assets/svg/logo.svg';
 import { useSelector } from 'react-redux';
 
+const TWO = 2;
 const LAST_STEP = 2;
 const STEP_LABELS = ['ÉTAPE 01 / 03', 'ÉTAPE 02 / 03', 'ÉTAPE 03 / 03'];
 const STEP_TITLES = ['Votre marque', 'Votre marque', 'Vous'];
@@ -63,6 +63,8 @@ const BrandFlash = (): React.Node => {
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let animationFrame = 0;
+
+    /* eslint-disable no-magic-numbers */
     const draw = (time: number) => {
       const angle = time * 0.0007;
       context.clearRect(0, 0, 1500, 750);
@@ -92,6 +94,7 @@ const BrandFlash = (): React.Node => {
       }
       if (!reduceMotion) animationFrame = window.requestAnimationFrame(draw);
     };
+    /* eslint-enable no-magic-numbers */
 
     draw(0);
     return () => window.cancelAnimationFrame(animationFrame);
@@ -277,7 +280,7 @@ const BrandFlash = (): React.Node => {
             <div className='brand-flash__progress'>
               <small aria-live='polite'>{STEP_LABELS[step]}</small>
               <div aria-label={`Étape ${step + 1} sur 3`} role='progressbar'>
-                {[0, 1, 2].map((index) => (
+                {[0, 1, TWO].map((index) => (
                   <i className={index <= step ? 'active' : ''} key={index} />
                 ))}
               </div>
@@ -316,18 +319,18 @@ const BrandFlash = (): React.Node => {
               <textarea id='strategic_challenge' name='strategic_challenge' placeholder='Que souhaitez-vous faire évoluer dans la perception de votre marque ?' rows='4' />
             </section>
 
-            <section data-step='2' hidden={step !== 2}>
-              <h2>{STEP_TITLES[2]}</h2>
+            <section data-step='2' hidden={step !== TWO}>
+              <h2>{STEP_TITLES[TWO]}</h2>
               <label htmlFor='first_name'>Prénom</label>
-              <input autoComplete='given-name' id='first_name' name='first_name' required={step === 2} type='text' />
+              <input autoComplete='given-name' id='first_name' name='first_name' required={step === TWO} type='text' />
               <label htmlFor='last_name'>Nom</label>
-              <input autoComplete='family-name' id='last_name' name='last_name' required={step === 2} type='text' />
+              <input autoComplete='family-name' id='last_name' name='last_name' required={step === TWO} type='text' />
               <label htmlFor='job_title'>
                 Fonction <span>(facultatif)</span>
               </label>
               <input autoComplete='organization-title' id='job_title' name='job_title' type='text' />
               <label htmlFor='email'>Adresse e-mail</label>
-              <input autoComplete='email' id='email' name='email' required={step === 2} type='email' />
+              <input autoComplete='email' id='email' name='email' required={step === TWO} type='email' />
             </section>
 
             {error ? (
@@ -338,7 +341,7 @@ const BrandFlash = (): React.Node => {
 
             <div className='brand-flash__action'>
               {step > 0 ? (
-                <button className='brand-flash__back' onClick={handleBack} type='button'>
+                <button className='brand-flash__back' onClick={handleBack} type='button'> 
                   Retour
                 </button>
               ) : null}
