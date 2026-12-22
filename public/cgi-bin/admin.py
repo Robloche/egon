@@ -3,6 +3,7 @@
 import hashlib
 import hmac
 import json
+import datetime
 import os
 import re
 import site
@@ -284,7 +285,7 @@ def handle_fetch(config):
         available_columns = {row[0] for row in cursor.fetchall()}
         core_columns = [
             "id",
-            "created_at",
+            "UNIX_TIMESTAMP(created_at) AS created_at",
             "brand_name",
             "email",
             "status",
@@ -308,6 +309,17 @@ def handle_fetch(config):
         )
         columns = [description[0] for description in cursor.description]
         rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
+        for row in rows:
+            created_at_epoch = row.get("created_at")
+            try:
+                if created_at_epoch is None:
+                    continue
+                row["created_at"] = datetime.datetime.fromtimestamp(
+                    float(created_at_epoch),
+                    tz=datetime.timezone.utc,
+                ).isoformat(timespec="seconds").replace("+00:00", "Z")
+            except (OverflowError, TypeError, ValueError):
+                pass
         cursor.close()
         send_json(
             200,

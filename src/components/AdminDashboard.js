@@ -63,7 +63,7 @@ const NO_VALUE = '—';
 
 const formatRemainingTime = (createdAt: string, answerDuration: number, now: number): ?{ label: string, overdue: boolean } => {
   const createdDate = new Date(createdAt);
-  if (Number.isNaN(createdDate.getTime()) || !Number.isFinite(answerDuration)) return null;
+  if (Number.isNaN(createdDate.getTime()) || !Number.isFinite(answerDuration) || answerDuration <= 0) return null;
 
   const remainingMs = createdDate.getTime() + answerDuration * HOUR_MS - now;
   if (remainingMs < 0) {
