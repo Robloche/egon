@@ -43,9 +43,7 @@ const getStatusTooltip = (status: 'pending' | 'completed' | 'failed' | 'sent', e
 const renderPaperPlane = (className: string, crossed: boolean = false): React.Node => (
   <svg aria-hidden='true' className={className} viewBox='0 0 16 16'>
     <path d='M2 2.5l12 5.5-12 5.5 2.7-4.6 7.1-1.1-7.1-1.1L2 2.5z' fill='currentColor' stroke='currentColor' strokeLinejoin='round' strokeWidth='0.5' />
-    {crossed ? (
-      <path d='M11.5 0.5l4 4M15.5 0.5l-4 4' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.8' />
-    ) : null}
+    {crossed ? <path d='M11.5 0.5l4 4M15.5 0.5l-4 4' fill='none' stroke='currentColor' strokeLinecap='round' strokeWidth='1.8' /> : null}
   </svg>
 );
 
@@ -71,9 +69,7 @@ const formatRemainingTime = (answerDeadline: ?string, now: number): ?{ label: st
   const remainingMs = deadlineDate.getTime() - now;
   if (remainingMs < 0) {
     const absoluteRemainingMs = Math.abs(remainingMs);
-    const roundedHours = absoluteRemainingMs < HOUR_MS
-      ? 1
-      : Math.round(absoluteRemainingMs / HOUR_MS);
+    const roundedHours = absoluteRemainingMs < HOUR_MS ? 1 : Math.round(absoluteRemainingMs / HOUR_MS);
     return {
       label: `${roundedHours}h`,
       overdue: true,
@@ -119,9 +115,7 @@ const renderStatusIcon = (status: 'pending' | 'completed' | 'failed' | 'sent'): 
 };
 
 const formatDate = (value: string): string => {
-  const date = /^\d+$/u.test(value)
-    ? new Date(Number(value) * SECOND_MS)
-    : new Date(value);
+  const date = /^\d+$/u.test(value) ? new Date(Number(value) * SECOND_MS) : new Date(value);
   if (Number.isNaN(date.getTime())) return value;
   return new Intl.DateTimeFormat('fr-FR', {
     dateStyle: 'short',
@@ -215,10 +209,22 @@ const AdminDashboard = (): React.Node => {
     const hasCompletedEntry = submissions.some((submission) => submission.status === 'completed');
     if (!hasCompletedEntry) return undefined;
 
+    setCurrentTime(Date.now());
     const intervalId = window.setInterval(() => {
       setCurrentTime(Date.now());
     }, REMAINING_TIME_POLL_MS);
-    return () => window.clearInterval(intervalId);
+
+    const handleRefresh = () => {
+      if (!document.hidden) setCurrentTime(Date.now());
+    };
+    window.addEventListener('focus', handleRefresh);
+    document.addEventListener('visibilitychange', handleRefresh);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', handleRefresh);
+      document.removeEventListener('visibilitychange', handleRefresh);
+    };
   }, [authenticated, submissions]);
 
   const handleLogin = React.useCallback(
@@ -556,9 +562,7 @@ const AdminDashboard = (): React.Node => {
               {/* eslint-disable-next-line max-lines-per-function */}
               {submissions.map((submission) => {
                 const statusLabel = getStatusLabel(submission.status);
-                const remainingTime = submission.status === 'completed'
-                  ? formatRemainingTime(submission.answer_deadline, currentTime)
-                  : null;
+                const remainingTime = submission.status === 'completed' ? formatRemainingTime(submission.answer_deadline, currentTime) : null;
                 return (
                   <tr key={submission.id}>
                     <td>{formatDate(submission.created_at)}</td>
