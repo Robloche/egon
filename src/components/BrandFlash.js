@@ -226,13 +226,6 @@ const BrandFlash = (): React.Node => {
     [closeMethod],
   );
 
-  const resetForm = React.useCallback(() => {
-    formRef.current?.reset();
-    setError(null);
-    setHasSubmitted(false);
-    setStep(0);
-  }, []);
-
   return (
     <div className='page page-brand-flash' id='top'>
       <SeoHead path='/brand-flash' title='Egon Brand Flash' />
@@ -264,11 +257,6 @@ const BrandFlash = (): React.Node => {
             <small>MERCI</small>
             <h2>Votre analyse est lancée</h2>
             <p>Votre diagnostic Egon Brand Flash vous sera envoyé sous 48 heures.</p>
-            <div className='brand-flash__action'>
-              <button className='brand-flash__next' onClick={resetForm} type='button'>
-                Nouvelle analyse <b>→</b>
-              </button>
-            </div>
           </div>
         ) : (
           <form className='brand-flash__form' noValidate onSubmit={handleSubmit} ref={formRef}>
