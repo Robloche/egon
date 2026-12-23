@@ -132,6 +132,8 @@ const AdminDashboard = (): React.Node => {
   const [selectedGlobalModel, setSelectedGlobalModel] = React.useState<string>('');
   const [isSavingModel, setIsSavingModel] = React.useState<boolean>(false);
   const [modelSavedFeedback, setModelSavedFeedback] = React.useState<boolean>(false);
+  const [aiEnabled, setAiEnabled] = React.useState<boolean>(true);
+  const [isSavingAiEnabled, setIsSavingAiEnabled] = React.useState<boolean>(false);
   const [quotaExceeded, setQuotaExceeded] = React.useState<boolean>(false);
   const [isResettingQuota, setIsResettingQuota] = React.useState<boolean>(false);
   const [currentTime, setCurrentTime] = React.useState<number>(() => Date.now());
@@ -181,6 +183,9 @@ const AdminDashboard = (): React.Node => {
         const currentModelId = result.current_model;
         setCurrentModel(currentModelId);
         setSelectedGlobalModel((prev) => prev || currentModelId);
+      }
+      if (typeof result.ai_enabled === 'boolean') {
+        setAiEnabled(result.ai_enabled);
       }
       setAuthenticated(true);
     } catch (err) {
@@ -310,6 +315,32 @@ const AdminDashboard = (): React.Node => {
       setIsSavingModel(false);
     }
   }, [currentModel, isSavingModel, selectedGlobalModel]);
+
+  const handleAiEnabledChange = React.useCallback(async (event: SyntheticEvent<HTMLInputElement>): Promise<void> => {
+    if (isSavingAiEnabled) return;
+    const enabled = event.currentTarget.checked;
+    setAiEnabled(enabled);
+    setIsSavingAiEnabled(true);
+    setError(null);
+    try {
+      const response = await fetch('/cgi-bin/admin.py', {
+        body: JSON.stringify({ action: 'set_ai_enabled', enabled }),
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      const result = await response.json().catch(() => {
+        return {};
+      });
+      if (!response.ok) throw new Error(result.error || 'Impossible de mettre à jour le réglage IA.');
+      if (typeof result.ai_enabled === 'boolean') setAiEnabled(result.ai_enabled);
+    } catch (err) {
+      setAiEnabled(!enabled);
+      setError(err instanceof Error ? err.message : 'Erreur inattendue.');
+    } finally {
+      setIsSavingAiEnabled(false);
+    }
+  }, [isSavingAiEnabled]);
 
   const handleResetQuota = React.useCallback(async (): Promise<void> => {
     if (isResettingQuota) return;
@@ -513,6 +544,16 @@ const AdminDashboard = (): React.Node => {
         <header className='admin-dashboard__header'>
           <h1>Egon Brand Flash Dashboard</h1>
           <div className='admin-dashboard__header-controls'>
+            <label className='admin-dashboard__ai-toggle'>
+              <span className='admin-dashboard__ai-toggle-label'>IA activée</span>
+              <input
+                checked={aiEnabled}
+                disabled={isSavingAiEnabled}
+                onChange={handleAiEnabledChange}
+                type='checkbox'
+              />
+              <span aria-hidden='true' className='admin-dashboard__ai-toggle-track' />
+            </label>
             {modelOptions.length > 0 ? (
               <div className='admin-dashboard__model-control'>
                 <label htmlFor='admin-active-model'>Modèle par défaut</label>

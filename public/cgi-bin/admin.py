@@ -48,6 +48,15 @@ def save_config(config):
     os.replace(tmp_path, SECRETS_PATH)
 
 
+def is_ai_enabled(config):
+    value = config.get("AI_DISABLED", False)
+    if isinstance(value, str):
+        disabled = value.strip().lower() in ("true", "1", "yes", "on", "disabled")
+    else:
+        disabled = bool(value)
+    return not disabled
+
+
 def send_json(status_code, payload, extra_headers=None):
     status_text = {
         200: "200 OK",
@@ -333,6 +342,7 @@ def handle_fetch(config):
                 "submissions": rows,
                 "current_model": current_model,
                 "available_models": available_models,
+                "ai_enabled": is_ai_enabled(config),
                 "quota_exceeded": bool(config.get("QUOTA_EXCEEDED", False)),
                 "answer_duration": answer_duration,
             },
@@ -366,7 +376,22 @@ def handle_action(config, body):
         except Exception:
             send_json(500, {"error": "Impossible de réactiver le service."})
 
-    # Action 2: Update default active model in secrets.json
+    # Action 2: Enable or disable AI generation in secrets.json
+    if action == "set_ai_enabled":
+        if "enabled" not in body:
+            send_json(400, {"error": "Valeur IA invalide."})
+        enabled = body.get("enabled")
+        if not isinstance(enabled, bool):
+            send_json(400, {"error": "Valeur IA invalide."})
+        try:
+            config["AI_DISABLED"] = not enabled
+            config.pop("AI_ENABLED", None)
+            save_config(config)
+            send_json(200, {"updated": True, "ai_enabled": enabled})
+        except Exception:
+            send_json(500, {"error": "Impossible de sauvegarder le réglage IA."})
+
+    # Action 3: Update default active model in secrets.json
     if action == "set_model":
         new_model = str(body.get("model") or "").strip()
         if not new_model or not re.fullmatch(r"[a-zA-Z0-9._-]+", new_model):
@@ -493,7 +518,7 @@ def main():
         body = read_json_body()
         if body.get("action") == "logout":
             handle_logout()
-        if body.get("action") in ("delete", "retry", "toggle_sent", "set_model", "reset_quota"):
+        if body.get("action") in ("delete", "retry", "toggle_sent", "set_model", "set_ai_enabled", "reset_quota"):
             handle_action(config, body)
         handle_login(config, body)
     if method == "GET":

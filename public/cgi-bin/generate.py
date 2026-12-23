@@ -36,6 +36,15 @@ def load_config():
         return json.load(f)
 
 
+def is_ai_enabled(config):
+    value = config.get("AI_DISABLED", False)
+    if isinstance(value, str):
+        disabled = value.strip().lower() in ("true", "1", "yes", "on", "disabled")
+    else:
+        disabled = bool(value)
+    return not disabled
+
+
 def normalize_website_url(value):
     normalized = str(value or "").strip()
     if not normalized:
@@ -155,6 +164,43 @@ def run_background_worker(submission_id, site_url=None, secondary_prompt=None):
             db_conn.commit()
             website_url = normalized_website_url
             instagram_url = normalized_instagram_url
+
+        if not is_ai_enabled(config):
+            cur.execute(
+                """
+                UPDATE submissions
+                SET openai_response_id = NULL,
+                    pptx_filename = NULL,
+                    pptx_url = NULL,
+                    status = 'completed',
+                    error_message = NULL
+                WHERE id = %s
+                """,
+                (submission_id,)
+            )
+            db_conn.commit()
+            cur.close()
+            db_conn.close()
+            try:
+                send_notification_email(
+                    config,
+                    f"[Egon Brand Flash] Diagnostic demandé : {brand_name}",
+                    (
+                        f"Une nouvelle demande Egon Brand Flash a été enregistrée sans génération IA.\n\n"
+                        f"- Marque : {brand_name}\n"
+                        f"- Nom : {first_name} {last_name}\n"
+                        f"- Fonction : {job_title}\n"
+                        f"- Site web : {website_url}\n"
+                        f"- Compte Instagram : {instagram_url}\n"
+                        f"- Secteur : {industry}\n"
+                        f"- Prospect : {email}\n"
+                        f"- Langue : {language}\n"
+                        f"- Modèle : {active_model}\n"
+                    )
+                )
+            except Exception:
+                pass
+            return
 
         # Normalize short language codes from Redux ('fr' -> 'Français', 'en' -> 'English')
         lang_map = {"fr": "Français", "en": "English"}
